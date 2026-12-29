@@ -42,3 +42,26 @@ body.categories #list small{grid-column:2}
 .mock .logos>span{min-width:0}
 
 body.categories #list button[data-category]:last-child{grid-column:auto}
+.catalogLinks{display:none}
+.catalog .catalogLinks{display:flex;flex-wrap:wrap;justify-content:space-between;margin:24px 0;gap:12px}
+.catalogLinks a,.reviewLink{color:#2349bd;font-weight:700;text-underline-offset:4px}
+.responses,.pieces{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mock .responses button,.pieces>*{display:inline-flex;align-items:center;font:inherit;min-height:42px;border:1px solid #b2c3dd;background:#f4f7ff;border-radius:7px;padding:8px 11px;color:#163770;cursor:pointer}
+.mock .responses button:is(:hover,[aria-pressed=true]),.pieces>*:hover{background:#dbe7ff;border-color:#234abc}
+.mock .entry{display:grid;gap:4px;border:0;height:auto;padding:0;margin:10px 0;background:none;color:#142855}
+.mock .entry input{width:100%;margin:0}
+.mock .plot{width:100%;display:block}
+.exD3 .responses,.exDA .responses{flex-direction:column}
+.bad .exD3 button{color:#b4bfce}
+.bad .exD4 button:focus{outline:1px solid #c8d1df}
+.good .exD4 button:focus,.good .pieces button:focus-visible{outline:3px solid #1638a6;outline-offset:2px}
+.exD5 details,.exD5 p,.sheet p,.census,.sentence{margin:12px 0}
+.exD5 summary{cursor:pointer;color:#153ea8;font-weight:bold}
+.sheet{max-height:204px;overflow:auto;padding:6px 6px 6px 2px}
+.bad .sheet p{min-height:204px}
+.census{min-height:124px}
+.census button{color:#1942b0;font-weight:bold}
+.pieces .used{text-decoration:line-through;background:#e6edf2}
+.sentence{font-weight:bold;font-size:17px}
+.good .clue{min-height:2em}
+.exDA .clue{color:#912419}

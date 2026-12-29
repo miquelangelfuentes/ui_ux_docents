@@ -56,6 +56,7 @@ function practice(m,id,g){
  result.setAttribute('role','status')
  m.after(panel,result)
  const say=text=>{result.textContent=text;trace()}
+ if(id.startsWith('D'))return extraPractice(id,g,m,say)
  function tap(el,fn){
   if(!el.matches('button')){
    el.tabIndex=0;el.setAttribute('role','button')

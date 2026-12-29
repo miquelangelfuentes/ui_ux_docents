@@ -1,6 +1,6 @@
 # Disseny d’aula
 
-Guia de disseny d’interfícies i experiència d’ús per a docents que preparen materials amb IA. Inclou 50 comparacions, demostracions interactives i indicacions en català per copiar al xat.
+Guia de disseny d’interfícies i experiència d’ús per a docents que preparen materials amb IA. Inclou 62 comparacions, demostracions interactives i indicacions en català per copiar al xat.
 
 Obriu [la introducció](index.html), els [consells per categories](consells.html) o les [bones pràctiques](bones-practiques.html) directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
 
@@ -8,7 +8,9 @@ Obriu [la introducció](index.html), els [consells per categories](consells.html
 
 La introducció parteix de la [Viquipèdia](https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari) i del [TERMCAT](https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari). Les bones pràctiques adapten els capítols 14–18 de la part IV de [The Cambridge Handbook of Multimedia Learning](https://doi.org/10.1017/9781108894333), editat per Richard E. Mayer i Logan Fiorella, Cambridge University Press, 3a edició, 2022.
 
-Adaptació de *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](https://x.com/gkurttech/). Cada consell indica la part i el número originals. Els casos d’aula són ficticis.
+12 consells inspirats en [Deslop UI](https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md) de Grant Evans ([MIT](LICENSE-Deslop.txt)), amb la versió 1.0.0 de Deslop UI for ChatGPT de Miquel Angel Fuentes. Les fitxes inclouen les fonts complementàries del W3C i de l’Office for National Statistics.
+
+50 consells. Adaptació de *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](https://x.com/gkurttech/). Cada consell indica la part i el número originals. Els casos d’aula són ficticis.
 
 - Icones de [Lucide](LICENSE-Lucide.txt), inclosa PanelsTopLeft al favicon.
 - Tipografia [Manrope](OFL.txt).

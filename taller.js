@@ -34,11 +34,16 @@ if(byId('exercise')){
 }
 const checks=[...document.querySelectorAll('.checklist input')]
 if(checks.length){
+ try{
+  const values=JSON.parse(localStorage.revisio19||'[]')
+  checks.forEach((c,i)=>c.checked=values[i]===true)
+ }catch{}
  function updateChecks(){
+  try{localStorage.revisio19=JSON.stringify(checks.map(c=>c.checked))}catch{}
   const count=checks.filter(c=>c.checked).length
   document.querySelector('progress').value=count
-  byId('total').textContent=count+' de 7 aspectes revisats'
-  byId('pending').disabled=count===7
+  byId('total').textContent=count+' de '+checks.length+' aspectes revisats'
+  byId('pending').disabled=count===checks.length
  }
  checks.forEach(c=>c.onchange=updateChecks)
  byId('restart').onclick=()=>{checks.forEach(c=>c.checked=false);updateChecks()}

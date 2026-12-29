@@ -50,12 +50,12 @@ function restore(){
 }
 function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
- items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1],...tasks[id]].join(' ')).includes(w)))
+ items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1],...tasks[id],id.startsWith('D')?'Deslop UI':'gkurttech'].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
  document.body.classList.toggle('catalog',!current)
  document.body.classList.toggle('categories',home)
- $('catalogTitle').textContent=home?'50 consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
+ $('catalogTitle').textContent=home?'62 consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
  $('backTopics').hidden=home
  topic.hidden=home
  const section=topic.selectedIndex
@@ -72,7 +72,7 @@ function reload(push=false){
   if(!group.length)return ''
   return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>{
     const [glyph,context]=lessonMeta[id]
-    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'<br>'+tasks[id][0]+' — '+tasks[id][1]+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
+    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'<br>'+tasks[id][0]+' — '+tasks[id][1]+(id.startsWith('D')?'<br>Deslop UI':'')+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
   }).join('')
  }).join('')||empty()
  if(current)show()
@@ -123,7 +123,8 @@ function show(){
  ${credit(id)}
  <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
- <footer><span>Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}</span>
+ <a class="reviewLink" href="bones-practiques.html#revisio">Llista de comprovació</a>
+ <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
  samples()

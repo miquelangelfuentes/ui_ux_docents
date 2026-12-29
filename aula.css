@@ -204,3 +204,9 @@ progress{flex:1;accent-color:var(--blue)}
 }
 
 @media(max-width:600px){#board0 .answerRow{display:grid;grid-template-columns:repeat(2,1fr)}#board0 .answerRow button{justify-content:center;width:100%}}
+#revisio .reviewItem{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px}
+#revisio .reviewItem label{border:none;flex:1}
+#revisio .reviewItem a{font-size:14px;text-underline-offset:3px}
+#revisio input{flex-shrink:0}
+#revisio h3{margin:24px 0 10px}
+#revisio .meter{margin-top:24px}

@@ -13,6 +13,7 @@ const subjects=['Llengua','Ciències','Música']
 const times=['Avui','Demà','Divendres']
 const books=['El petit príncep','Mecanoscrit','Mar i cel']
 function demo(id,g,alt=false){
+if(id.startsWith('D'))return extraDemo(id,g)
 const action=(a,k='')=>btn(a,g?k:'')
 const arrow=icon('ChevronRight')
 const file=icon('FileText')
