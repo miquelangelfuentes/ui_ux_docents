@@ -81,7 +81,7 @@ lessons.push(...[
   [
     "D1",
     "1",
-    "Un nom per a cada concepte",
+    "Mantenir el mateix nom per a cada concepte",
     "Si un concepte canvia de nom entre la consigna i la resposta, pot semblar que es tracta de dues idees diferents. La coherència del vocabulari evita aquest dubte.",
     "Cal deduir que el consumidor primari també s’anomena herbívor.",
     "La consigna i les opcions fan servir el mateix terme.",
@@ -90,7 +90,7 @@ lessons.push(...[
   [
     "D2",
     "1",
-    "Etiquetes que es mantenen visibles",
+    "Mantenir visibles les etiquetes dels camps",
     "Quan el nom del camp desapareix en començar a escriure, és fàcil oblidar què s’hi demanava. Les etiquetes i les unitats han de continuar visibles mentre es revisa la resposta.",
     "En omplir els camps desapareixen les unitats.",
     "Pots revisar cada valor sense esborrar-lo.",
@@ -99,8 +99,8 @@ lessons.push(...[
   [
     "D3",
     "2",
-    "Contrast per llegir les dades",
-    "La projecció pot atenuar els colors. Des d’on seu l’alumnat, es llegeixen les xifres més petites? Es distingeixen bé els botons del fons?",
+    "Assegurar el contrast a la pantalla de l’aula",
+    "La projecció pot atenuar els colors. Des del fons de l’aula s’han de poder llegir les xifres més petites i distingir els botons.",
     "Costa distingir les dècimes de segon sobre el fons clar.",
     "Els dígits foscos permeten comparar els temps.",
     "Prepara una diapositiva amb una pregunta i les dades necessàries per respondre-la. Tria colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
@@ -108,7 +108,7 @@ lessons.push(...[
   [
     "D4",
     "2",
-    "Un focus fàcil de seguir",
+    "Distingir el focus del teclat de la resposta triada",
     "El focus indica quin control s’activarà amb el teclat. Ha de tenir un aspecte diferent del de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
     "Una línia pàl·lida costa de seguir quan canvies de nota.",
     "Un contorn gruixut identifica la nota abans de seleccionar-la.",
@@ -117,7 +117,7 @@ lessons.push(...[
   [
     "D5",
     "3",
-    "Pistes a demanda",
+    "Oferir pistes sense tapar la pregunta",
     "Una pista opcional permet intentar la tasca sense ajuda. Quan s’obre, la pregunta ha de continuar a la vista perquè es puguin relacionar totes dues.",
     "El procediment apareix abans del primer intent.",
     "Pots decidir quan obrir la pista i tornar-la a tancar.",
@@ -126,7 +126,7 @@ lessons.push(...[
   [
     "D6",
     "3",
-    "La tasca a primera vista",
+    "Mostrar la tasca a la primera pantalla",
     "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Cal desplaçar el full per descobrir la pregunta.",
     "La pregunta apareix al costat de la dada necessària.",
@@ -135,7 +135,7 @@ lessons.push(...[
   [
     "D7",
     "3",
-    "Només els camps pertinents",
+    "Mostrar només els camps de l’opció triada",
     "Un camp visible pot semblar obligatori. Si només apareixen els camps que corresponen a l’opció triada, queda més clar quina informació cal donar.",
     "Es demanen dades de llibres i webs alhora.",
     "Cada tipus de font mostra els camps que li corresponen.",
@@ -144,7 +144,7 @@ lessons.push(...[
   [
     "D8",
     "4",
-    "Una sortida quan no hi ha resultats",
+    "Oferir una sortida quan la cerca no dona resultats",
     "Quan una cerca no dona resultats, saber quins filtres hi ha actius ajuda a entendre el motiu. Una opció per retirar-los permet reprendre la tasca.",
     "La llista buida pot semblar un error de càrrega.",
     "L’avís explica que no s’han trobat amfibis i el botó permet tornar a veure tot el cens.",
@@ -153,7 +153,7 @@ lessons.push(...[
   [
     "D9",
     "4",
-    "Una activitat que es pot fer amb teclat",
+    "Permetre resoldre l’activitat amb el teclat",
     "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
     "Amb el tabulador i Retorn pots construir i corregir la frase.",
@@ -162,7 +162,7 @@ lessons.push(...[
   [
     "DA",
     "4",
-    "Controls que no es desplacen",
+    "Evitar que les pistes desplacin els botons",
     "Si una pista o un missatge d’error desplaça les opcions, l’alumnat pot prémer una resposta per equivocació. Reservar espai per al missatge manté els controls al seu lloc.",
     "La pista empeny la segona opció cap avall.",
     "La segona opció conserva la posició quan es mostra la pista.",
@@ -171,7 +171,7 @@ lessons.push(...[
   [
     "DB",
     "5",
-    "Barres amb una escala fidel",
+    "Fer començar a zero l’eix del gràfic de barres",
     "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
     "L’eix comença a 90 i la segona barra sembla el doble de llarga.",
     "Des de zero es veu la proporció entre els dos totals.",
@@ -180,7 +180,7 @@ lessons.push(...[
   [
     "DC",
     "5",
-    "Buits i punts aïllats als gràfics",
+    "Mostrar quan falten dades en un gràfic",
     "Un buit al gràfic indica que falta una mesura. Unir els punts a banda i banda podria suggerir que sabem què va passar entremig. Les estimacions s’han de distingir de les dades observades.",
     "La línia suggereix mesures durant dues hores sense registre.",
     "Els buits indiquen quan va fallar el sensor i el punt central continua visible.",
@@ -246,7 +246,7 @@ Object.assign(tasks,{
   "D2": [
     "6è de primària",
     "Educació física",
-    "Anota una cursa de 60 metres en 12 segons i comprova la velocitat mitjana. Amb els camps plens, on es veuen les unitats?"
+    "Anota una cursa de 60 metres en 12 segons i comprova la velocitat mitjana. Les unitats han de quedar visibles després d’escriure els valors."
   ],
   "D3": [
     "6è de primària",
@@ -281,7 +281,7 @@ Object.assign(tasks,{
   "D9": [
     "6è de primària",
     "Llengua catalana",
-    "Forma una pregunta amb les quatre peces. Es pot fer amb el tabulador i la tecla de retorn? I tocant les paraules?"
+    "Forma una pregunta amb les quatre peces. Compara l’ús del teclat amb la selecció tàctil."
   ],
   "DA": [
     "3r de primària",

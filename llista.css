@@ -75,7 +75,7 @@ summary .counts b{font-size:13px}
 @media(max-height:740px){.tracker{position:static}}
 #review textarea{width:100%;min-height:12em}
 .criterion small{color:#7b4511}
-.criterion a{display:flex;align-items:center;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none;min-height:44px}
+.criterion strong a{color:#193fab;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#9cafea;line-height:1.55}.criterion strong a .l{vertical-align:middle;display:inline-block;width:16px;height:16px}.criterion strong a:hover{text-decoration-color:currentColor}
 .criterion a:hover{text-decoration:underline}
 .sources{margin-top:32px}
 .sources h2{color:var(--ink);font-size:20px}

@@ -196,3 +196,9 @@ progress{flex:1;accent-color:var(--blue)}
 .board .rain button[aria-pressed=true]{outline:3px solid #183fae;outline-offset:2px}
 .board .rain button:focus-visible,.board button:focus-visible{outline:3px solid #142957;outline-offset:4px}
 .board button[aria-pressed=true]{box-shadow:inset 0 -3px #2548be}
+
+.lesson h2 small{display:block;font-size:15px;line-height:1.5;color:#2246ad;letter-spacing:0;margin-bottom:4px}
+.lab .lesson h2{align-items:flex-start;line-height:1.22;text-wrap:balance}
+.lab nav a{height:auto;line-height:1.35;white-space:normal;text-align:left}
+.lab nav a svg{flex-shrink:0}
+@media(min-width:931px){.lab nav{max-height:calc(100dvh - 45px);overflow-y:auto}}

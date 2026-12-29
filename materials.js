@@ -19,9 +19,9 @@ if(library){
   lookup('#clue').hidden=!help
   if(!help)lookup('#clue').open=false
   const notes={
-   wording:precise?['La pregunta especifica dilluns i dimarts.','Ara es pot saber quines dues barres cal comparar. Com ho explicaria l’alumnat?']:['La pregunta no diu quins dies cal comparar.','Si algú respon 4 i algú altre respon 8, poden tenir raó tots dos?'],
-   values:direct?['Cada barra porta el nombre de llibres.','Es poden comparar les quantitats sense haver de llegir l’escala. Us interessa practicar la resta o la lectura de l’escala?']:['Els valors es llegeixen a l’eix del gràfic.','Com esbrina l’alumnat quants llibres es van prestar dilluns?'],
-   help:help?['La pista es pot desplegar sota el gràfic.','L’alumnat pot intentar el càlcul abans de consultar l’ajuda. En quin moment la necessita?']:['La fitxa no inclou cap pista.','Observeu quina ajuda demana l’alumnat quan s’encalla.']
+   wording:precise?['La pregunta especifica dilluns i dimarts.','L’alumnat sap quines dues barres ha de comparar abans de començar el càlcul.']:['La pregunta no diu quins dies cal comparar.','La diferència pot ser de 4 o de 8 llibres segons els dies triats. Totes dues respostes són vàlides.'],
+   values:direct?['Cada barra porta el nombre de llibres.','Si l’objectiu és practicar la resta, tenir els valors a la vista permet centrar-se en el càlcul.']:['Els valors es llegeixen a l’eix del gràfic.','Abans de restar, l’alumnat ha de saber llegir l’escala del gràfic.'],
+   help:help?['La pista es pot desplegar sota el gràfic.','L’alumnat pot intentar el càlcul i consultar l’ajuda si s’encalla.']:['La fitxa no inclou cap pista.','Observeu quina ajuda demana l’alumnat quan s’encalla.']
   }
   const [ui,ux]=notes[change]
   lookup('#interface').textContent=ui
@@ -34,7 +34,7 @@ if(library){
   e.preventDefault()
   const n=Number(answer.value.trim().replace(',','.'))
   const precise=lookup('#wording').checked
-  feedback.textContent=!answer.value.trim()||!Number.isFinite(n)?'Escriu la diferència amb xifres.':n===8?'Entre dilluns i dimarts hi ha 8 llibres de diferència. 20 − 12 = 8.':!precise&&n===4?'Entre dimarts i dimecres hi ha 4 llibres de diferència. La pregunta també admet altres respostes.':precise?'Dimarts se’n van prestar 20 i dilluns, 12. Quants en falten per passar de 12 a 20?':'Quins dies has triat? Resta el valor més petit del més gran.'
+  feedback.textContent=!answer.value.trim()||!Number.isFinite(n)?'Escriu la diferència amb xifres.':n===8?'Entre dilluns i dimarts hi ha 8 llibres de diferència. 20 − 12 = 8.':!precise&&n===4?'Entre dimarts i dimecres hi ha 4 llibres de diferència. La pregunta també admet altres respostes.':precise?'Dimarts se’n van prestar 20 i dilluns, 12. Calcula quants llibres falten per passar de 12 a 20.':'Fixa’t en els dos dies que has triat. Resta el valor més petit del més gran.'
  }
  refresh('wording')
 }

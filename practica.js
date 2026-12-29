@@ -1,20 +1,20 @@
-const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sobre la Júlia. Quina acció has vist primer?
-26|3r de primària|Matemàtiques|Escriu primer 54 i després 56. Quin botó anticipa què passarà?
-11|5è de primària|Educació visual i plàstica|Tria el taller de collage. Les franges indiquen la dificultat? Comprova els tres tallers.
+const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sobre la Júlia. El botó destacat indica per on començar.
+26|3r de primària|Matemàtiques|Escriu primer 54 i després 56. El text del botó ha de deixar clar què passarà.
+11|5è de primària|Educació visual i plàstica|Tria el taller de collage. Els tallers tenen la mateixa dificultat, tot i que les franges poden suggerir el contrari.
 58|5è de primària|Medi natural|Anota les dades de cada planta. La A fa 8 cm i té 3 fulles. La B fa 12 cm i té 5 fulles.
 43|5è de primària|Geometria|Introdueix zero com a altura. Llegeix l’avís i corregeix la mesura.
 34|6è de primària|Expressió escrita|Localitza la part del conte que falta revisar i llegeix el comentari.
 33|6è de primària|Medi natural|L’aigua de la font ha d’estar entre 7,5 i 8,5 °C, inclosos els dos valors. Selecciona el primer registre que cal revisar.
-12|4t de primària|Català|Resol la fitxa. Quina de les dues consignes et permet començar abans?
-13|3r de primària|Ortografia|Prepara la revisió del dictat. Recupera la frase i corregeix la paraula mal escrita. Quantes finestres cal tancar?
+12|4t de primària|Català|Resol la fitxa. Compara el temps que necessites per entendre cada consigna.
+13|3r de primària|Ortografia|Prepara la revisió del dictat. Recupera la frase i corregeix la paraula mal escrita. Compta les finestres que has de tancar.
 14|6è de primària|Història|Localitza els apunts i fes servir la definició de gremi per respondre la pregunta.
 15|5è de primària|Llengua|Busca la notícia de la biblioteca i tria la frase que la resumeix millor.
 16|6è de primària|Medi natural|Busca la pregunta pendent i respon-la.
 17|4t de primària|Medi social|Reinicia les versions i intenta prémer el botó abans que arribi la foto. Després identifica la massa d’aigua.
-18|6è de primària|Literatura|Obre "La rateta que escombrava l’escaleta" tocant el títol. També funciona la fletxa?
+18|6è de primària|Literatura|Obre "La rateta que escombrava l’escaleta" tocant el títol. Compara aquesta acció amb prémer la fletxa.
 19|2n de primària|Lectura|Llegeix les pàgines 3 i 4. Torna a la 3 i indica quin animal surt primer.
 1A|6è de primària|Tutoria|Carrega el repàs i obre la pregunta de música. Observa els senyals d’espera.
-21|4t de primària|Càlcul|Comença el repte i resol el producte. En quin botó llegeixes millor el text?
+21|4t de primària|Càlcul|Comença el repte i resol el producte. Fixa’t en la llegibilitat del text de cada botó.
 22|5è de primària|Música|Consulta l’apartat sobre el compàs i calcula quantes pulsacions té el fragment.
 23|6è de primària|Meteorologia|Avui és 13 de maig. Decideix si pots saber la temperatura actual amb aquest registre.
 24|5è de primària|Literatura|Obre el capítol i respon la pregunta. Compara els encapçalaments.
@@ -22,8 +22,8 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 27|6è de primària|Geografia|Troba les temperatures del cim i de la vall i calcula quants graus les separen.
 28|6è de primària|Educació física|Busca què cal portar per fer el circuit.
 29|6è de primària|Estadística|Simula tres vots, dos per a la novel·la i un per a la poesia. Compara el recompte amb el percentatge anunciat.
-2A|5è de primària|Cartografia|Deixa només els rius al mapa. Quants tipus de control has utilitzat?
-31|6è de primària|Astronomia|Amplia la imatge i busca els raigs d’un cràter. Quins detalls pots distingir?
+2A|5è de primària|Cartografia|Deixa només els rius al mapa. Compara els controls que has fet servir a cada mapa.
+31|6è de primària|Astronomia|Amplia la imatge i busca els raigs d’un cràter. Compara el detall que conserva cada imatge en ampliar-la.
 32|6è de primària|Llengua catalana|Llegeix la frase i busca el significat de la paraula "cau".
 35|6è de primària|Literatura catalana|Recorre els títols amb el ratolí o el tabulador. Obre el conte en què un llop intenta fer caure tres cases.
 37|5è de primària|Matemàtiques|Abans de començar, intenta predir l’operació. Després resol-la.
@@ -31,22 +31,22 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 39|4t de primària|Botànica|Consulta les parts de la planta i passa als exercicis. Observa si l’índex es mou quan canvies de pàgina.
 3A|5è de primària|Pla lector|Tria un llibre i escriu per què el recomanaries. Observa com s’alineen els camps de la fitxa.
 41|6è de primària|Llengua catalana|Comença la lectura i passa a l’escriptura. Torna a buscar el botó per començar.
-42|3r de primària|Càlcul|Obre la pista i resol el càlcul. Quan amaguis la pista, fixa’t en l’avís que apareix. Et diu res que no sabies?
+42|3r de primària|Càlcul|Obre la pista i resol el càlcul. Quan amaguis la pista, l’avís repeteix un canvi que ja es veu.
 44|6è de primària|Matemàtiques|Quin material pesa entre 9,4 i 9,8 grams? Selecciona’l. Compara la posició dels decimals.
-45|6è de primària|Ciències naturals|Respon la pregunta sobre la fotosíntesi. En prémer el botó, esperaves canviar de pàgina?
+45|6è de primària|Ciències naturals|Respon la pregunta sobre la fotosíntesi. La fletxa pot fer pensar que el botó obre una altra pàgina.
 46|2n de primària|Comprensió lectora|Llegeix el fragment i identifica el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí del mapa fins que va trobar la font.
-47|3r de primària|Medi natural|Llegeix la pregunta sobre la cadena alimentària i respon-la. En quin fons et costa menys seguir el text?
+47|3r de primària|Medi natural|Llegeix la pregunta sobre la cadena alimentària i respon-la. Compara com afecta el fons a la lectura.
 48|6è de primària|Geografia|Reinicia les dues versions i intenta respondre tan aviat com puguis.
-49|5è de primària|Geometria|Marca primer el regle i després la resta del material. Calia seguir un ordre?
+49|5è de primària|Geometria|Marca primer el regle i després la resta del material. El material es pot marcar en qualsevol ordre.
 4A|6è de primària|Educació artística|Arrodoneix el marc amb el control. Observa el gruix de les quatre cantonades.
-51|5è de primària|Astronomia|Quin astre se situa entre els altres dos durant un eclipsi solar? On has trobat la pista?
-52|6è de primària|Medi natural|Fes baixar la sonda fins a la zona intermèdia. En quin dibuix es veuen més bé els límits de cada capa?
-53|4t de primària|Medi natural|Filtra per mar i simula que obre l’enllaç en un altre dispositiu. S’hi conserva la selecció?
+51|5è de primària|Astronomia|Quin astre se situa entre els altres dos durant un eclipsi solar? Fixa’t en la posició dels astres.
+52|6è de primària|Medi natural|Fes baixar la sonda fins a la zona intermèdia. Compara com es distingeixen les capes a cada dibuix.
+53|4t de primària|Medi natural|Filtra per mar i simula que obres l’enllaç en un altre dispositiu. Comprova si es conserva el filtre.
 54|6è de primària|Matemàtiques|Surt a les 8.05 h i fes una parada de 10 minuts a mig camí. Quina ruta et permet arribar exactament a les 9.00 h?
-55|5è de primària|Medi natural|Obre el selector i tria el procés correcte. En quina versió es pot llegir la pregunta sencera?
+55|5è de primària|Medi natural|Obre el selector i tria el procés correcte. Comprova si la pregunta es pot llegir sencera.
 56|6è de primària|Hort escolar|El primer grup rep 8 hores de llum i 20 ml d’aigua. Prepara un segon grup amb 30 ml per comparar només l’efecte del reg.
 57|4t de primària|Gramàtica|Toca els dos verbs de la frase per subratllar-los.
-59|6è de primària|Projecte interdisciplinari|Cerca la tasca d’enregistrament de sons. Quina icona t’orienta?
+59|6è de primària|Projecte interdisciplinari|Cerca la tasca d’enregistrament de sons. Fixa’t en la icona que identifica la tasca.
 5A|6è de primària|Competència digital|On pots consultar què s’avaluarà? Obre els recursos del projecte i busca la rúbrica.`.split('\n').map(line=>{const [key,...data]=line.split('|');return [key,data]}))
 
 function practice(m,id,g){

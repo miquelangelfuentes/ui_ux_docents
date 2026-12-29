@@ -95,7 +95,7 @@ inputs.forEach((c,i)=>c.onclick=e=>{
 })
 filter.onchange=()=>{update();if(filter.value!=='all')groups.forEach(g=>g.open=!g.hidden)}
 reset.onclick=()=>{
- if(!confirm('Voleu esborrar les valoracions i començar una altra revisió?'))return
+ if(!confirm('Si confirmes, s’esborraran totes les valoracions i podràs començar una altra revisió.'))return
  inputs.forEach(c=>c.dataset.value='')
  legacy.clear()
  filter.value='all'

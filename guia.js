@@ -35,7 +35,7 @@ function address(push){
  if(current)u.searchParams.set('consell',current)
  if(topic.selectedIndex)u.searchParams.set('tema',topic.value)
  const term=q.value.trim()
- if(term&&[...topics,...lessons.map(l=>l[2])].some(x=>clean(x)===clean(term)))u.searchParams.set('q',term)
+ if(term&&[...topics,...Object.values(previousTitles),...lessons.map(l=>l[2])].some(x=>clean(x)===clean(term)))u.searchParams.set('q',term)
  if(only)u.searchParams.set('desats','1')
  try{history[push?'pushState':'replaceState']({search:q.value},'',u)}catch{}
 }
@@ -51,7 +51,7 @@ function restore(){
 }
 function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
- items=lessons.filter(([id,t,name,desc])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([name,desc,topics[t]].join(' ')).includes(w)))
+ items=lessons.filter(([id,t,name,desc])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([name,desc,topics[t],previousTitles[id]].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
  $('index').setAttribute('role',current?'complementary':'main')
@@ -66,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Per on voleu començar a millorar el material?':descriptions[section]
+ $('summary').textContent=home?'Les categories agrupen els consells segons l’aspecte del material que voleu millorar.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -119,12 +119,12 @@ function show(){
  document.title=name+' | Disseny d’aula'
  reader.innerHTML=`<article>
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torna a ${topics[t]}</button><button id="save"></button></div>
- <h1 tabindex="-1">${name}</h1>
+ <h1 id="tipTitle" tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
  <section class="prompt"></section>
  <div id="status" role="status"></div>
 
- <details class="tryDesign"><summary>Prova el consell a l’aula</summary>
+ <details class="tryDesign"><summary aria-describedby="tipTitle">Prova dues versions del material</summary>
  <div class="challenge"><strong>${tasks[id][0]}, ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
  <div class="guides"><button id="again">${icon("RefreshCw")}Reinicia les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostra les guies</button></div>
  <div id="pair"></div>
@@ -132,8 +132,10 @@ function show(){
  ${credit(id)}
  </details>
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
- <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
- ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
+ <nav class="stepNav" aria-label="Altres consells">
+ ${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'<span><small>Anterior</small>'+items[idx-1][2]+'</span></button>':''}
+ ${idx<items.length-1?'<button class="nextTip" data-id="'+items[idx+1][0]+'"><span><small>Següent</small>'+items[idx+1][2]+'</span>'+icon('ChevronRight')+'</button>':''}
+ </nav></footer></article>`
  indicacionsIA.mount(reader.querySelector('.prompt'),template)
  samples()
 
