@@ -124,13 +124,13 @@ function show(){
  <section class="prompt"></section>
  <div id="status" role="status"></div>
 
- <details class="tryDesign"><summary aria-describedby="tipTitle">Prova dues versions del material</summary>
+ <section class="tryDesign"><h2 class="activityTitle">Prova dues versions del material</h2>
  <div class="challenge"><strong>${tasks[id][0]}, ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
  <div class="guides"><button id="again">${icon("RefreshCw")}Reinicia les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostra les guies</button></div>
  <div id="pair"></div>
 
  ${credit(id)}
- </details>
+ </section>
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <nav class="stepNav" aria-label="Altres consells">
  ${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'<span><small>Anterior</small>'+items[idx-1][2]+'</span></button>':''}
