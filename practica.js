@@ -4,7 +4,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 58|5è de primària|Medi natural|Anoteu les dades de cada planta. La A fa 8 cm i té 3 fulles. La B fa 12 cm i té 5 fulles.
 43|1r d’ESO|Geometria|Proveu una altura de zero. Llegiu l’avís i corregiu la mesura.
 34|6è de primària|Expressió escrita|Localitzeu la part del conte que falta revisar i llegiu el comentari.
-33|FP|Laboratori|Seleccioneu la mesura del 4 de febrer. Compareu com llegiu les unitats.
+33|FP|Laboratori|El protocol admet de 7,5 a 8,5 °C, amb els dos límits inclosos. Seleccioneu el primer registre que cal revisar.
 12|4t de primària|Català|Resoleu la fitxa. Quantes paraules heu de llegir abans d’escriure?
 13|3r de primària|Ortografia|Torneu al dictat sense perdre la frase. Compteu les finestres que cal tancar.
 14|2n d’ESO|Història|Busqueu els apunts sobre els gremis medievals.
@@ -12,7 +12,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 16|3r d’ESO|Biologia|Busqueu la pregunta pendent i responeu-la.
 17|4t de primària|Medi social|Reinicieu les versions i intenteu prémer el botó abans que arribi la foto. Després identifiqueu la massa d’aigua.
 18|4t d’ESO|Literatura|Obriu Mar i cel tocant el títol. Si no funciona, proveu la fletxa.
-19|2n de primària|Lectura|Passeu de la pàgina 3 a la 4 i torneu enrere.
+19|2n de primària|Lectura|Llegiu les pàgines 3 i 4. Torneu a la 3 i indiqueu quin animal surt primer.
 1A|2n d’ESO|Tutoria|Carregueu el repàs i obriu la pregunta de música. Observeu els senyals d’espera.
 21|4t de primària|Càlcul|Comenceu el repte i resoleu el producte. En quin botó llegiu millor el text?
 22|1r d’ESO|Música|Consulteu quin dia assaja el cor.
@@ -25,24 +25,24 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 2A|1r d’ESO|Cartografia|Deixeu només els rius al mapa. Quants tipus de control heu utilitzat?
 31|1r de batxillerat|Astronomia|Amplieu la imatge i busqueu els raigs d’un cràter. Quins detalls podeu distingir?
 32|FP|Anglès professional|Traduïu la instrucció del taller i compareu el resultat amb el resum.
-35|2n de batxillerat|Literatura catalana|Recorreu els títols amb el ratolí o el tabulador i obriu Mecanoscrit.
+35|2n de batxillerat|Literatura catalana|Recorreu els títols amb el ratolí o el tabulador. Obriu la novel·la de Pedrolo que explora la reconstrucció de la societat després d’una catàstrofe.
 37|5è de primària|Matemàtiques|Abans de començar, intenteu predir l’operació. Després resoleu-la.
 38|2n d’ESO|Orientació|Consulteu el mapa i després obriu els exercicis per indicar on és el refugi.
 39|4t de primària|Botànica|Consulteu les parts de la planta i passeu als exercicis. Fixeu-vos en les vores de la fitxa.
 3A|1r d’ESO|Pla lector|Escriviu el títol de l’últim llibre que heu llegit i deseu la fitxa de prova.
 41|3r d’ESO|Anglès|Comenceu la lectura i passeu a l’escriptura. Torneu a buscar el botó per començar.
 42|3r de primària|Càlcul|Activeu la pista, resoleu el càlcul i amagueu la pista. Llegiu els avisos que apareixen.
-44|FP|Anàlisi de materials|Seleccioneu la mostra de més massa. Compareu la posició dels decimals.
+44|FP|Anàlisi de materials|La balança ha de marcar 9,6 g amb una tolerància de ±0,2 g. Seleccioneu la mostra admissible. Compareu la posició dels decimals.
 45|2n d’ESO|Ciències naturals|Quina font d’energia aprofiten les plantes per fer la fotosíntesi? Editeu la resposta i deseu-la. Heu canviat de pàgina?
-46|2n de primària|Comprensió lectora|Llegiu aquesta història i responeu la pregunta. La Berta va perdre la clau. Després de buscar-la tot el matí, la va trobar a la butxaca.
-47|3r de primària|Medi natural|Trieu entre guineu i dofí. Escriviu el nom de l’animal que viu al bosc.
+46|2n de primària|Comprensió lectora|Llegiu el fragment i identifiqueu el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí, va trobar la font i va tornar a casa just abans de ploure.
+47|3r de primària|Medi natural|Llegiu la cadena alimentària del bosc i escriviu el nom de l’animal afectat. Compareu com seguiu les línies de text.
 48|6è de primària|Geografia|Reinicieu les dues versions i intenteu respondre tan aviat com pugueu.
 49|1r d’ESO|Dibuix tècnic|Marqueu primer el regle i després la resta del material. Calia seguir un ordre?
 4A|FP|Disseny gràfic|Arrodoniu el marc amb el control. Observeu el gruix de les quatre cantonades.
 51|1r d’ESO|Astronomia|Indiqueu quin astre queda al mig durant un eclipsi solar. On heu trobat la pista?
 52|1r de batxillerat|Ciències de la Terra|Feu baixar la sonda fins a la zona intermèdia. Compareu com es distingeixen les capes.
 53|4t de primària|Medi natural|Filtreu per mar i simuleu que obriu l’enllaç en un altre dispositiu. S’hi conserva la selecció?
-54|FP|Transport i logística|Seleccioneu el trajecte més llarg en temps. Compareu com localitzeu els minuts.
+54|FP|Transport i logística|Sortiu a les 8.05 h i feu una parada de 10 minuts a mig camí. Quina ruta us permet arribar exactament a les 9.00 h?
 55|5è de primària|Medi natural|Obriu el selector i trieu el procés correcte. Compareu l’espai que queda per a la pregunta.
 56|FP|Producció agroecològica|Ajusteu el reg a 30 ml i la llum a 12 hores. On busqueu cada control?
 57|4t de primària|Gramàtica|Toqueu els dos verbs de la frase per subratllar-los.
@@ -113,7 +113,7 @@ function practice(m,id,g){
    return 'Àrea del rectangle en cm² = '+(5*n).toLocaleString('ca')
   },first,host).value='-2';break}
  case '34':rows(['L’inici presenta els personatges.','Nus pendent. Expliqueu per què la protagonista fuig.','El final resol el conflicte.']);break
- case '33':rows(['És el dia anterior.','El 4 de febrer l’aigua era a 8 °C.','És el dia següent.']);break
+ case '33':rows(['7,5 °C és el límit inferior admès.','8 °C és dins de l’interval.','El 5 de febrer es van mesurar 9 °C, mig grau per sobre del límit.']);break
  case '12':answer('Adjectius',v=>v.toLowerCase().split(/[ ,]+/).filter(w=>w!=='i').sort().join()==='gris,tou'?'Exacte! Gris descriu el gat i tou descriu el coixí.':'Busqueu com són el gat i el coixí.');break
  case '13':{
   const close=()=>{m.textContent='Dictat. La plaça és plena.';say('Heu conservat la frase.')}
@@ -133,13 +133,13 @@ function practice(m,id,g){
  });break
  case '17':tap(first,()=>{say('Què hi ha davant de la cabana?');quiz(['Llac','Mar'],0,'És el llac de Braies.','Observeu les muntanyes que envolten l’aigua.')});break
  case '18':case '35':
-  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'Heu trobat l’obra de Guimerà.':'Busqueu el tercer títol.'):(i===1?'Heu trobat la novel·la de Pedrolo.':'Busqueu el segon títol.'))))
+  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'Heu trobat l’obra de Guimerà.':'Busqueu el tercer títol.'):(i===1?'A Mecanoscrit del segon origen, l’Alba i en Dídac sobreviuen a la destrucció.':'Busqueu una novel·la de ciència-ficció catalana.'))))
   if(!g&&id==='18')all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))say('El títol no obre el llibre. Proveu la fletxa.')});break
  case '19':{
   let page=3
   const turn=d=>{page=Math.max(1,Math.min(8,page+d));one('.row span:last-child').textContent=page+' / 8'
    one('.title').nextSibling.textContent=['Es feia fosc.','El bosc callava.','La guineu va treure el cap del cau.','Un mussol va obrir els ulls.','La lluna brillava.','Es va sentir un crit.','El mussol va volar.','Va tornar el silenci.'][page-1];say('Pàgina '+page)}
-  tap(one('.row'),()=>turn(-1));tap(first,()=>turn(1));break}
+  tap(one('.row'),()=>turn(-1));tap(first,()=>turn(1));quiz(['Guineu','Mussol'],0,'La guineu surt del cau abans que el mussol obri els ulls.','El mussol apareix a la pàgina 4. Qui apareix a la 3?');break}
  case '1A':all('.row').forEach(r=>r.hidden=true);add('Carregueu el repàs',e=>{
   e.target.hidden=true;all('.row').forEach(r=>r.hidden=false);say('S’està carregant el repàs…')
   setTimeout(()=>{if(!m.isConnected)return
@@ -179,8 +179,9 @@ function practice(m,id,g){
   answer(id==='45'?'Resposta':'Títol',txt=>'Desat en aquesta prova. '+txt,first).value=v;break}
  case '41':tap(first,()=>{if(m.dataset.next){panel.replaceChildren();answer('Frase en anglès',v=>'Frase de prova. '+v)}else say('The sun came out after the storm.')});nextPage(m.dataset.next?'Lectura':'Escriptura');break
  case '42':answer('Producte',number(54,'Resteu 6 a 60.'));break
- case '44':rows(['Compareu 9,5 amb 10,0.','Correcte. La pedra calcària pesa 10 g.','És la mostra més lleugera.']);break
- case '46':case '47':answer('Nom',v=>v.toLowerCase().replace(/^(la |una )/,'').replace(/[.!]$/,'')===(id==='46'?'berta':'guineu')?'Correcte!':id==='46'?'Qui va perdre la clau?':'El dofí viu a l’aigua.');break
+ case '44':rows(['El suro pesa 9,5 g. És dins de l’interval de 9,4 a 9,8 g.','10 g supera el límit superior de 9,8 g.','7 g és inferior al mínim de 9,4 g.']);break
+ case '46':answer('Nom',v=>/^(la )?berta[.!]?$/i.test(v)?'La Berta fa el recorregut. El pronom "ella" es refereix a la Berta.':'Qui segueix el camí, troba la font i torna a casa?');break
+ case '47':answer('Animal',v=>/^(les |una |l’|l')?erug(a|ues)[.!]?$/i.test(v)?'Les erugues tenen menys depredadors i en podrien sobreviure més.':'Quin animal mengen les mallerengues?');break
  case '48':if(!g&&!matchMedia('(prefers-reduced-motion: reduce)').matches)all('.row').forEach((el,i)=>{el.inert=true;setTimeout(()=>el.inert=false,600+i*700)});rows(['Milà és a la Llombardia.','Correcte, Roma és la capital.','Venècia és al Vèneto.']);break
  case '49':all('li').forEach(li=>tap(li,()=>{li.classList.toggle('packed');say(all('.packed').length+' de 3 materials preparats.')}));break
  case '51':quiz(['Sol','Lluna','Terra'],1,'La Lluna queda entre el Sol i la Terra i projecta una ombra sobre la Terra.','Quin astre tapa el Sol quan el mirem des de la Terra?');break
@@ -206,7 +207,7 @@ function practice(m,id,g){
   s.dispatchEvent(new Event('change',{bubbles:true}))
   say(!old?'Trieu primer un hàbitat.':g?'Es conserva el filtre de '+old.toLowerCase()+'.':'Torneu a veure tots els animals.')
  });break
- case '54':rows(['45 minuts. Hi ha un trajecte més llarg.','Exacte, el tren triga una hora.','25 minuts és el temps més curt.'],g?'tr:has(td)':'.row');break
+ case '54':rows(['A Olot arribeu a les 9.00 h. Són 45 minuts de viatge i 10 de parada.','A Barcelona arribeu a les 9.15 h.','A Vic arribeu a les 8.40 h.'],g?'tr:has(td)':'.row');break
  case '55':one('.field').innerHTML='<select aria-label="Procés"><option>Trieu</option><option>Evaporació</option><option>Condensació</option><option>Precipitació</option></select>'
  one('select').onchange=e=>say(e.target.selectedIndex===2?'Sí, el vapor es transforma en gotetes.':'Busqueu el pas de vapor a líquid.');break
  case '56':{

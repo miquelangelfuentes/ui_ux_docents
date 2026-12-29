@@ -33,14 +33,26 @@ function activitySVG(label,h,body){
  return '<svg class="lessonArt" role="img" aria-label="'+label+'" viewBox="0 0 360 '+h+'" font-family="Manrope, sans-serif" font-size="16" font-weight="700" fill="#172747">'+body+'</svg>'
 }
 {
- const forms=['<circle cx="50" cy="50" r="36"/>','<path d="M50 10 92 87H8Z"/>','<rect x="17" y="17" width="66" height="66"/>']
- const {board,find,buttons,result}=activity(0,'On és el triangle?',
- '<div class="shapes">'+forms.map((s,i)=>'<button aria-label="'+['Cercle','Triangle','Quadrat'][i]+'"><svg viewBox="0 0 100 100" aria-hidden="true" fill="#2450c2" stroke="white" stroke-width="4">'+s+'</svg></button>').join('')+'</div><small>Foto de <a href="https://unsplash.com/@lucabravo">Luca Bravo</a> a <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</small>',['Traieu el fons'])
- toggle(buttons[0],'Traieu el fons','Recupereu el fons',on=>{find('.shapes').classList.toggle('plainScene',on);find('small').hidden=on})
- selectAnswer(board,'.shapes button',b=>{
-  const name=b.getAttribute('aria-label')
-  result(name==='Triangle'?'Sí! Té tres costats i tres puntes.':name==='Cercle'?'El cercle és rodó. Busqueu tres puntes.':'El quadrat té quatre costats. Busqueu-ne tres.',name==='Triangle')
+ let second=false
+ const {board,find,buttons,result}=activity(0,'', '<div class="garden"></div><small>Foto de <a href="https://unsplash.com/@lucabravo">Luca Bravo</a> a <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</small><div class="answerRow"></div>',['Traieu la fotografia','Proveu el segon hort'])
+ function draw(){
+  const [w,h]=second?[8,3]:[6,4],x=180-16*w,y=100-16*h
+  find('strong').textContent='Hort '+(second?'B':'A')+' — Quina longitud de tanca cal?'
+  let cells=''
+  for(let i=0;i<w;i++)for(let j=0;j<h;j++)cells+='<rect x="'+(x+i*32)+'" y="'+(y+j*32)+'" width="32" height="32" fill="#c6efda" fill-opacity=".85" stroke="#548070"/>'
+  find('.garden').innerHTML=activitySVG('Hort rectangular de '+w+' metres per '+h+' metres. Cada quadrat fa un metre de costat.',215,cells+
+   '<rect x="'+x+'" y="'+y+'" width="'+w*32+'" height="'+h*32+'" stroke="#064f40" stroke-width="4" fill="none"/><g text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke"><text x="180" y="'+(y-10)+'">'+w+' m</text><text x="'+(x-24)+'" y="106">'+h+' m</text><text x="180" y="202">Cada quadrat fa 1 m de costat</text></g>')
+  find('.answerRow').innerHTML=[w+h,20,22,24].map(v=>'<button>'+v+' m</button>').join('')
+  buttons[1].textContent=second?'Torneu al primer hort':'Proveu el segon hort'
+  result()
+ }
+ toggle(buttons[0],'Traieu la fotografia','Recupereu la fotografia',on=>{find('.garden').classList.toggle('plainScene',on);find('small').hidden=on})
+ buttons[1].onclick=()=>{second=!second;draw()}
+ selectAnswer(board,'.answerRow button',b=>{
+  const v=parseInt(b.textContent),ok=v===(second?22:20)
+  result(ok?(second?'8 + 3 + 8 + 3 = 22 m. Tots dos horts fan 24 m², però el segon necessita 2 m més de tanca.':'6 + 4 + 6 + 4 = 20 m. Ara compareu-ho amb el segon hort.'):v===24?'24 m² és la superfície. Per a la tanca cal sumar els quatre costats.':v<15?'Només heu comptat dos costats. I els dos oposats?':'Torneu a sumar les mides dels quatre costats d’aquest hort.',ok)
  })
+ draw()
 }
 {
  const sentences=[['La Jana recull fulles al parc',2,'Què fa la Jana?'],['Els ocells petits canten cada matí',3,'Què fan els ocells?']]
@@ -69,7 +81,7 @@ function activitySVG(label,h,body){
  paint()
 }
 {
- const {board,find,buttons,result}=activity(2,'Quina etiqueta assenyala la tija?',
+ const {board,find,buttons,result}=activity(2,'Quina part transporta l’aigua de les arrels a les fulles?',
  '<div class="plant">'+activitySVG('Planta amb una flor groga, fulles, tija verda i arrels sota terra.',276,`
  <rect y="195" width="360" height="81" rx="8" fill="#f3e2cc"/>
  <g stroke="#98613c" fill="none" stroke-width="4" stroke-linecap="round"><path d="M183 193q-6 28-45 47m46-39q2 34 31 52m-30-52-13 60m6-48-36 8m44-11 38 14m-51 8-20 21m43-29 34 17"/></g>
@@ -141,11 +153,11 @@ function activitySVG(label,h,body){
 }
 {
  const narration='En aquest trimestre de tardor, la precipitació augmenta del setembre a l’octubre. Al novembre torna a baixar, però supera la del setembre.'
- const {board,find,buttons,result}=activity(5,'Precipitació mensual (mm)',
+ const {board,find,buttons,result}=activity(5,'Quin mes concentra el 50 % de la pluja trimestral? (mm)',
  '<div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amagueu el paràgraf'])
  board.insertAdjacentHTML('afterend','<details><summary>Text de suport per a la narració</summary>'+narration+'</details>')
  toggle(buttons[0],'Amagueu el paràgraf','Mostreu el paràgraf',on=>find('.duplicate').hidden=on)
- selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'Correcte! A l’octubre es van registrar 90 mm.':'Compareu l’altura de les tres barres i trieu la més alta.',ok)})
+ selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 ÷ 180 = 0,5.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
 }
 {
  const {board,find,buttons,result}=activity(6,'Com canvia la variable total?',

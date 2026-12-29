@@ -165,12 +165,11 @@ progress{flex:1;accent-color:var(--blue)}
 .board .result:not(:empty){font-weight:650;margin-top:16px}
 .board button:focus-visible{outline-offset:2px}
 .board button:hover,.board button[aria-pressed=true]{background:#dbe6ff;outline:2px solid #2955cd;color:#163880}
-.shapes,.words,.town,.rain,.plant,.circuit{margin:18px auto}
-.shapes{display:flex;align-items:center;padding:22px 6px;background:#eef2f8 url(braies.jpg) center/cover;border-radius:12px}
-.shapes.plainScene{background-image:none}
-.shapes button{padding:0;width:30%;background:none}
-.shapes button:hover,.shapes button[aria-pressed=true]{background:#ffffffcc}
-.shapes svg{width:100%}
+.garden,.words,.town,.rain,.plant,.circuit{margin:18px auto}
+.garden{background:#eef2f8 url(braies.jpg) center/cover;border-radius:12px}
+.garden.plainScene{background-image:none}
+.garden svg{width:100%;display:block}
+#board0 .answerRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .words,.town,.rain{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .words button,.town button,.rain button{margin:0;justify-content:center;font-size:16px}
 .hinted .words button:nth-child(3),.hinted .words button:nth-child(4){box-shadow:inset 0 0 0 2px #ad5600;background:#fff2cf;color:#5a3308}
@@ -204,3 +203,4 @@ progress{flex:1;accent-color:var(--blue)}
 .traceTable td,.traceTable th{padding:4px}
 }
 
+@media(max-width:600px){#board0 .answerRow{display:grid;grid-template-columns:repeat(2,1fr)}#board0 .answerRow button{justify-content:center;width:100%}}
