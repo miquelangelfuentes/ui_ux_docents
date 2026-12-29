@@ -482,6 +482,12 @@ function table(rows){
  return '<table>'+rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th scope="col">'+v+'</th>').join('')+'</tr>').join('')+'</table>'
 }
 function illustration(id){
+ if(typeof recursosFitxes!=='undefined'&&Object.hasOwn(recursosFitxes,id))return recursosFitxes[id]
+ if(id==='intro'&&!library){
+  let settings=[]
+  try{settings=JSON.parse(localStorage.getItem(prefix+'settings'))||[]}catch{}
+  return loans(!!settings[1])+(settings[2]?'<p>Pista. Resteu la quantitat més petita de la més gran.</p>':'')
+ }
  switch(id){
  case 'intro':return loans(lookup('#values').checked)+(lookup('#help').checked?'<p>Pista. Resteu la quantitat més petita de la més gran.</p>':'')
  case '58':return ['A','B'].map(n=>'<h3>Mongetera '+n+'</h3><p>Alçària (cm) _______　 Nombre de fulles _______</p>').join('')
@@ -583,11 +589,13 @@ lookup('#printSheet').onclick=()=>{
  document.body.append(printable)
  try{window.print()}finally{printable.remove()}
 }
-function openSheet(id){
+function openSheet(id,key,mode='edit'){
+ editor.classList.toggle('viewOnly',mode==='view')
+ lookup('#editorTitle').textContent=mode==='view'?'Vista prèvia':'Adapteu la fitxa'
  const [name,objective,source,task]=materials[id]
- editingId=id==='intro'?id+(lookup('#wording').checked?'-precise':'-open'):id
+ editingId=key||(id==='intro'?id+(lookup('#wording').checked?'-precise':'-open'):id)
  lookup('#goal').textContent='L’objectiu és '+objective+'.'
- original=[name,source,id==='intro'?question():task]
+ original=[name,source,id==='intro'?(editingId==='intro-precise'?'Quants llibres més es van prestar dimarts que dilluns?':'Quina diferència hi ha entre els préstecs?'):task]
  const saved=readDraft(editingId)
  fill(saved||original)
  restore.disabled=!saved
@@ -595,6 +603,12 @@ function openSheet(id){
  paper.querySelector('.resource').innerHTML=illustration(id)
  paper.querySelector('.sourceText').lang=['32','41','P3'].includes(id)?'en':'ca'
  preview()
+ if(mode==='print'){
+  const img=paper.querySelector('img')
+  if(img&&!img.complete)img.decode().catch(()=>{}).then(()=>lookup('#printSheet').click())
+  else lookup('#printSheet').click()
+  return
+ }
  editor.showModal()
  editor.scrollTop=0
 }
@@ -617,6 +631,12 @@ window.attachSheet=()=>{
  host.append(goal)
  action(host,id)
  teacherRequest(id)
+}
+if(lookup('#sheets')){
+ window.sheetStore={materials,readDraft,openSheet,remove(key){
+  localStorage.removeItem(prefix+key)
+  temporary.delete(key)
+ }}
 }
 if(library)action(lookup('#adapt'),'intro')
 if(lookup('#reader'))window.attachSheet()
