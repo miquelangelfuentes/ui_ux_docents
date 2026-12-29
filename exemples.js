@@ -43,7 +43,7 @@ case '18':case '35':return title('Lectures')+readings()
 case '19':return title('El bosc adormit')+'La guineu va treure el cap del cau.'+row(g?'Anterior':'A','3 / 8')+btn(g?'Pàgina següent':'B')
 case '1A':return title('Preguntes de repàs')+list(subjects,()=>row('<i class="bone"></i>',g?'<i class="bone short"></i>':icon('Loader')+' Carregant…'))
 case '21':return title('Càlcul mental')+'Practica les multiplicacions.<div>'+btn('Comença el repte')+'</div>'
-case '22':return title('El ritme del cor')+menu(['Partitures','Compàs de quatre per quatre','Exercicis'],g?['BookOpen','Calendar','Pencil'].map(icon):['📚','📅','✏️'])
+case '22':return title('El ritme del cor')+menu(['Partitures','Compàs de quatre per quatre','Exercicis'],g?['BookOpen','Music','Pencil'].map(icon):['📚','🎵','✏️'])
 case '23':return title('Temperatura del pati')+row('12 de maig, 10 h','18 °C')+(g?'':'<span style="color:#087044">● En directe</span>')
 case '24':return (g?'':'<small>ACTIVITAT DE LECTURA</small>')+title('Lectura del capítol 3')+'Què descobreix la protagonista?<div>'+btn('Obre el llibre')+'</div>'
 case '25':return title('La taula del set')+'<div class="scroll" tabindex="0" aria-label="Taula del set">'+list([1,2,3,4,5,6,7,8,9,10],i=>row('7 × '+i,i*7))+'</div>'
@@ -72,7 +72,7 @@ case '53':return '<div class="url">'+icon('Link')+' <span>materials.example/</sp
 case '54':return title('Quina ruta et permet arribar a les 9.00 h?')+(g?'<table><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr>':'')+list(['Olot','Barcelona','Vic'],(x,i)=>{let cells=[x,['Bus','Tren','Cotxe'][i],[45,60,25][i]+' min'];return g?'<tr><td>'+cells.join('</td><td>')+'</td></tr>':row(cells.join(' | '))})+(g?'</table>':'')
 case '55':return title('El cicle de l’aigua')+'<div class="squeeze"><span>Quin procés forma els núvols?</span>'+field('Condensació '+icon('ChevronDown'))+'</div>'
 case '56':return title('Germinació')+(g?'':btn('Canvia la llum','muted')+btn('Canvia l’aigua','muted'))+lines(['8 h de llum','20 ml d’aigua'],g?[btn('Canvia la llum','muted'),btn('Canvia l’aigua','muted')]:['',''])
-case '57':return (g?'':title('Bon dia, classe!')+'Quina alegria tornar-te a veure!')+title('Subratlla els verbs')+'La Jana corre pel parc i saluda els amics.'
+case '57':return title(g?'2 tasques pendents':'Bon dia, classe!')+lines(['Lectura','Dictat','Verbs'],['Feta','Pendent','Pendent'])
 case '59':return title('Projecte interdisciplinari')+menu(subjects,(g?['BookOpen','Microscope','Music']:['Square','Square','Square']).map(icon))
 case '5A':return title('Fonts per al projecte')+'On consultaràs els criteris d’avaluació?'+'<div class="logos">'+list(['Google Drive','YouTube','Google Classroom'],(x,i)=>'<span tabindex="0" role="img" aria-label="'+x+'" title="'+x+'"><svg viewBox="0 0 32 32">'+['<path fill="#159960" d="M11 3h10L9 25H0Z"/><path fill="#fabc05" d="M11 3h10l11 20H22Z"/><path fill="#3880ea" d="M0 22h32l-5 7H5Z"/>','<rect y="5" width="32" height="22" rx="6" fill="red"/><path d="M13 11v10l9-5" fill="white"/>','<rect y="3" width="32" height="26" fill="#ffc632"/><path fill="#108865" d="M3 6h26v20H3Z"/><circle fill="white" cx="16" cy="13" r="3"/><path fill="white" d="M10 21q6-10 12 0"/>'][i]+'</svg>'+(g?'<span>'+x+'</span>':x)+'</span>')+'</div>'
 }

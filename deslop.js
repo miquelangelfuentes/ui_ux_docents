@@ -85,7 +85,7 @@ lessons.push(...[
     "Si un concepte canvia de nom entre la consigna i la resposta, pot semblar que es tracta de dues idees diferents. La coherència del vocabulari evita aquest dubte.",
     "La pregunta parla de consumidors primaris, però l’opció diu \"Herbívor\". Per encertar-la, l’alumnat ha de relacionar els dos termes a més d’entendre la cadena alimentària.",
     "Quan la categoria té el mateix nom a la pregunta i a les opcions, l’alumnat pot centrar-se en què menja el conill per classificar-lo.",
-    "Crea una activitat de classificació. Fes servir els mateixos noms de categoria al llarg de tota l’activitat, també al solucionari."
+    "Crea una activitat web de classificació. Fes servir els mateixos noms de categoria al llarg de tota l’activitat, també al solucionari."
   ],
   [
     "D2",
@@ -94,7 +94,7 @@ lessons.push(...[
     "Quan el nom del camp desapareix en començar a escriure, és fàcil oblidar què s’hi demanava. Les etiquetes i les unitats han de continuar visibles mentre es revisa la resposta.",
     "Un cop escrits els nombres, ja no es veu quina casella correspon als metres. Si l’alumnat intercanvia la distància i el temps, li costarà detectar-ho.",
     "Les unitats al costat dels camps plens permeten comprovar què representa cada valor abans de calcular la velocitat.",
-    "Dissenya un registre digital d’observacions. Situa les etiquetes fora de les caselles i deixa les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
+    "Dissenya un registre web d’observacions. Situa les etiquetes fora de les caselles i deixa les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
   ],
   [
     "D3",
@@ -103,7 +103,7 @@ lessons.push(...[
     "La projecció pot atenuar els colors. Des del fons de l’aula s’han de poder llegir les xifres més petites i distingir els botons.",
     "Amb poc contrast, la coma decimal es pot confondre amb el fons. Llegir malament les dècimes pot fer triar un fragment que supera els 30 segons.",
     "Les dècimes es distingeixen bé i l’alumnat pot comparar les durades amb el límit de temps, fins i tot quan la diferència és petita.",
-    "Prepara una diapositiva amb una pregunta i les dades necessàries per respondre-la. Tria colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
+    "Prepara una pàgina web amb una pregunta i les dades necessàries per respondre-la. Tria colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
   ],
   [
     "D4",
@@ -112,7 +112,7 @@ lessons.push(...[
     "El focus indica quin control s’activarà amb el teclat. Ha de tenir un aspecte diferent del de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
     "Si es perd de vista el contorn mentre es prem el tabulador, es pot activar una nota diferent de la que s’havia identificat a l’escala.",
     "El contorn permet seguir el desplaçament del teclat i confirmar que s’ha arribat a la nota desitjada abans de prémer Retorn.",
-    "Programa una pregunta amb diverses opcions. Indica amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
+    "Programa una pregunta interactiva amb diverses opcions. Indica amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
   ],
   [
     "D5",
@@ -121,7 +121,7 @@ lessons.push(...[
     "Una pista opcional permet intentar la tasca sense ajuda. Quan s’obre, la pregunta ha de continuar a la vista perquè es puguin relacionar totes dues.",
     "Veure el procediment d’entrada permet seguir els passos sense decidir què s’ha de restar. Una resposta correcta pot amagar que l’alumnat encara no sap plantejar el problema.",
     "Amb la pista tancada, l’alumnat pot decidir com repartir el cost. Si s’encalla, pot consultar el primer pas sense perdre de vista les dades.",
-    "Planteja un repte amb dues pistes que es puguin obrir per separat. Fes que la primera orienti l’atenció i la segona suggereixi com començar. Mantén la pregunta visible."
+    "Crea un repte web amb dues pistes que es puguin obrir per separat. Fes que la primera orienti l’atenció i la segona suggereixi com començar. Mantén la pregunta visible."
   ],
   [
     "D6",
@@ -130,7 +130,7 @@ lessons.push(...[
     "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Com que la pregunta queda fora de la primera pantalla, l’alumnat pot llegir tota la història dels mapes sense saber quina informació necessita per calcular la distància.",
     "Llegir la pregunta al costat de l’escala permet relacionar els centímetres del mapa amb la distància real sense haver de buscar la dada entre els paràgrafs.",
-    "Dissenya una activitat que es pugui començar sense desplaçar la pantalla. Posa les dades imprescindibles al costat de la pregunta i deixa l’ajuda en un apartat desplegable."
+    "Dissenya una activitat web que es pugui començar sense desplaçar la pantalla. Posa les dades imprescindibles al costat de la pregunta i deixa l’ajuda en un apartat desplegable."
   ],
   [
     "D7",
@@ -139,7 +139,7 @@ lessons.push(...[
     "Un camp visible pot semblar obligatori. Si només apareixen els camps que corresponen a l’opció triada, queda més clar quina informació cal donar.",
     "El camp de l’editorial pot fer pensar que cal omplir-lo també per a una pàgina web. L’alumnat pot perdre temps buscant una dada que no se li demana.",
     "En triar el tipus de font, només queden els camps pertinents. Això ajuda a identificar quina informació cal recollir per poder-la tornar a consultar.",
-    "Prepara un formulari amb diverses maneres de presentar el treball. Mostra només els camps necessaris per a l’opció triada i conserva les respostes si se’n tria una altra."
+    "Prepara un formulari web amb diverses maneres de presentar el treball. Mostra només els camps necessaris per a l’opció triada i conserva les respostes si se’n tria una altra."
   ],
   [
     "D8",
@@ -148,7 +148,7 @@ lessons.push(...[
     "Quan una cerca no dona resultats, saber quins filtres hi ha actius ajuda a entendre el motiu. Una opció per retirar-los permet reprendre la tasca.",
     "Una llista buida no permet distingir si la cerca ha fallat o si no hi ha registres. L’alumnat podria concloure que al pati no hi ha amfibis.",
     "L’avís aclareix que el cens no recull observacions d’amfibis. Treure el filtre permet consultar la resta de registres i interpretar què s’ha observat realment.",
-    "Prepara un catàleg amb filtres. Quan una combinació no doni resultats, indica quins filtres s’han aplicat i permet treure’n un sense perdre els altres."
+    "Prepara un catàleg web amb filtres. Quan una combinació no doni resultats, indica quins filtres s’han aplicat i permet treure’n un sense perdre els altres."
   ],
   [
     "D9",
@@ -157,7 +157,7 @@ lessons.push(...[
     "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Qui necessita el teclat no pot seleccionar les paraules. Encara que sàpiga construir la pregunta, no té manera de demostrar-ho.",
     "Amb el tabulador i la tecla de retorn es pot triar cada paraula. L’opció de desfer permet corregir l’ordre sense haver de començar de nou.",
-    "Crea una activitat per ordenar quatre elements amb el teclat. Indica la posició de cada element després de moure’l. Permet desfer qualsevol canvi abans de comprovar l’ordre."
+    "Crea una activitat web per ordenar quatre elements amb el teclat. Indica la posició de cada element després de moure’l. Permet desfer qualsevol canvi abans de comprovar l’ordre."
   ],
   [
     "DA",
@@ -166,7 +166,7 @@ lessons.push(...[
     "Si una pista o un missatge d’error desplaça les opcions, l’alumnat pot prémer una resposta per equivocació. Reservar espai per al missatge manté els controls al seu lloc.",
     "Quan apareix la pista, la segona opció es desplaça. Qui va a corregir el verb pot prémer un espai buit i pensar que la resposta no funciona.",
     "L’espai reservat a la pista manté el verb al mateix lloc. L’alumnat pot rellegir el subjecte i corregir la concordança sense tornar a buscar l’opció.",
-    "Prepara una pregunta de tria múltiple amb una pista. Reserva espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
+    "Prepara una pregunta de tria múltiple al web amb una pista. Reserva espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
   ],
   [
     "DB",
@@ -175,7 +175,7 @@ lessons.push(...[
     "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
     "L’eix comença a 90. Per això la barra de 110 peces sembla el doble de llarga que la de 100 i pot fer pensar que un grup té el doble de peces.",
     "Amb l’eix a zero, la llargada de les barres respecta la proporció entre els grups. L’alumnat pot contrastar la petita diferència que veu amb les 10 peces que obté restant.",
-    "Construeix un gràfic de barres amb quatre quantitats properes. Fes servir una escala que comenci a zero i tingui intervals iguals. Indica la unitat a l’eix perquè l’alumnat pugui expressar la diferència entre el valor més alt i el més baix."
+    "Construeix al web un gràfic de barres amb quatre quantitats properes. Fes servir una escala que comenci a zero i tingui intervals iguals. Indica la unitat a l’eix perquè l’alumnat pugui expressar la diferència entre el valor més alt i el més baix."
   ],
   [
     "DC",
@@ -184,7 +184,7 @@ lessons.push(...[
     "Un buit al gràfic indica que falta una mesura. Unir els punts a banda i banda podria suggerir que sabem què va passar entremig. Les estimacions s’han de distingir de les dades observades.",
     "La línia travessa hores en què el sensor no va registrar cap valor. L’alumnat pot interpretar com a temperatures mesurades les que només podria estimar.",
     "Els buits separen la lectura de les 11 h de les hores sense registre. Així es pot identificar el valor de 16 °C sense suposar què va passar abans o després.",
-    "Representa set moments en un gràfic. Deixa dues mesures sense registrar i un punt aïllat entre els dos buits. Demana què es pot saber del gràfic i què només es pot estimar."
+    "Representa al web set moments en un gràfic. Deixa dues mesures sense registrar i un punt aïllat entre els dos buits. Demana què es pot saber del gràfic i què només es pot estimar."
   ]
 ])
 Object.assign(lessonMeta,{

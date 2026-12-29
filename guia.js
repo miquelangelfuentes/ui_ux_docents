@@ -66,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Les categories agrupen els consells segons l’aspecte del material que voleu millorar.':descriptions[section]
+ $('summary').textContent=home?'Trieu quin aspecte del vostre recurs web voleu millorar. Cada consell inclou una indicació per a la IA i dues versions interactives d’una activitat de primària.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -124,7 +124,7 @@ function show(){
  <section class="prompt"></section>
  <div id="status" role="status"></div>
 
- <section class="tryDesign"><h2 class="activityTitle">Prova dues versions del material</h2>
+ <section class="tryDesign"><h2 class="activityTitle">Compara les dues versions del recurs web</h2>
  <div class="challenge"><strong>${tasks[id][0]}, ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
  <div class="guides"><button id="again">${icon("RefreshCw")}Reinicia les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostra les guies</button></div>
  <div id="pair"></div>

@@ -37,7 +37,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 46|2n de primària|Comprensió lectora|Llegeix el fragment i identifica el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí del mapa fins que va trobar la font.
 47|3r de primària|Medi natural|Llegeix la pregunta sobre la cadena alimentària i respon-la. Compara com afecta el fons a la lectura.
 48|6è de primària|Geografia|Reinicia les dues versions i intenta respondre tan aviat com puguis.
-49|5è de primària|Geometria|Marca primer el regle i després la resta del material. El material es pot marcar en qualsevol ordre.
+49|5è de primària|Geometria|Marca el material que ja tens a punt en l’ordre que vulguis.
 4A|6è de primària|Educació artística|Arrodoneix el marc amb el control. Observa el gruix de les quatre cantonades.
 51|5è de primària|Astronomia|Quin astre se situa entre els altres dos durant un eclipsi solar? Fixa’t en la posició dels astres.
 52|6è de primària|Medi natural|Fes baixar la sonda fins a la zona intermèdia. Compara com es distingeixen les capes a cada dibuix.
@@ -45,7 +45,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 54|6è de primària|Matemàtiques|Surt a les 8.05 h i fes una parada de 10 minuts a mig camí. Quina ruta et permet arribar exactament a les 9.00 h?
 55|5è de primària|Medi natural|Obre el selector i tria el procés correcte. Comprova si la pregunta es pot llegir sencera.
 56|6è de primària|Hort escolar|El primer grup rep 8 hores de llum i 20 ml d’aigua. Prepara un segon grup amb 30 ml per comparar només l’efecte del reg.
-57|4t de primària|Gramàtica|Toca els dos verbs de la frase per subratllar-los.
+57|4t de primària|Llengua catalana|Comprova quantes tasques et queden i obre la de verbs. Selecciona els dos verbs de la frase.
 59|6è de primària|Projecte interdisciplinari|Cerca la tasca d’enregistrament de sons. Fixa’t en la icona que identifica la tasca.
 5A|6è de primària|Competència digital|On pots consultar què s’avaluarà? Obre els recursos del projecte i busca la rúbrica.`.split('\n').map(line=>{const [key,...data]=line.split('|');return [key,data]}))
 
@@ -255,13 +255,20 @@ function practice(m,id,g){
    all('.row')[i].firstChild.textContent=i?water+' ml d’aigua':light+' h de llum'
    say(light===8&&water===30?'Així només canvia la quantitat d’aigua.':light!==8?'Mantén les 8 hores de llum per poder comparar el reg.':'Cada cop que prems el botó, el valor augmenta. Quan arriba al màxim, torna a començar pel mínim.')
   }));break}
- case '57':{
-  const words=m.lastChild.textContent.split(' ');m.lastChild.remove()
-  words.forEach(w=>{const b=add(w,()=>{
-   b.setAttribute('aria-pressed',b.classList.toggle('marked'))
-   const selected=all('.marked')
-   say(selected.length===2&&selected.every(el=>['corre','saluda'].includes(el.textContent))?'"Corre" i "saluda" són els dos verbs de la frase.':'Selecciona les dues accions. Torna a prémer una paraula per desmarcar-la.')
-  },m);b.className='word';b.setAttribute('aria-pressed','false')});break}
+ case '57':rows(i=>{
+  one('.verbTask')?.remove()
+  if(i===0)return say('Ja has fet la lectura.')
+  if(i===1)return say('El dictat encara està pendent. Obre la tasca de verbs.')
+  say('Selecciona els dos verbs. Torna a prémer una paraula per desmarcar-la.')
+  const phrase=document.createElement('div');phrase.className='verbTask';m.append(phrase)
+  for(const w of 'La Jana corre pel parc i saluda els amics.'.split(' ')){
+   const b=add(w,()=>{
+    b.setAttribute('aria-pressed',b.classList.toggle('marked'))
+    const selected=[...phrase.querySelectorAll('.marked')]
+    say(selected.length===2&&selected.every(el=>['corre','saluda'].includes(el.textContent))?'"Corre" i "saluda" són els dos verbs de la frase.':'Busca les dues accions que fa la Jana.')
+   },phrase);b.className='word';b.setAttribute('aria-pressed','false')
+  }
+ });break
  case '59':rows(['Escriu un guió.','Classifica els ocells.','Enregistra els sons del pati.']);break
  case '5A':rows(['Drive. Carpeta compartida amb el guió i les imatges.','YouTube. Vídeo del projecte.','La rúbrica de Classroom explica què s’avaluarà.'],'.logos>span');break
  }
