@@ -10,7 +10,11 @@ Adaptació de *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](htt
 
 - Icones de [Lucide](LICENSE-Lucide.txt), inclosa PanelsTopLeft al favicon.
 - Tipografia [Manrope](OFL.txt).
-- Fotografia [The Blue Marble](https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg), tripulació de l’Apollo 17, NASA, 1972.
+- [Llac de Braies](https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg), de [Luca Bravo](https://unsplash.com/@lucabravo).
+- [Lluna plena](https://unsplash.com/photos/full-moon-photography-uIf6H1or1nE), de [Mike Petrucci](https://unsplash.com/@mikepetrucci).
+
+Les dues fotografies es distribueixen amb la [llicència Unsplash](https://unsplash.com/license).
+
 - Els logotips de serveis de tercers s’utilitzen per il·lustrar el reconeixement de marques.
 
 ## Edició

@@ -5,8 +5,8 @@ const title=s=>'<div class="title">'+s+'</div>'
 const field=s=>'<div class="field">'+s+'</div>'
 const tag=s=>'<span class="tag">'+s+'</span>'
 const art=body=>'<svg class="art" viewBox="0 0 260 100" aria-hidden="true">'+body+'</svg>'
-const landscape=art('<rect width="260" height="100" fill="#cfe6fd"/><circle cx="190" cy="30" r="20" fill="#ffbf52"/><path fill="#688bc6" d="M0 85 80 13 170 100H0"/><path d="M0 92Q80 48 170 78T260 54V100H0" fill="#259182"/><path d="M50 100Q180 42 260 85V100" fill="#186453"/>')
-const earth=art('<rect width="260" height="100" fill="#000"/><circle cx="130" cy="50" r="46" fill="#3d7bd6"/><path d="M93 25l24 -12 12 23 -16 8 -6 21 -10 -10ZM131 40l23 -23 20 24 -13 14 -14 30 -9 -19Z" fill="#7cca93"/>')
+const landscape='<img class="art" src="braies.jpg" alt="Una cabana al llac de Braies, envoltat de bosc i muntanyes" width="640" height="427">'
+const moon=art('<rect width="260" height="100" fill="black"/><circle cx="130" cy="50" r="44" fill="#dddfe6"/><g fill="#a2aab5"><circle cx="109" cy="39" r="10"/><circle cx="136" cy="74" r="8"/><circle cx="149" cy="38" r="14"/></g>')
 const eclipse=art('<rect width="260" height="100" fill="#192645"/><circle cx="40" cy="42" r="30" fill="#ffca55"/><path d="M70 18 215 43 70 66" fill="#fff3ba" opacity=".4"/><circle cx="211" cy="42" r="19" fill="#76bfef"/><circle cx="139" cy="42" r="9" fill="#cecce1"/><path d="M139 33 202 42 139 51" fill="#0b132b"/><g fill="white" text-anchor="middle" font-size="12"><text x="40" y="91">Sol</text><text x="139" y="91">Lluna</text><text x="211" y="91">Terra</text></g>')
 const list=(items,render)=>items.map(render).join('')
 const subjects=['Llengua','Ciències','Música']
@@ -52,7 +52,7 @@ case '27':return title('El relleu')+'<div>Observa la serralada.</div>'+title('El
 case '28':return title('Guia de treball')+menu(['Instruccions','Materials','Notes'],g?['','','']:['¶','§','†'])
 case '29':return title('Enquesta del curs')+(g?icon('Inbox')+' Encara no hi ha respostes.':'<div class="chart">98 %</div>Valoracions positives')
 case '2A':return title('Avisos')+list(options,(t,i)=>row(t,g||!i?toggle(t,i):i===1?'<input type="checkbox" aria-label="Sortides">':'<select aria-label="Recordatoris"><option>Sí</option><option>No</option></select>'))
-case '31':return title('La Terra des de l’espai')+(g?'<img src="terra.jpg" alt="La Terra amb l’Àfrica al centre i bandes blanques de núvols" width="160" height="160">':earth)+'On veus núvols sobre l’Àfrica?'
+case '31':return title('La Lluna plena')+(g?'<img src="lluna.jpg" alt="Lluna plena amb zones fosques irregulars i cràters amb línies clares al voltant" width="640" height="512">':moon)+'On veus línies clares que surten d’un cràter?'
 case '32':return title('Eines de lectura')+menu(['Resumeix','Tradueix'],(g?['List','Languages']:['Sparkles','Sparkles']).map(icon))
 case '37':return title('Fraccions')+(g?'Aprèn a sumar dues fraccions amb el mateix denominador.':'Descobreix el teu potencial i porta les matemàtiques al següent nivell.')+'<div>'+btn('Comença')+'</div>'
 case '38':return '<section>'+title('Materials')+menu(['Mapa','Guia'],[icon('Map'),icon('BookOpen')])+'</section><section>'+title('Activitats')+row(icon('Pencil')+' Exercicis',arrow)+'</section>'

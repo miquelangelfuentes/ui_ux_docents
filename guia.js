@@ -1,3 +1,13 @@
+const credits={
+ '31':['Mike Petrucci','mikepetrucci','https://unsplash.com/photos/full-moon-photography-uIf6H1or1nE'],
+ '17':['Luca Bravo','lucabravo','https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg']
+}
+credits['4A']=credits['17']
+function credit(id){
+ if(!credits[id])return ''
+ const [author,profile,url]=credits[id]
+ return '<p class="credit">Fotografia de <a href="https://unsplash.com/@'+profile+'">'+author+'</a> a <a href="'+url+'">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</p>'
+}
 const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
@@ -80,7 +90,7 @@ function show(){
  <p class="intro">${desc}</p>
  <div id="pair"></div>
  ${changes[id]?'<button id="again">'+icon('RefreshCw')+changes[id]+'</button>':''}
- ${id==='31'?'<p>Fotografia de la tripulació de l’Apollo 17, NASA. <a href="https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg">The Blue Marble</a>, 1972.</p>':''}
+ ${credit(id)}
  <section class="prompt"><div><h2>Com demanar-ho a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copia</button></section>
  <div id="status" role="status"></div>
  <footer><span>Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}</span>
