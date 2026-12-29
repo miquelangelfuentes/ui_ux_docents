@@ -158,3 +158,49 @@ progress{flex:1;accent-color:var(--blue)}
 
 
 .experiment .labControls{margin:0 auto 18px}.trial .primary{min-height:44px}.guide .lesson .source{color:#2645ad}.lesson .board small{display:block}.trial .choices label:focus-within{outline-offset:1px}.guide .lab nav{max-height:calc(100dvh - 40px);overflow:auto}@media(max-width:980px){.guide .lab nav{max-height:none;overflow:visible}}
+
+.lesson .context{color:#2349ac;font-weight:750;margin:12px 0 0;font-size:15px}
+.context span{display:inline-block;margin-left:10px;padding-left:12px;border-left:1px solid #abb8d2;color:var(--sub)}
+.lessonArt{display:block;width:100%;height:auto}
+.board .result:not(:empty){font-weight:650;margin-top:16px}
+.board button:focus-visible{outline-offset:2px}
+.board button:hover,.board button[aria-pressed=true]{background:#dbe6ff;outline:2px solid #2955cd;color:#163880}
+.shapes,.words,.town,.rain,.plant,.circuit{margin:18px auto}
+.shapes{display:flex;align-items:center;padding:22px 6px;background:#eef2f8 url(braies.jpg) center/cover;border-radius:12px}
+.shapes.plainScene{background-image:none}
+.shapes button{padding:0;width:30%;background:none}
+.shapes button:hover,.shapes button[aria-pressed=true]{background:#ffffffcc}
+.shapes svg{width:100%}
+.words,.town,.rain{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.words button,.town button,.rain button{margin:0;justify-content:center;font-size:16px}
+.hinted .words button:nth-child(3),.hinted .words button:nth-child(4){box-shadow:inset 0 0 0 2px #ad5600;background:#fff2cf;color:#5a3308}
+.plant{position:relative;max-width:390px}
+.plant button{position:absolute;transform:translateY(-50%);width:24%;justify-content:center;padding:4px 0;font-size:clamp(12px,3vw,15px)}
+.key{font-size:15px}
+.town{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#e1e6f0;padding:10px;border-radius:12px}
+.town button,.town b{padding:8px 0;background:white;min-height:56px;display:grid;place-items:center;border-radius:7px}
+.town b{color:#115a48;background:#cdeddf}
+.circuit{max-width:380px}
+.board .phase{min-height:3.4em}
+.rain{position:relative;height:184px;max-width:400px;margin:34px auto 42px;gap:6%;border-bottom:2px solid #354969;align-items:end}
+.rain button{position:relative;width:24%;height:var(--level);background:#3665cf;border-radius:5px 5px 0 0;color:#173972}
+.rain button:hover,.rain button[aria-pressed=true]{background:#15388a;outline-offset:3px}
+.rain span,.rain b{position:absolute;left:0;right:0}
+.rain span{top:-29px}.rain b{bottom:-31px}
+.board pre{background:#152749;color:white;text-align:left;border-radius:10px;padding:14px 0;overflow:auto;line-height:1.9;font-size:15px}
+.board code span{display:block;padding:0 12px}
+.activeLine{background:#344f85;box-shadow:inset 4px 0 #ffc551}
+.traceTable td,.traceTable th{padding:4px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.traceTable table{border-spacing:0}
+@media(max-width:480px){
+.context span{display:block;border:0;padding:0;margin:0}
+.town{gap:5px;padding:5px}
+.town button,.town b{font-size:13px}
+.labControls{gap:6px}
+.labControls button{justify-content:center;width:100%}
+.board pre{font-size:12px}
+.board code span{padding:0 5px}
+.rain button{font-size:14px}
+.traceTable td,.traceTable th{padding:4px}
+}
+
