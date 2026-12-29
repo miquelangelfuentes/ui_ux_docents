@@ -65,7 +65,7 @@ function update(){
  copy.disabled=!counts.no
  reset.disabled=!reviewed&&!legacy.size
  clearTimeout(timer)
- copy.lastChild.textContent='Copieu els pendents'
+ copy.lastChild.textContent='Copia els pendents'
  for(const block of groups){
   const boxes=[...block.querySelectorAll('.rating')]
   const totals=tally(block.querySelector('.counts'),boxes)
@@ -117,12 +117,12 @@ copy.onclick=async()=>{
   area.hidden=false
   area.value=text
   area.select()
-  if(!document.execCommand('copy')){find('#notice').textContent='Copieu el text seleccionat.';return}
+  if(!document.execCommand('copy')){find('#notice').textContent='Copia el text seleccionat.';return}
   area.hidden=true
   copy.focus()
  }
  copy.lastChild.textContent='Pendents copiats'
- timer=setTimeout(()=>copy.lastChild.textContent='Copieu els pendents',1800)
+ timer=setTimeout(()=>copy.lastChild.textContent='Copia els pendents',1800)
 }
 restore()
 addEventListener('pageshow',e=>{if(e.persisted)restore()})

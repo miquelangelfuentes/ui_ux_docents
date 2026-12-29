@@ -1,8 +1,8 @@
 const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta sobre la Júlia. Quina acció heu vist primer?
-26|3r de primària|Matemàtiques|Proveu primer amb 54 i després amb 56. Quin botó anticipa què passarà?
+26|3r de primària|Matemàtiques|Escriviu primer 54 i després 56. Quin botó anticipa què passarà?
 11|5è de primària|Educació visual i plàstica|Trieu el taller de collage. Les franges indiquen la dificultat? Comproveu els tres tallers.
 58|5è de primària|Medi natural|Anoteu les dades de cada planta. La A fa 8 cm i té 3 fulles. La B fa 12 cm i té 5 fulles.
-43|5è de primària|Geometria|Proveu una altura de zero. Llegiu l’avís i corregiu la mesura.
+43|5è de primària|Geometria|Introduïu zero com a altura. Llegiu l’avís i corregiu la mesura.
 34|6è de primària|Expressió escrita|Localitzeu la part del conte que falta revisar i llegiu el comentari.
 33|6è de primària|Medi natural|L’aigua de la font ha d’estar entre 7,5 i 8,5 °C, inclosos els dos valors. Seleccioneu el primer registre que cal revisar.
 12|4t de primària|Català|Resoleu la fitxa. Quina de les dues consignes us permet començar abans?
@@ -11,7 +11,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 15|5è de primària|Llengua|Busqueu la notícia de la biblioteca i trieu la frase que la resumeix millor.
 16|6è de primària|Medi natural|Busqueu la pregunta pendent i responeu-la.
 17|4t de primària|Medi social|Reinicieu les versions i intenteu prémer el botó abans que arribi la foto. Després identifiqueu la massa d’aigua.
-18|6è de primària|Literatura|Obriu "La rateta que escombrava l’escaleta" tocant el títol. Si no funciona, proveu la fletxa.
+18|6è de primària|Literatura|Obriu "La rateta que escombrava l’escaleta" tocant el títol. També funciona la fletxa?
 19|2n de primària|Lectura|Llegiu les pàgines 3 i 4. Torneu a la 3 i indiqueu quin animal surt primer.
 1A|6è de primària|Tutoria|Carregueu el repàs i obriu la pregunta de música. Observeu els senyals d’espera.
 21|4t de primària|Càlcul|Comenceu el repte i resoleu el producte. En quin botó llegiu millor el text?

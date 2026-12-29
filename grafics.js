@@ -84,7 +84,7 @@ function watchExamples(){
  toggle.onclick=()=>{
   const on=toggle.getAttribute('aria-pressed')!=='true'
   toggle.setAttribute('aria-pressed',on)
-  toggle.innerHTML=icon('Focus')+(on?'Amagueu les guies':'Mostreu les guies')
+  toggle.innerHTML=icon('Focus')+(on?'Amaga les guies':'Mostra les guies')
   trace()
  }
  trace()

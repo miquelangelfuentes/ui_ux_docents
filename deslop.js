@@ -68,7 +68,7 @@ function extraPractice(id,g,m,say){
   one('.responses button').onclick=()=>{const last=used.pop();last?.classList.remove('used');last?.removeAttribute('aria-disabled');paint()};break}
  case 'DA':all('button').forEach((b,i)=>b.onclick=()=>{
   all('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));one('.clue').textContent=i?'':'El subjecte és plural.'
-  say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'Proveu l’altra forma del verb.')
+  say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'L’altra forma del verb concorda amb el subjecte?')
  });break
  case 'DB':pick(0,'El grup B té 10 peces més perquè 110 − 100 = 10.','Compareu les xifres de les barres. Resteu les dues quantitats.');break
  case 'DC':pick(1,g?'A les 11 h hi ha un punt a 16 °C entre dos buits.':'El registre és de 16 °C. La línia sola no permet distingir-lo d’una estimació.','A les 10 h i a les 12 h falten lectures. Reviseu el valor de les 11 h.');break
@@ -82,109 +82,109 @@ lessons.push(...[
     "D1",
     "1",
     "Un nom per a cada concepte",
-    "Mantingueu el mateix terme a la consigna, a les opcions i a la correcció. Si canvieu de paraula, l’alumnat pot pensar que parleu d’un altre concepte.",
+    "Si un concepte canvia de nom entre la consigna i la resposta, pot semblar que es tracta de dues idees diferents. La coherència del vocabulari evita aquest dubte.",
     "Cal deduir que el consumidor primari també s’anomena herbívor.",
     "La consigna i les opcions fan servir el mateix terme.",
-    "Elaboreu una activitat de classificació per a {curs}. Definiu les categories amb paraules entenedores i prepareu vuit elements per classificar. Mantingueu exactament els mateixos noms de categoria a la consigna, a les caselles i al solucionari. Expliqueu per què cada element pertany al grup corresponent."
+    "Creeu una activitat de classificació. Definiu les categories i feu servir els mateixos noms a les instruccions, a les caselles de resposta i al solucionari."
   ],
   [
     "D2",
     "1",
     "Etiquetes que es mantenen visibles",
-    "Escriviu el nom del camp i les unitats fora de la casella. Quan l’alumnat hi escrigui, encara podrà comprovar què representa el valor.",
+    "Quan el nom del camp desapareix en començar a escriure, és fàcil oblidar què s’hi demanava. Les etiquetes i les unitats han de continuar visibles mentre es revisa la resposta.",
     "En omplir els camps desapareixen les unitats.",
     "Podeu revisar cada valor sense esborrar-lo.",
-    "Creeu un formulari d’observació per a {curs}. Demaneu una mesura, una descripció i una conclusió. Poseu una etiqueta visible sobre cada camp i la unitat al costat del valor numèric. Associeu cada etiqueta al seu camp perquè també es pugui llegir amb un lector de pantalla. Mantingueu-la visible després d’escriure-hi."
+    "Dissenyeu un registre digital d’observacions. Situeu les etiquetes fora de les caselles i deixeu les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
   ],
   [
     "D3",
     "2",
     "Contrast per llegir les dades",
-    "Feu que el text, les dades i els controls contrastin prou amb el fons. Comproveu-ho a la pantalla de l’aula, on la projecció pot atenuar els colors.",
+    "La projecció pot atenuar els colors. El contrast del text, les dades i els controls s’ha de valorar a la pantalla de l’aula i des d’on seu l’alumnat.",
     "Costa distingir les dècimes de segon sobre el fons clar.",
     "Els dígits foscos permeten comparar els temps.",
-    "Creeu una presentació de tres diapositives per a {curs} amb una pregunta, dades per resoldre-la i una conclusió. Feu que els nombres, els textos i els controls es distingeixin bé del fons. Indiqueu a les notes del docent quins colors heu triat i què convé comprovar en projectar el material a l’aula."
+    "Prepareu una diapositiva amb una pregunta i les dades necessàries per respondre-la. Trieu colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
   ],
   [
     "D4",
     "2",
     "Un focus fàcil de seguir",
-    "Marqueu amb un contorn l’element on ha arribat el teclat. Distingiu aquest senyal de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
+    "El focus indica quin control s’activarà amb el teclat. Ha de tenir un aspecte diferent del de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
     "Una línia pàl·lida costa de seguir quan canvieu de nota.",
     "Un contorn gruixut identifica la nota abans de seleccionar-la.",
-    "Programeu una pregunta de resposta múltiple per a {curs} que es pugui contestar amb el teclat. Marqueu amb un contorn l’opció on és el focus i amb una marca de verificació la resposta triada. Permeteu recórrer les opcions sense confirmar-les i afegiu un botó per comprovar la tria."
+    "Programeu una pregunta amb diverses opcions. Indiqueu amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
   ],
   [
     "D5",
     "3",
     "Pistes a demanda",
-    "Deixeu que l’alumnat obri una pista quan la necessiti. Mantingueu l’enunciat visible perquè pugui relacionar l’ajuda amb la pregunta.",
+    "Una pista opcional permet intentar la tasca sense ajuda. Quan s’obre, la pregunta ha de continuar a la vista perquè es puguin relacionar totes dues.",
     "El procediment apareix abans del primer intent.",
     "Podeu decidir quan obrir la pista i tornar-la a tancar.",
-    "Plantegeu un problema digital per a {curs} amb dues pistes que l’alumnat pugui obrir i tancar. La primera ha d’orientar la mirada cap a la informació útil i la segona ha de suggerir el primer pas. Deixeu visibles la pregunta i la resposta escrita. Mostreu la solució raonada només quan l’alumnat la demani."
+    "Plantegeu un repte amb dues pistes que es puguin obrir per separat. Feu que la primera orienti l’atenció i la segona suggereixi com començar. Mantingueu la pregunta visible."
   ],
   [
     "D6",
     "3",
     "La tasca a primera vista",
-    "Situeu la tasca i les dades imprescindibles a la primera pantalla. Si falta espai, moveu la informació complementària abans de reduir la lletra.",
+    "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Cal desplaçar el full per descobrir la pregunta.",
     "La pregunta apareix al costat de la dada necessària.",
-    "Dissenyeu la primera pantalla d’una activitat per a {curs} perquè s’hi vegin la pregunta, les dades imprescindibles i el lloc on començar a respondre. Redacteu la consigna en dues línies com a màxim. Poseu les explicacions de suport en un apartat desplegable i mantingueu la lletra llegible en una tauleta."
+    "Dissenyeu la primera pantalla d’una activitat perquè s’hi vegin la pregunta, les dades imprescindibles i el lloc on començar a respondre. Deixeu l’ajuda en un apartat desplegable."
   ],
   [
     "D7",
     "3",
     "Només els camps pertinents",
-    "Mostreu només els camps que corresponen a l’opció triada. Si es veuen camps irrellevants, l’alumnat pot pensar que també els ha d’omplir.",
+    "Un camp visible pot semblar obligatori. Si només apareixen els camps que corresponen a l’opció triada, queda més clar quina informació cal donar.",
     "Es demanen dades de llibres i webs alhora.",
     "Cada tipus de font mostra els camps que li corresponen.",
-    "Creeu una activitat de documentació per a {curs}. Deixeu triar si la informació prové d’un llibre, d’una entrevista o d’una pàgina web. Demaneu les dades comunes una sola vegada i mostreu només els camps necessaris per a la font triada. Si es canvia d’opció i s’hi torna, recupereu les dades ja escrites."
+    "Prepareu un formulari amb diverses maneres de presentar el treball. Mostreu només els camps necessaris per a l’opció triada i conserveu les respostes si se’n tria una altra."
   ],
   [
     "D8",
     "4",
     "Una sortida quan no hi ha resultats",
-    "Quan una cerca no doni resultats, expliqueu què s’ha buscat i com es poden canviar o treure els filtres. Així es pot reprendre la tasca.",
+    "Quan una cerca no dona resultats, saber quins filtres hi ha actius ajuda a entendre el motiu. Una opció per retirar-los permet reprendre la tasca.",
     "La llista buida pot semblar un error de càrrega.",
     "L’avís explica que no s’han trobat amfibis i el botó permet tornar a veure tot el cens.",
-    "Prepareu un catàleg d’observacions per a {curs} amb dos filtres. Incloeu una combinació sense registres i expliqueu quins filtres l’han produïda. Permeteu treure’n un sense perdre l’altre. Afegiu una pregunta perquè l’alumnat diferenciï entre allò que no s’ha observat i allò que es pot afirmar que no existeix."
+    "Prepareu un catàleg amb filtres. Quan una combinació no doni resultats, indiqueu quins filtres s’han aplicat i permeteu treure’n un sense perdre els altres."
   ],
   [
     "D9",
     "4",
     "Una activitat que es pot fer amb teclat",
-    "Proveu de resoldre i corregir l’activitat només amb el teclat. Comproveu que es pugui arribar a tots els controls i sortir-ne en un ordre lògic.",
+    "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
     "Amb el tabulador i Retorn podeu construir i corregir la frase.",
-    "Construïu una activitat per a {curs} en què calgui ordenar quatre elements i explicar el criteri seguit. Oferiu botons per moure cada element amunt o avall i indiqueu-ne la posició després de cada canvi. Feu possible ordenar, desfer, escriure i comprovar la resposta sense fer servir el ratolí."
+    "Creeu una activitat per ordenar quatre elements. Permeteu moure’ls, desfer l’últim canvi i comprovar l’ordre només amb el teclat. Indiqueu la posició de cada element després de moure’l."
   ],
   [
     "DA",
     "4",
     "Controls que no es desplacen",
-    "Reserveu espai per a les pistes i els missatges d’error. Si les opcions es mouen quan apareix una ajuda, es pot prémer una resposta per equivocació.",
+    "Si una pista o un missatge d’error desplaça les opcions, l’alumnat pot prémer una resposta per equivocació. Reservar espai per al missatge manté els controls al seu lloc.",
     "La pista empeny la segona opció cap avall.",
     "La segona opció conserva la posició quan es mostra la pista.",
-    "Prepareu una pregunta interactiva per a {curs} amb tres opcions, una pista i una explicació per a cada resposta. Reserveu espai per al missatge més llarg sota les opcions. Quan s’obri la pista o aparegui una correcció, mantingueu els botons al mateix lloc i conserveu la resposta marcada."
+    "Prepareu una pregunta amb tres opcions i una pista. Reserveu espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
   ],
   [
     "DB",
     "5",
     "Barres amb una escala fidel",
-    "Feu començar les barres a zero i indiqueu l’escala i les unitats. Si talleu l’eix, una diferència petita pot semblar molt gran.",
+    "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
     "L’eix comença a 90 i la segona barra sembla el doble de llarga.",
     "Des de zero es veu la proporció entre els dos totals.",
-    "Construïu un gràfic de barres per a {curs} a partir de quatre quantitats properes. Comenceu l’eix numèric a zero, marqueu intervals iguals i indiqueu les unitats. Incloeu la taula de valors i dues preguntes que demanin identificar la barra més alta i calcular la diferència amb la més baixa."
+    "Construïu un gràfic de barres amb quatre quantitats properes. Feu començar l’eix a zero, indiqueu les unitats i marqueu intervals iguals. Demaneu la diferència entre el valor més alt i el més baix."
   ],
   [
     "DC",
     "5",
     "Buits i punts aïllats als gràfics",
-    "Deixeu un buit quan falti una mesura i marqueu els punts aïllats. Si hi afegiu estimacions, distingiu-les dels valors observats.",
+    "Un buit al gràfic indica que falta una mesura. Unir els punts a banda i banda podria suggerir que sabem què va passar entremig. Les estimacions s’han de distingir de les dades observades.",
     "La línia suggereix mesures durant dues hores sense registre.",
     "Els buits indiquen quan va fallar el sensor i el punt central continua visible.",
-    "Dissenyeu una activitat de lectura de gràfics per a {curs} amb set observacions ordenades en el temps. Deixeu dues mesures sense registrar de manera que quedi un punt aïllat entre els dos buits. Marqueu-lo i interrompeu la línia on faltin dades. Demaneu què es pot saber del gràfic i què només es podria estimar."
+    "Representeu set moments en un gràfic. Deixeu dues mesures sense registrar i un punt aïllat entre els dos buits. Demaneu què es pot saber del gràfic i què només es pot estimar."
   ]
 ])
 Object.assign(lessonMeta,{
@@ -261,7 +261,7 @@ Object.assign(tasks,{
   "D5": [
     "5è de primària",
     "Matemàtiques",
-    "Calculeu quant ha de pagar cadascú per la sortida. Proveu de resoldre el problema abans de consultar el procediment."
+    "Calculeu quant ha de pagar cadascú per la sortida. La pista es pot consultar en cas de dubte."
   ],
   "D6": [
     "6è de primària",
@@ -281,7 +281,7 @@ Object.assign(tasks,{
   "D9": [
     "6è de primària",
     "Llengua catalana",
-    "Formeu una pregunta amb les quatre peces. Proveu primer el tabulador i Retorn. Després proveu de tocar les paraules."
+    "Formeu una pregunta amb les quatre peces. Es pot fer amb el tabulador i la tecla de retorn? I tocant les paraules?"
   ],
   "DA": [
     "3r de primària",

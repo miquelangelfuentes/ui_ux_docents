@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>UI i UX per a docents | Disseny d’aula</title>
-<link rel="stylesheet" href="estil.css?v=29">
-<link rel="stylesheet" href="aula.css?v=29">
-<link rel="stylesheet" href="materials.css?v=29">
+<link rel="stylesheet" href="estil.css?v=32">
+<link rel="stylesheet" href="aula.css?v=32">
+<link rel="stylesheet" href="materials.css?v=32">
 
 </head>
 <body>
@@ -28,12 +28,12 @@
 <p>Quan dissenyeu la fitxa, trieu com es presenta la informació i com s’hi respon. El gràfic, la consigna i l’espai de resposta formen part de la interfície.</p>
 <h2><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg> L’experiència d’usuari (UX)</h2>
 <p>L’experiència d’usuari és el que percep i sent l’alumnat quan fa servir el material. Observeu com s’hi orienta. Entén què se li demana? Troba la informació que necessita? Si s’encalla, la pista l’ajuda a continuar?</p>
-<h2>Prepareu la fitxa de la biblioteca</h2>
-<p>Trieu com voleu presentar l’activitat. A la fitxa de l’alumnat podreu provar cada canvi.</p>
+<h2>La fitxa de la biblioteca</h2>
+<p>Cada opció modifica la fitxa que veu l’alumnat.</p>
 <div id="settings">
-<label><input type="checkbox" id="wording">Indiqueu quins dos dies cal comparar</label>
-<label><input type="checkbox" id="values">Escriviu les quantitats al costat de les barres</label>
-<label><input type="checkbox" id="help">Oferiu una pista que es pugui consultar</label>
+<label><input type="checkbox" id="wording">Dies que cal comparar</label>
+<label><input type="checkbox" id="values">Quantitats al costat de les barres</label>
+<label><input type="checkbox" id="help">Pista opcional</label>
 </div></div>
 <section class="trial workshop" aria-label="Previsualització de la fitxa">
 <h2>Fitxa de l’alumnat</h2>
@@ -44,7 +44,7 @@
 <small>Dades simulades de la biblioteca escolar</small>
 <details id="clue" hidden><summary>Com podem començar?</summary>Busqueu les dues barres que voleu comparar. Resteu la quantitat més petita de la més gran.</details>
 <label for="answer">Diferència en nombre de llibres</label>
-<div class="checkAnswer"><input id="answer" inputmode="numeric" autocomplete="off" aria-describedby="feedback"><button class="primary">Comproveu</button></div>
+<div class="checkAnswer"><input id="answer" inputmode="numeric" autocomplete="off" aria-describedby="feedback"><button class="primary">Comprova</button></div>
 <p role="status" id="feedback"></p>
 </form>
 <div class="reading" aria-live="polite" aria-atomic="true"><p><strong>UI</strong><span id="interface"></span></p><p><strong>UX</strong><span id="experience"></span></p></div>
@@ -52,9 +52,9 @@
 <section class="transfer"><h2>Què cal observar a l’aula?</h2>
 <p>Demaneu a un alumne que us expliqui com ha triat les dues barres. Si compara dies diferents dels que teníeu al cap, reviseu la consigna. Si identifica bé els dies però no sap com trobar la diferència, treballeu el significat de la resta.</p>
 <div class="formats">
-<section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><h3>Fitxa impresa</h3><b>Es veu on cal anotar cada observació?</b><p>Agrupeu les mesures de cada planta sota el seu nom. Feu una prova en blanc i negre.</p><a href="consells.html?consell=58">Vegeu la fitxa de les mongeteres</a></section><section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><h3>Diapositiva</h3><b>Des del fons de l’aula es distingeix el detall que voleu explicar?</b><p>Projecteu la diapositiva. Marqueu al gràfic el detall que explica la idea principal.</p><a href="consells.html?consell=51">Vegeu l’esquema de l’eclipsi</a></section><section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg><h3>Activitat digital</h3><b>Què passa després d’un error?</b><p>Proveu una resposta incorrecta. Comproveu si la pista permet continuar sense perdre la feina.</p><a href="consells.html?consell=43">Vegeu com es corregeix una mesura</a></section>
+<section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><h3>Fitxa impresa</h3><b>Es veu on cal anotar cada observació?</b><p>Les mesures de cada planta han de quedar agrupades sota el seu nom, també en blanc i negre.</p><a href="consells.html?consell=58">Fitxa de les mongeteres</a></section><section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><h3>Diapositiva</h3><b>Des del fons de l’aula es distingeix el detall que voleu explicar?</b><p>Una marca al gràfic pot guiar la mirada cap al detall que explica la idea principal.</p><a href="consells.html?consell=51">Esquema de l’eclipsi</a></section><section><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg><h3>Activitat digital</h3><b>Què passa després d’un error?</b><p>Una bona pista ajuda a corregir la resposta sense perdre la feina.</p><a href="consells.html?consell=43">Correcció d’una mesura</a></section>
 </div></section>
 <section class="assignment"><div><h2>Quan prepareu un recurs amb IA</h2><p>Indiqueu el curs, l’objectiu d’aprenentatge i on fareu servir el material. Quan tingueu una primera versió, demaneu una revisió concreta.</p></div>
-<div class="task"><p>Llegiu l’activitat com si fóssiu un alumne que la veu per primera vegada. En quin pas podríeu tenir dubtes sobre què heu de fer? Modifiqueu la presentació per aclarir aquest pas sense simplificar l’exercici. Mostreu-me l’activitat revisada i expliqueu com podria comprovar a classe si el canvi ha ajudat.</p><button class="primary" data-copy><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copieu la indicació</button></div></section>
-<div class="routes"><a href="consells.html">Exploreu els 62 consells</a><a href="bones-practiques.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>Bones pràctiques per combinar text i imatges</a></div>
-<section class="references"><h2>Fonts de les definicions</h2><a href="https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari">Viquipèdia, "Interfície d’usuari"</a><a href="https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari">TERMCAT, "Experiència d’usuari"</a></section></article></main><script src="taller.js?v=29"></script><script src="materials.js?v=29"></script></body></html>
+<div class="task"><p>Llegiu l’activitat com si fóssiu un alumne que la veu per primera vegada. En quin pas podríeu tenir dubtes sobre què heu de fer? Modifiqueu la presentació per aclarir aquest pas sense simplificar l’exercici. Mostreu-me l’activitat revisada i expliqueu com podria comprovar a classe si el canvi ha ajudat.</p><button class="primary" data-copy><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copia la indicació</button></div></section>
+<div class="routes"><a href="consells.html">Explora els 62 consells</a><a href="bones-practiques.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>Bones pràctiques per combinar text i imatges</a></div>
+<section class="references"><h2>Fonts de les definicions</h2><a href="https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari">Viquipèdia, "Interfície d’usuari"</a><a href="https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari">TERMCAT, "Experiència d’usuari"</a></section></article></main><script src="taller.js?v=32"></script><script src="materials.js?v=32"></script></body></html>

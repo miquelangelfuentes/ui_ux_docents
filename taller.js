@@ -16,7 +16,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   area.value=text
   b.before(area)
   area.select()
-  if(!document.execCommand('copy')){b.textContent='Copieu el text seleccionat';return}
+  if(!document.execCommand('copy')){b.textContent='Copia el text seleccionat';return}
   area.remove()
   b.focus()
  }

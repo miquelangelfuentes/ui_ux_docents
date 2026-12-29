@@ -317,17 +317,8 @@ header{gap:10px;padding-inline:14px}
 
 .prompt>div{min-width:0;width:100%}
 .prompt .request{overflow-wrap:anywhere;line-height:1.55;margin-top:12px}
-.promptOptions{margin-top:8px}
-.promptOptions summary{cursor:pointer;color:#153eaa;font-size:15px;font-weight:700;line-height:1.45}
-.promptFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;margin:14px 0 4px}
-.promptFields label{display:grid;gap:5px;height:auto;padding:0;min-width:0;color:var(--ink)}
-.promptFields label:last-child{grid-column:1/-1}
-.promptFields :is(input,select){background:white;border:1px solid #8798b6;width:100%;padding:8px;border-radius:7px;min-height:44px;font-size:16px;font-weight:500}
-.prompt .resetPrompt{color:#193f9c;padding:6px 0;text-align:left;text-decoration:underline}
 .prompt .copyPrompt{flex-shrink:0}
 
 .lesson .prompt{margin:22px 0;font-size:16px}
 .lesson .prompt h3{margin:0;font-size:19px}
-.lesson .prompt .promptFields label{display:grid;height:auto;padding:0;gap:5px;font-size:14px}
 .lesson .prompt .copyPrompt{justify-content:center}
-@media(max-width:540px){.lesson .prompt{padding:14px}.promptFields select{padding-inline:4px}}

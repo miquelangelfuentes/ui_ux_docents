@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
 const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
-const descriptions=['','Escriviu consignes que l’alumnat pugui seguir sense ajuda.','Trieu la lletra, els colors i les imatges segons què vulgueu explicar.','Agrupeu les dades i les preguntes que cal consultar alhora.','Feu que l’alumnat sàpiga com avançar o corregir una resposta.','Presenteu les mesures de manera que es puguin comparar.']
+const descriptions=['','Consignes que l’alumnat pot seguir sense ajuda.','El paper de la lletra, els colors i les imatges en la comprensió.','Distribució de les dades i les preguntes que cal consultar alhora.','Controls per avançar, demanar ajuda o corregir una resposta.','Taules i gràfics que faciliten la comparació de mesures.']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
 lessons.sort((a,b)=>a[1]-b[1])
 let saved=new Set(),only=false,current,items=[]
@@ -24,7 +24,7 @@ function menuState(open){
  if(open&&document.body.classList.contains('catalog'))return
  document.body.classList.toggle('show',open)
  $('open').setAttribute('aria-expanded',open)
- $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanqueu':'Índex')
+ $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanca':'Índex')
  if(open)q.focus()
 }
 $('open').onclick=()=>{menuState(!document.body.classList.contains('show'));if(!document.body.classList.contains('show'))reader.querySelector('h1')?.focus()}
@@ -66,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Trieu quin aspecte del material voleu revisar.':descriptions[section]
+ $('summary').textContent=home?'Cada categoria agrupa els consells sobre un aspecte del material.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -84,7 +84,7 @@ function reload(push=false){
  address(push)
 }
 function empty(){
- return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'No s’ha trobat cap consell')+'</h2><p>'+(only&&!saved.size?'Obriu un consell i premeu "Deseu" per trobar-lo aquí.':'Cerqueu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'No s’ha trobat cap consell')+'</h2><p>'+(only&&!saved.size?'Obre un consell i prem "Desa" per trobar-lo aquí.':'Cerca una altra paraula o treu els filtres.')+'</p><button class="primary" data-reset>Torna a les categories</button></div>'
 }
 function choose(id){
  current=id
@@ -96,13 +96,13 @@ function choose(id){
 function updateSave(){
  const on=saved.has(current)
  $('save').setAttribute('aria-pressed',on)
- $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Deseu')
- $('save').setAttribute('aria-label',on?'Traieu dels desats':'Deseu el consell')
- $('save').title=on?'Traieu dels desats':'Deseu el consell'
+ $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Desa')
+ $('save').setAttribute('aria-label',on?'Treu dels desats':'Desa el consell')
+ $('save').title=on?'Treu dels desats':'Desa el consell'
 }
 function samples(){
  $('pair').innerHTML=[false,true].map(g=>`<figure aria-labelledby="sample${+g}" class="${g?'good':'bad'}">
- <figcaption id="sample${+g}">${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
+ <figcaption id="sample${+g}">${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Cal millorar'}</figcaption>
  <div class="stage"><div class="mock ex${current}">${demo(current,g)}</div></div>
  <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
  document.querySelectorAll('#pair .mock').forEach((m,i)=>practice(m,current,!!i))
@@ -118,15 +118,15 @@ function show(){
  const [id,t,name,desc,,,template]=items[idx]
  document.title=name+' | Disseny d’aula'
  reader.innerHTML=`<article>
- <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
+ <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torna a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
  <section class="prompt"></section>
  <div id="status" role="status"></div>
 
- <details class="tryDesign"><summary>Proveu el consell en una activitat de primària</summary>
+ <details class="tryDesign"><summary>Prova el consell a l’aula</summary>
  <div class="challenge"><strong>${tasks[id][0]}, ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
- <div class="guides"><button id="again">${icon("RefreshCw")}Reinicieu les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
+ <div class="guides"><button id="again">${icon("RefreshCw")}Reinicia les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostra les guies</button></div>
  <div id="pair"></div>
 
  ${credit(id)}
@@ -134,7 +134,7 @@ function show(){
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
- indicacionsIA.mount(reader.querySelector('.prompt'),tasks[id][0],template)
+ indicacionsIA.mount(reader.querySelector('.prompt'),template)
  samples()
 
  updateSave()
