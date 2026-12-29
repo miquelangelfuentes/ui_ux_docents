@@ -1,35 +1,39 @@
 <!doctype html>
-<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disseny d’aula · UI i UX per a docents</title>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Disseny d’aula</title>
+<link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estil.css">
-<header><nav><a href="." class="brand"><span data-i="BookOpen"></span>Disseny d’aula</a><button id="about" data-i="Info">Sobre la guia</button><button id="saved" data-i="Bookmark">Desats</button></nav></header>
-<main>
-<section><div><h1>UI i UX per a <em>docents</em></h1>
-<p>50 consells visuals per crear materials educatius amb IA que siguin fàcils de llegir i de fer servir.</p></div>
-<svg viewBox="0 0 338 192" aria-hidden="true" class="hero" stroke="#1b2926" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M12 146q46 -43 65 -14c19 32 -51 31 -21 -7Q77 97 120 108" stroke-width="2" stroke-dasharray="6 7"/>
-<path d="M78 42q19 0 19 -22 1 22 18 22 -17 1 -18 21 -1 -20 -19 -21Z" fill="#ffce53"/>
-<path d="M287 125q15 0 15 -18 0 18 15 18 -15 0 -15 17 0 -17 -15 -17Z" fill="#77d8bc"/>
-<path d="M279 46l12 -11m-8 26 19 -4m-37 -25 4 -14"/>
-<ellipse cx="187" cy="177" rx="85" ry="6" fill="#d5e5dc" stroke="none"/>
-<g stroke-width="5"><path d="M175 114q0 27 -32 40M199 96q28 4 25 53"/></g>
-<path fill="#fff" d="M138 142q-14 -14 -21 -4 -6 9 23 32l14 -17Z M213 144v24h43q3 -17 -22 -17l-2 -7Z"/>
-<path d="M120 149l22 17m72 -4h41m-15 -11 -3 5m-103 -16 -4 5"/>
-<g transform="rotate(32 193 87)">
-<rect x="163" y="-2" width="60" height="37" rx="13" fill="#ff998c"/>
-<path fill="#ffd056" d="M163 32h60v94l-30 47 -30 -47Z"/>
-<path fill="#f3ac35" stroke="none" d="M206 33h15v93l-15 -4Z"/>
-<path d="M181 37v21m25 -21v21m-25 43v23m25 -23v23"/>
-<path fill="#fff4dd" d="M163 126l15 -6 15 6 15 -6 15 6 -30 47Z"/>
-<path d="M182 156h22l-11 17Z" fill="#1b2926"/>
-<rect x="160" y="21" width="66" height="16" rx="4" fill="#98e2c6"/>
-<g transform="rotate(-23 193 80)" fill="#1b2926"><ellipse cx="182" cy="76" rx="2" ry="4"/><ellipse cx="203" cy="76" rx="2" ry="4"/><path d="M186 86q7 10 14 0" fill="none"/></g></g>
-<path d="M166 78q-30 5 -34 -19m86 41q31 20 43 -5" stroke-width="4"/>
-<path fill="white" d="M139 60q-12 9 -18 -3t3 -8q-5 -14 3 -9 3 -10 8 4 8 -6 4 16ZM254 97q-6 -15 2 -12 7 -16 10 -6 11 -7 6 5 9 3 -6 15Z"/>
-</svg></section>
-<div class="tools"><div id="filters"></div><label data-i="Search"><input type="search" id="query" placeholder="Cerca consells…" aria-label="Cerca consells"></label></div>
-<div class="count" aria-live="polite" id="count"></div><div id="cards"></div>
-<footer>Adaptació educativa de <cite>How to unslop your UI</cite>, parts 1–5, de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech)</a>. Icones de <a href="LICENSE-Lucide.txt">Lucide</a>.</footer>
-</main>
-<dialog><button id="closeAbout" data-i="X" aria-label="Tanca"></button><h2>Sobre la guia</h2><p>La <b>UI</b> és la interfície, allò que veus a la pantalla. La <b>UX</b> és l’experiència de fer-la servir. Per exemple, trobaràs de seguida on has d’entregar el treball?</p><p>Tria un tema, compara els dos dissenys i copia la petició al xat on estàs creant el material. Prova el resultat al mòbil i demana a un alumne que el faci servir sense pistes.</p><p>Els consells adapten la sèrie <cite>How to unslop your UI</cite>, parts 1–5, de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech) a X</a>. Cada fitxa indica la part i el consell originals. Els exemples i les peticions són adaptacions pròpies per a l’aula. Les dades són fictícies.</p><p>Els desats es guarden en aquest navegador.</p></dialog>
-<script src="icones.js"></script><script src="consells.js"></script><script src="guia.js"></script></html>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Disseny d’aula</a>
+<span class="subtitle">UI i UX per a docents</span>
+<button id="about" data-icon="Info">Sobre la guia</button>
+<button id="open" data-icon="Menu" aria-controls="index" aria-expanded="false">Índex</button>
+</header>
+<div id="layout">
+<aside id="index" aria-label="Índex de consells">
+<div class="filters">
+<label data-icon="Search"><input id="q" type="search" placeholder="Cerca consells" aria-label="Cerca consells"></label>
+<div class="bar"><select id="topic" aria-label="Filtra per tema"></select><button id="saved" data-icon="Bookmark" aria-label="Mostra només els desats" title="Només els desats">Desats</button></div>
+</div>
+<nav id="list" aria-label="Consells"></nav>
+</aside>
+<main id="reader"></main>
+</div>
+<dialog aria-labelledby="info">
+<form method="dialog"><button aria-label="Tanca" data-icon="X"></button></form>
+<h2 id="info">Sobre la guia</h2>
+<p>La interfície (UI) és el que veus a la pantalla. L’experiència d’ús (UX) és com et va quan la fas servir. Si un alumne ha acabat la feina, troba com lliurar-la sense demanar ajuda?</p>
+<p>Tria un dels 50 consells, compara les dues versions i copia la indicació al xat on prepares el material. Prova el resultat amb l’alumnat. Les dades dels exemples són fictícies.</p>
+<p>Pots desar els consells en aquest navegador. L’enllaç de la pàgina conserva la cerca, el tema i el consell obert.</p>
+<h3>Fonts</h3>
+<p>Adaptació educativa de <cite>How to unslop your UI</cite>, parts 1–5, de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech) a X</a>. Cada consell indica la part i el número originals. Els exemples d’aula i les indicacions per a la IA són propis.</p>
+<p>Icones de <a href="LICENSE-Lucide.txt">Lucide</a> i tipografia <a href="OFL.txt">Manrope</a>.</p>
+</dialog>
+<script src="icones.js"></script><script src="consells.js"></script><script src="exemples.js"></script><script src="guia.js"></script>
+</body></html>

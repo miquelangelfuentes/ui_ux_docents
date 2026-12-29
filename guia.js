@@ -1,61 +1,126 @@
-const icon=n=>icons[n], $=id=>document.getElementById(id)
-document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
-const dialog=document.querySelector('dialog')
-$('about').onclick=()=>dialog.showModal()
-$('closeAbout').onclick=()=>dialog.close()
-let marks=new Set()
-try{marks=new Set(JSON.parse(localStorage.aula||'[]'))}catch{}
-const params=new URLSearchParams(location.search)
-let topic=topics.indexOf(params.get('tema')), only=params.has('desats')
-if(topic<0)topic=0
-$('query').value=params.get('q')||''
-const symbols=['LayoutGrid','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
-const drawings={
-mount:'<path fill="#b9ddfa" d="M0 0h150v60H0z"/><path fill="#42786e" d="M0 60 49 5l30 32 23-19 48 42"/>',
-moon:'<rect width="150" height="60" rx="8" fill="#19243d"/><circle cx="75" cy="30" r="24" fill="#ffda71"/><circle cx="81" cy="27" r="22" fill="#19243d"/>',
-logo:'<path fill="#17846b" d="M46 54 75 4l29 50H86L75 35 64 54Z"/>'}
-function demo(s){
-return s.replace(/↵/g,"<br>").replace(/~(\w+)~/g,(_,n)=>'<svg viewBox="0 0 150 60" width="130">'+drawings[n]+'</svg>')
-.replace(/\[(.*?)\]/g,'<b>$1</b>').replace(/\((.*?)\)/g,'<b class="light">$1</b>').replace(/\{(.*?)\}/g,'<b class="plain">$1</b>').replace(/!(.*?)!/g,'<small class="alert">$1</small>').replace(/@([A-Z]\w*)/g,(_,n)=>icon(n))
-.split(/<br>(?![^<]*<\/div>)/).map((l,i)=>l.includes('   ')?'<div class="line"><span>'+l.split('   ').join('</span><span>')+'</span></div>':'<div>'+l+'</div>').join('')
-}
-function sample(s,ok){return '<div class="sample '+(ok?'good':'bad')+'"><strong>'+icon(ok?'CircleCheck':'CircleX')+(ok?'Millor així':'Evita-ho')+'</strong><div class="paper">'+demo(s)+'</div></div>'}
-const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-function saveIcon(id){return '<button class="save" aria-pressed="'+marks.has(id)+'" aria-label="'+(marks.has(id)?'Treu dels desats':'Desa el consell')+'" data-save="'+id+'">'+icon('Bookmark')+'</button>'}
-function draw(update=true){
-const q=$('query').value.trim()
-if(update){let p=new URLSearchParams()
-if(topic)p.set('tema',topics[topic])
-if(q)p.set('q',q)
-if(only)p.set('desats','1')
-try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch{}}
-$('saved').setAttribute('aria-pressed',only)
-$('saved').innerHTML=icon('Bookmark')+'Desats'+(marks.size?' ('+marks.size+')':'')
-$('filters').innerHTML=topics.map((t,i)=>'<button aria-pressed="'+(i===topic)+'" data-topic="'+i+'">'+icon(symbols[i])+t+'</button>').join('')
-let n=0
-$('cards').innerHTML=lessons.map(([id,t,title,desc,a,b],i)=>{
-if((only&&!marks.has(id))||(topic&&topic!=t)||!clean([title,desc,a,b,topics[t]].join(' ').replace(/<[^>]*>|@[A-Z]\w+|~\w+~/g,' ')).includes(clean(q)))return ''
-n++
-return `<article><div class="heading"><span class="num">${String(i+1).padStart(2,'0')}</span><h2>${title}</h2>${saveIcon(id)}</div><p>${desc}</p><div class="pair">${sample(a,false)}${sample(b,true)}</div><details><summary>${icon('MessageSquareText')}Com demanar-ho a la IA ${icon('ChevronDown')}</summary><div class="prompt"><span>Revisa el material que estem creant per a classe. ${title}. ${desc} Conserva el contingut didàctic. Mostra’m la versió revisada i com puc comprovar la millora.</span><button class="copy">${icon('Copy')}Copia</button></div></details><small class="source"><a href="https://x.com/gkurttech/">@gkurttech</a> · Part ${id[0]}, consell ${parseInt(id[1],16)}</small></article>`
-}).join('')||'<article><h2>'+(only&&!marks.size?'Encara no has desat cap consell':'Cap coincidència')+'</h2><p>Prem la icona de marcador per desar els consells que vulguis revisar.</p><button id="reset">Mostra tots els consells</button></article>'
-$('count').textContent=n+(n===1?' consell':' consells')+(only?(n===1?' desat':' desats'):'')
-}
-$('filters').onclick=e=>{let b=e.target.closest('button');if(b){topic=+b.dataset.topic;draw();$('filters').children[topic].focus()}}
-$('saved').onclick=()=>{only=!only;topic=0;$('query').value='';draw()}
-$('query').oninput=()=>draw()
-$('cards').onclick=async e=>{
-let b=e.target.closest('button');if(!b)return
-if(b.id==='reset'){only=false;topic=0;$('query').value='';draw();return}
-let id=b.dataset.save
-if(id){
-marks.has(id)?marks.delete(id):marks.add(id)
-try{localStorage.aula=JSON.stringify([...marks])}catch{}
-if(only)draw()
-else{b.setAttribute('aria-pressed',marks.has(id));b.setAttribute('aria-label',marks.has(id)?'Treu dels desats':'Desa el consell');$('saved').innerHTML=icon('Bookmark')+'Desats'+(marks.size?' ('+marks.size+')':'')}
-}else{
-let s=b.previousElementSibling
-try{await navigator.clipboard.writeText(s.innerText);b.innerHTML=icon('Check')+'Copiat'}catch{getSelection().selectAllChildren(s);b.textContent=document.execCommand('copy')?'Copiat':'Copia manualment'}
-}}
-draw(false)
+const $=id=>document.getElementById(id)
+const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
-
+const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
+let saved=new Set(),only=false,current,items=[],alt=false
+try{saved=new Set(JSON.parse(localStorage.aula||'[]'))}catch{}
+document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)))
+topic.innerHTML=topics.map(t=>'<option>'+t+'</option>').join('')
+$('about').onclick=()=>document.querySelector('dialog').showModal()
+function menuState(open){
+ document.body.classList.toggle('show',open)
+ $('open').setAttribute('aria-expanded',open)
+ $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanca':'Índex')
+ if(open){q.focus();listBox.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}
+}
+$('open').onclick=()=>menuState(!document.body.classList.contains('show'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('show')&&!document.querySelector('dialog').open&&!q.value){menuState(false);$('open').focus()}})
+function address(push){
+ const u=new URL(location.href)
+ u.search=''
+ if(current)u.searchParams.set('consell',current)
+ if(topic.selectedIndex)u.searchParams.set('tema',topic.value)
+ if(q.value)u.searchParams.set('q',q.value)
+ if(only)u.searchParams.set('desats','1')
+ try{history[push?'pushState':'replaceState']({},'',u)}catch{}
+}
+function restore(){
+ const p=new URLSearchParams(location.search)
+ q.value=p.get('q')||''
+ topic.selectedIndex=Math.max(0,topics.indexOf(p.get('tema')))
+ only=p.has('desats')
+ current=p.get('consell')
+ reload()
+}
+function reload(){
+ const words=clean(q.value).trim().split(/\s+/)
+ items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t]].join(' ')).includes(w)))
+ if(!items.some(x=>x[0]===current))current=items[0]?.[0]
+ $('saved').setAttribute('aria-pressed',only)
+ listBox.innerHTML=items.map(([id,t,name])=>'<button title="'+topics[t]+'" data-id="'+id+'">'+icon(category[t])+name+'</button>').join('')||empty()
+ show()
+ address()
+}
+function empty(){
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no tens consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Prem «Desa» al consell que vulguis recuperar més endavant.':'Prova una altra paraula o treu els filtres.')+'</p><button class="primary" data-reset>Mostra tots els consells</button></div>'
+}
+function choose(id){
+ current=id
+ menuState(false)
+ show()
+ address(true)
+ reader.querySelector('h1')?.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function updateSave(){
+ const on=saved.has(current)
+ $('save').setAttribute('aria-pressed',on)
+ $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Desa')
+ $('save').title=on?'Treu dels desats':'Desa el consell'
+}
+function samples(){
+ $('pair').innerHTML=[false,true].map(g=>`<figure class="${g?'good':'bad'}">
+ <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Evita-ho'}</figcaption>
+ <div class="stage"><div class="mock ex${current}">${demo(current,g,alt)}</div></div>
+ <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
+}
+function show(){
+ alt=false
+ listBox.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===current))
+ const active=listBox.querySelector('[aria-current=true]')
+ if(active&&active.offsetWidth)active.scrollIntoView({block:'nearest'})
+ reader.scrollTop=0
+ if(!current){reader.innerHTML=empty();document.title='Disseny d’aula';return}
+ const idx=items.findIndex(x=>x[0]===current)
+ const [id,t,name,desc,,,prompt]=items[idx]
+ document.title=name+' – Disseny d’aula'
+ reader.innerHTML=`<article>
+ <div class="top"><h1 tabindex="-1">${name}</h1><button id="save"></button></div>
+ <p class="intro">${desc}</p>
+ <div id="pair"></div>
+ ${changes[id]?'<button id="again">'+icon('RefreshCw')+changes[id]+'</button>':''}
+ ${id==='31'?'<p>Fotografia de la tripulació de l’Apollo 17, NASA. <a href="https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg">The Blue Marble</a>, 1972.</p>':''}
+ <section class="prompt"><div><h2>Com demanar-ho a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copia</button></section>
+ <div id="status" role="status"></div>
+ <footer><span>Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}</span>
+ <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
+ ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
+ samples()
+ updateSave()
+ $('save').onclick=()=>{
+ if(saved.has(id))saved.delete(id);else saved.add(id)
+ try{localStorage.aula=JSON.stringify([...saved])}catch{$('status').textContent='El navegador només conservarà els desats durant aquesta sessió.'}
+ if(only)reload();else updateSave()
+ }
+ $('copy').onclick=async e=>{
+ const b=e.currentTarget,txt=$('request')
+ try{await navigator.clipboard.writeText(txt.textContent)}
+ catch{getSelection().selectAllChildren(txt);if(!document.execCommand('copy')){$('status').textContent='Copia el text seleccionat amb el menú del dispositiu.';return}getSelection().removeAllRanges()}
+ b.innerHTML=icon('Check')+'Copiat'
+ setTimeout(()=>b.innerHTML=icon('Copy')+'Copia',2000)
+ }
+ if($('again'))$('again').onclick=()=>{alt=!alt;samples()}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.id)choose(b.dataset.id)
+ if(b.hasAttribute('data-reset')){q.value='';topic.selectedIndex=0;only=false;reload()}
+ if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Has obert «'+books[b.dataset.read]+'».'
+ if(b.getAttribute('role')==='switch'){
+ const on=b.getAttribute('aria-checked')!=='true'
+ b.setAttribute('aria-checked',on)
+ if(current==='42'&&b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Has activat els recordatoris.':'Has desactivat els recordatoris.'
+ }
+})
+reader.onchange=e=>{
+ if(current!=='53')return
+ const m=e.target.closest('.mock'),v=e.target.value
+ m.querySelectorAll('.row').forEach(r=>r.hidden=!!v&&!r.textContent.includes(v))
+ if(m.closest('.good'))m.querySelector('.url span').textContent='materials.example/'+(v?'?curs='+v:'')
+}
+q.oninput=topic.onchange=()=>{current=null;reload()}
+$('saved').onclick=()=>{only=!only;reload()}
+window.onpopstate=restore
+restore()

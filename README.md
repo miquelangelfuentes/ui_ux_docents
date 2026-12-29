@@ -1,15 +1,20 @@
 # Disseny d’aula
 
-Guia en català per a docents que creen materials amb IA. Conté 50 comparacions visuals i peticions per copiar al xat.
+Guia de disseny d’interfícies i experiència d’ús per a docents que preparen materials amb IA. Inclou 50 comparacions, demostracions interactives i indicacions en català per copiar al xat.
 
-Obre `index.html` directament. No cal instal·lar res. Per publicar amb GitHub Pages, selecciona la branca `main` i la carpeta arrel a Settings → Pages.
+Obre `index.html` directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
 
-## Fonts
+## Fonts i crèdits
 
-Adaptació de la sèrie *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](https://x.com/gkurttech/). Cada fitxa remet a la numeració del vídeo corresponent. Les explicacions, situacions d’aula i peticions en català són adaptacions educatives. Les demostracions són il·lustracions estàtiques.
+Adaptació de *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](https://x.com/gkurttech/). Cada consell indica la part i el número originals. Els casos d’aula són ficticis.
 
-Les icones de [Lucide](https://lucide.dev/) s’inclouen amb la [llicència corresponent](LICENSE-Lucide.txt).
+- Icones de [Lucide](LICENSE-Lucide.txt), inclosa PanelsTopLeft al favicon.
+- Tipografia [Manrope](OFL.txt).
+- Fotografia [The Blue Marble](https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg), tripulació de l’Apollo 17, NASA, 1972.
+- Els logotips de serveis de tercers s’utilitzen per il·lustrar el reconeixement de marques.
 
 ## Edició
 
-A `consells.js`, cada línia té sis camps separats per barres verticals. Són l’identificador original (part i número, amb A per al 10), l’índex del tema, el títol, l’explicació, el contraexemple i l’exemple. El signe ↵ separa les línies dels exemples. Les il·lustracions admeten HTML de confiança. Els marcadors es desen al navegador.
+Cada línia de `consells.js` conté set camps separats per barres verticals. Són l’identificador del vídeo i consell (A equival a 10), el tema, el títol, l’explicació, els dos peus d’exemple i la indicació per a la IA.
+
+Les mostres són a `exemples.js`. La navegació i els controls es gestionen a `guia.js`. Els estils de les demostracions es distingeixen amb les classes `.bad` i `.good`.
