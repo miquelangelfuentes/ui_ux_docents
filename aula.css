@@ -202,3 +202,17 @@ progress{flex:1;accent-color:var(--blue)}
 .lab nav a{height:auto;line-height:1.35;white-space:normal;text-align:left}
 .lab nav a svg{flex-shrink:0}
 @media(min-width:931px){.lab nav{max-height:calc(100dvh - 45px);overflow-y:auto}}
+.experiment .labControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:590px;background:#dce5fa;border-radius:13px;padding:4px}
+.experiment .labControls button{justify-content:center;text-align:center;line-height:1.35;min-height:44px;height:100%;padding:9px 10px;background:transparent;color:#243760;border:0;border-radius:10px;white-space:normal}
+.experiment .labControls button:hover{background:#f6f9ff}
+.experiment .labControls button[aria-pressed=true]{background:#2445ce;color:white;font-weight:700}
+.experiment .labControls button:focus-visible{outline:3px solid #152749;outline-offset:2px}
+.experiment>small{display:block;text-align:center;margin:14px auto 0}
+.board .traceTable{margin:18px auto 0}
+.traceTable th[scope=row]{font-weight:500}
+.traceTable .calculation{white-space:nowrap}
+@media(max-width:540px){
+ .experiment .labControls button{padding:8px 4px;font-size:14px}
+ .traceTable{font-size:14px}
+ .traceTable td,.traceTable th{padding:6px 2px}
+}
