@@ -24,3 +24,7 @@ Les dues fotografies es distribueixen amb la [llicència Unsplash](https://unspl
 Cada línia de `consells.js` conté set camps separats per barres verticals. Són l’identificador del vídeo i consell (A equival a 10), el tema, el títol, l’explicació, els dos peus d’exemple i la indicació per a la IA.
 
 Les mostres són a `exemples.js`. La navegació i els controls es gestionen a `guia.js`. Els estils de les demostracions es distingeixen amb les classes `.bad` i `.good`.
+
+## Disseny i activitats
+
+Les cinc categories donen accés a un índex amb una icona i un cas d’aula per a cada consell. La correspondència és a `lessonMeta` dins de `consells.js`. Les guies superposades i els diagrames es generen a `grafics.js`. Les activitats de la introducció i els set principis del taller es gestionen a `taller.js`. Els estils compartits són a `estil.css` i `aula.css`.

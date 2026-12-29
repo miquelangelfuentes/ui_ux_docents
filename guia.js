@@ -50,7 +50,7 @@ function restore(){
 }
 function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
- items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t]].join(' ')).includes(w)))
+ items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1]].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
  document.body.classList.toggle('catalog',!current)
@@ -58,6 +58,11 @@ function reload(push=false){
  $('catalogTitle').textContent=home?'Consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
  $('backTopics').hidden=home
  topic.hidden=home
+ const section=topic.selectedIndex
+ document.body.dataset.section=section
+ $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
+ $('summary').hidden=only||!!q.value.trim()
+ $('summary').textContent=home?'Trieu què voleu millorar del vostre material. Hi trobareu 50 consells amb exemples d’aula.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -65,7 +70,10 @@ function reload(push=false){
  }).join(""):topics.map((topic,i)=>{
   const group=items.filter(x=>+x[1]===i)
   if(!group.length)return ''
-  return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>'<button data-id="'+id+'">'+name+'</button>').join('')
+  return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>{
+    const [glyph,context]=lessonMeta[id]
+    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
+  }).join('')
  }).join('')||empty()
  if(current)show()
  else{reader.innerHTML='';document.title=$('catalogTitle').textContent+' – Disseny d’aula'}
@@ -92,6 +100,7 @@ function samples(){
  <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
  <div class="stage"><div class="mock ex${current}">${demo(current,g,alt)}</div></div>
  <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
+ watchExamples()
 }
 function show(){
  alt=false
@@ -104,12 +113,14 @@ function show(){
  const [id,t,name,desc,,,prompt]=items[idx]
  document.title=name+' – Disseny d’aula'
  reader.innerHTML=`<article>
- <div class="top"><h1 tabindex="-1">${name}</h1><button id="save"></button></div>
+ <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
+ <h1 tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
+ <div class="guides"><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
  <div id="pair"></div>
  ${changes[id]?'<button id="again">'+icon('RefreshCw')+changes[id]+'</button>':''}
  ${credit(id)}
- <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">Cal revisar el material amb aquests criteris. ${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
+ <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
  <footer><span>Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
@@ -135,6 +146,7 @@ document.addEventListener('click',e=>{
  if(!b)return
  if(b.dataset.id)choose(b.dataset.id)
  if(b.dataset.category){
+  q.value="";only=false;menuState(false)
   topic.selectedIndex=+b.dataset.category
   current=null
   reload(true)

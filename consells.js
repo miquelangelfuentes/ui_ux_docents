@@ -49,3 +49,205 @@ const lessons=`36|4|Una sola acció principal|Després de llegir el fragment, l�
 57|1|Comenceu per la tasca|A l’inici d’una fitxa de llengua, mostreu què cal fer amb el text. Una salutació llarga pot empènyer la instrucció fora de la pantalla.|La salutació ocupa les primeres línies.|L’alumne veu la consigna de seguida.|Començar la fitxa amb una instrucció breu i el fragment que cal treballar. Eliminar la salutació automàtica.
 59|2|Lletra i icones per al recurs|En un menú de matèries, una lletra llegible i una icona pròpia de cada disciplina ajuden a trobar l’assignatura.|El símbol genèric es repeteix a totes les files.|La forma de cada icona dona una pista diferent.|Triar una lletra llegible amb accents en català i una icona específica per a cada matèria. Mantenir la família gràfica i comprovar la lectura al projector.
 5A|2|Logotips reconeixibles|En una barra d’eines que la classe ja coneix, podeu estalviar espai amb els logotips. Si algú dubta del significat, manteniu el text visible.|Els noms llargs ocupen dues línies.|Els logotips conserven el nom accessible.|En una barra compacta, mostrar només els logotips que l’alumnat reconegui sense ajuda. Conservar els noms accessibles i mostrar-los amb el punter i el teclat.`.split('\n').map(line=>line.split('|'))
+const lessonMeta = {
+  "11": [
+    "PanelLeft",
+    "Exercicis d’un taller de llengua"
+  ],
+  "12": [
+    "Scissors",
+    "Localitzar dos adjectius"
+  ],
+  "13": [
+    "PanelsRightBottom",
+    "Esborrar la resposta d’un dictat"
+  ],
+  "14": [
+    "BookMarked",
+    "Trobar els apunts de classe"
+  ],
+  "15": [
+    "CopyMinus",
+    "Accessos a les tasques de llengua"
+  ],
+  "16": [
+    "Tag",
+    "Preguntes sense resposta"
+  ],
+  "17": [
+    "Image",
+    "Càrrega d’un paisatge de muntanya"
+  ],
+  "18": [
+    "Rows3",
+    "Obrir un llibre des del títol"
+  ],
+  "19": [
+    "BookOpenText",
+    "Passar de pàgina en un conte"
+  ],
+  "21": [
+    "SunDim",
+    "Començar un repte de càlcul"
+  ],
+  "22": [
+    "Shapes",
+    "Menú d’un dossier de català"
+  ],
+  "23": [
+    "RadioTower",
+    "Temperatura del pati"
+  ],
+  "24": [
+    "Heading1",
+    "Presentar un capítol de lectura"
+  ],
+  "25": [
+    "ArrowDownToLine",
+    "Llegir la taula del set"
+  ],
+  "26": [
+    "MousePointerClick",
+    "Comprovar una multiplicació"
+  ],
+  "27": [
+    "CaseSensitive",
+    "Apartats d’una fitxa de geografia"
+  ],
+  "28": [
+    "Pilcrow",
+    "Llegir una guia de treball"
+  ],
+  "29": [
+    "ChartPie",
+    "Enquesta de preferències lectores"
+  ],
+  "31": [
+    "Camera",
+    "Observar els cràters de la Lluna"
+  ],
+  "32": [
+    "Languages",
+    "Resumir o traduir una lectura"
+  ],
+  "33": [
+    "CalendarDays",
+    "Registre de temperatures"
+  ],
+  "34": [
+    "Highlighter",
+    "Criteris d’una rúbrica d’escriptura"
+  ],
+  "35": [
+    "ListCheck",
+    "Seleccionar una lectura"
+  ],
+  "36": [
+    "SquareMousePointer",
+    "Començar les preguntes d’una lectura"
+  ],
+  "37": [
+    "Target",
+    "Aprendre a sumar fraccions"
+  ],
+  "38": [
+    "PanelsLeftBottom",
+    "Separar materials i activitats"
+  ],
+  "39": [
+    "MoveHorizontal",
+    "Alternar vocabulari i exercicis"
+  ],
+  "41": [
+    "Repeat2",
+    "Passar de la lectura al dictat"
+  ],
+  "42": [
+    "BellOff",
+    "Demanar una pista de càlcul"
+  ],
+  "43": [
+    "TriangleAlert",
+    "Corregir l’altura d’un rectangle"
+  ],
+  "44": [
+    "AlignEndVertical",
+    "Comparar la massa de tres mostres"
+  ],
+  "45": [
+    "MoveRight",
+    "Desar una resposta curta"
+  ],
+  "46": [
+    "MessagesSquare",
+    "Identificar el protagonista d’un conte"
+  ],
+  "47": [
+    "ScanText",
+    "Llegir una pregunta sobre ecosistemes"
+  ],
+  "48": [
+    "Timer",
+    "Comparar les opcions d’un test"
+  ],
+  "49": [
+    "ListOrdered",
+    "Preparar el material de dibuix"
+  ],
+  "51": [
+    "Eclipse",
+    "Entendre un eclipsi solar"
+  ],
+  "52": [
+    "Waves",
+    "Distingir les capes del mar"
+  ],
+  "53": [
+    "Link",
+    "Compartir una selecció d’animals"
+  ],
+  "54": [
+    "Table2",
+    "Comparar la durada de tres trajectes"
+  ],
+  "55": [
+    "WrapText",
+    "Respondre des del mòbil"
+  ],
+  "56": [
+    "SlidersVertical",
+    "Ajustar la llum i l’aigua d’un experiment"
+  ],
+  "57": [
+    "Play",
+    "Subratllar els verbs d’una frase"
+  ],
+  "58": [
+    "Sprout",
+    "Mesures de dues mongeteres"
+  ],
+  "59": [
+    "GraduationCap",
+    "Distingir les matèries d’un projecte"
+  ],
+  "1A": [
+    "LoaderCircle",
+    "Espera abans d’un qüestionari"
+  ],
+  "2A": [
+    "SlidersHorizontal",
+    "Activar les capes d’un mapa"
+  ],
+  "3A": [
+    "AlignStartVertical",
+    "Emplenar una fitxa de lectura"
+  ],
+  "4A": [
+    "Frame",
+    "Encaixar una fotografia en un marc"
+  ],
+  "5A": [
+    "AppWindow",
+    "Reconèixer eines de treball"
+  ]
+}
