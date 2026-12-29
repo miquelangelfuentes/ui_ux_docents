@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
 const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
-const descriptions=['','Enunciats, instruccions i missatges que orienten l’alumnat.','Colors, tipografia, icones i fotografies amb una funció clara.','Distribució del contingut i agrupació dels elements de la fitxa.','Botons, pistes i controls per treballar amb materials digitals.','Dates, mesures i taules fàcils de llegir i comparar.']
+const descriptions=['','Escriviu consignes que l’alumnat pugui seguir sense ajuda.','Trieu la lletra, els colors i les imatges segons què vulgueu explicar.','Agrupeu les dades i les preguntes que cal consultar alhora.','Feu que l’alumnat sàpiga com avançar o corregir una resposta.','Presenteu les mesures de manera que es puguin comparar.']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
 lessons.sort((a,b)=>a[1]-b[1])
 let saved=new Set(),only=false,current,items=[]
@@ -62,7 +62,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Trieu què voleu millorar del vostre material. Proveu dues versions de cada activitat i compareu-ne el disseny.':descriptions[section]
+ $('summary').textContent=home?'Trieu què voleu revisar del vostre material. A cada consell podreu fer la mateixa tasca amb dos dissenys diferents.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -80,7 +80,7 @@ function reload(push=false){
  address(push)
 }
 function empty(){
- return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Premeu "Deseu" al consell que vulgueu recuperar més endavant.':'Proveu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Obriu un consell i premeu "Deseu" per trobar-lo aquí.':'Cerqueu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
 }
 function choose(id){
  current=id

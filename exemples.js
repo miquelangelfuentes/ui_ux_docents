@@ -33,11 +33,11 @@ case '58':return g?title(icon('Sprout')+' Mongetera A')+field('Alçària (cm)')+
 case '43':return title('Dibuixeu un rectangle')+dimension+row('Altura','−2 cm')+'<div class="err">'+icon('CircleAlert')+(g?' L’altura ha de ser més gran que zero.':' S’ha produït un error.')+'</div>'+btn(g?'Corregiu l’altura':'Torneu-ho a provar')
 case '34':return title('Reviseu el conte')+lines(['Inici','Nus','Desenllaç'],['Fet','Reviseu','Fet'].map((t,i)=>i!==1&&g?t:tag(t)))
 case '33':return title('Temperatura de l’aigua')+lines(g?['03/02','04/02','05/02']:['3 febr.','04-02','5 de febrer'],g?['7,5 °C','8,0 °C','9,0 °C']:['7.5 graus','8 °C','9,0 graus'])
-case '12':return title('Els adjectius')+'El gat gris dorm al coixí tou.<p>'+(g?'Escriviu els dos adjectius.':'A la línia que trobareu a continuació, escriviu els dos adjectius de la frase anterior a l’espai de resposta indicat a sota.')+'</p><hr>'
+case '12':return title('Els adjectius')+'El gat gris dorm al coixí tou.<p>'+(g?'Escriviu els dos adjectius.':'A l’espai que trobareu a sota de la frase, escriviu els dos adjectius que apareixen a la frase de dalt.')+'</p><hr>'
 case '13':return (g?'':'<div class="stack">Opcions del dictat<div>Reviseu la resposta</div></div>')+title('Voleu esborrar la resposta?')+'No la podreu recuperar.<div>'+btn('Cancel·leu','muted')+btn('Esborreu','danger')+'</div>'
 case '14':return title('Quadern d’història')+menu(['Lectures',g?'Apunts de classe':'El racó del saber','Exercicis'],['','',''])
-case '15':return title('Tasques')+(g?'':btn('Veure tasques','muted')+btn('Totes les tasques','muted'))+lines(['Resum del llibre','Dictat'],[arrow,arrow])
-case '16':return title('Repasseu les respostes')+lines(['Pregunta 1','Pregunta 2','Pregunta 3'],['Feta','Pendent','Feta'].map((x,i)=>g&&i!==1?x:tag(x)))
+case '15':return title('Tasques')+(g?'':btn('Vegeu les tasques','muted')+btn('Totes les tasques','muted'))+lines(['Resum del llibre','Dictat'],[arrow,arrow])
+case '16':return title('Reviseu les respostes')+lines(['Pregunta 1','Pregunta 2','Pregunta 3'],['Feta','Pendent','Feta'].map((x,i)=>g&&i!==1?x:tag(x)))
 case '17':return title('El paisatge de muntanya')+'<div class="load">'+landscape+'</div>'+btn('Comenceu')
 case '18':case '35':return title('Lectures')+readings()+'<div role="status"></div>'
 case '19':return title('El bosc adormit')+'La guineu va treure el cap del cau.'+row(g?'Anterior':'A','3 / 8')+btn(g?'Pàgina següent':'B')
@@ -49,7 +49,7 @@ case '24':return (g?'':'<small>ACTIVITAT DE LECTURA</small>')+title('Lectura del
 case '25':return title('La taula del set')+'<div class="scroll" tabindex="0" aria-label="Taula del set">'+list([1,2,3,4,5,6,7,8,9,10],i=>row('7 × '+i,i*7))+'</div>'
 case '27':return title('El relleu')+'<div>Observeu la serralada.</div>'+title('El clima')+'<div>Compareu les temperatures.</div>'
 case '28':return title('Guia de treball')+menu(['Instruccions','Materials','Notes'],g?['','','']:['¶','§','†'])
-case '29':return title('Què llegim a classe?')+(g?'Pregunteu a cada company quin gènere prefereix.'+field('Vots per a la novel·la: ____'):votes+'El 98 % prefereix la novel·la.')
+case '29':return title('Què llegim a classe?')+(g?'Pregunteu a la classe qui prefereix la novel·la i qui prefereix la poesia.'+field('Vots per a la novel·la: ____'):votes+'El 98 % prefereix la novel·la.')
 case '2A':return title('Capes del mapa')+mapLayers([true,false,true])+list(options,(t,i)=>row(t,g||!i?toggle(t,i):i===1?'<input type="checkbox" aria-label="Rius">':'<select aria-label="Ciutats"><option>Sí</option><option>No</option></select>'))
 case '31':return title('La Lluna plena')+(g?'<img src="lluna.jpg" alt="Lluna plena amb zones fosques irregulars i cràters amb línies clares al voltant" width="640" height="512">':moon)+'On veieu línies clares que surten d’un cràter?'
 case '32':return title('Eines de lectura')+menu(['Resumiu','Traduïu'],(g?['List','Languages']:['Sparkles','Sparkles']).map(icon))
@@ -61,15 +61,15 @@ case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Escriptura':'Le
 case '42':return title('Quant fan 9 × 6?')+row('Mostreu una pista',toggle('Mostreu una pista',1))+'<div class="hint" hidden>Calculeu 10 × 6 i resteu-hi 6.</div><div role="status"></div>'
 case '44':return title('Massa de les mostres')+lines(['Suro','Pedra calcària','Fusta'],['9,5 g','10,0 g','7,0 g'])
 case '45':return title('Resposta curta')+field('La llum del Sol')+btn('Deseu la resposta'+(g?'':' '+icon('ArrowRight')))
-case '46':return title('Comprensió lectora')+'<div class="aim">'+(g?'Qui protagonitza la història?':'Identifiqueu l’agent central de la narració.')+'</div>'+field('Escriviu el nom')
-case '47':return title('Ecosistemes')+'Les erugues mengen fulles i les mallerengues mengen erugues. Si hi ha menys mallerengues, quin animal tindrà menys depredadors?'+field('Escriviu la resposta')
-case '48':return title('Quina és la capital d’Itàlia?')+list(['Milà','Roma','Venècia'],x=>row(icon('Circle')+' '+x))
+case '46':return title('Comprensió lectora')+'<div class="aim">'+(g?'Qui és el protagonista del conte?':'Identifiqueu l’agent central de la narració.')+'</div>'+field('Escriviu el nom')
+case '47':return title('Ecosistemes')+'Les erugues mengen fulles i les mallerengues mengen erugues. Si disminueix el nombre de mallerengues, quin animal tindrà menys depredadors?'+field('Escriviu la resposta')
+case '48':return title('Quina ciutat és la capital d’Itàlia?')+list(['Milà','Roma','Venècia'],x=>row(icon('Circle')+' '+x))
 case '49':return title('Materials')+(g?'<ul>':'<ol>')+'<li>Llapis</li><li>Goma</li><li>Regle</li>'+(g?'</ul>':'</ol>')
 case '4A':return '<div class="nested">'+landscape+'</div>'+title('Paisatges de muntanya')
 case '51':return title('Eclipsi solar')+'<div class="aim">'+(g?eclipse+'<small>Esquema sense escala</small>':'El Sol, la Lluna i la Terra queden alineats. La Lluna se situa entre el Sol i la Terra.')+'</div>'+row('Observació a classe','15 min')
 case '52':return title('Les capes del mar')+depth(g)
 case '53':return '<div class="url">'+icon('Link')+' <span>materials.example/</span></div>'+title('Animals i hàbitats')+'<select aria-label="Hàbitat"><option value="">Tots els hàbitats</option><option value="Bosc">Bosc</option><option value="Mar">Mar</option></select><div class="results">'+row('Guineu','Bosc')+row('Dofí','Mar')+'</div>'
-case '54':return title('Quin trajecte arriba a les 9.00 h?')+(g?'<table><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr>':'')+list(['Olot','Barcelona','Vic'],(x,i)=>{let cells=[x,['Bus','Tren','Cotxe'][i],[45,60,25][i]+' min'];return g?'<tr><td>'+cells.join('</td><td>')+'</td></tr>':row(cells.join(' | '))})+(g?'</table>':'')
+case '54':return title('Quina ruta us permet arribar a les 9.00 h?')+(g?'<table><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr>':'')+list(['Olot','Barcelona','Vic'],(x,i)=>{let cells=[x,['Bus','Tren','Cotxe'][i],[45,60,25][i]+' min'];return g?'<tr><td>'+cells.join('</td><td>')+'</td></tr>':row(cells.join(' | '))})+(g?'</table>':'')
 case '55':return title('El cicle de l’aigua')+'<div class="squeeze"><span>Quin procés forma els núvols?</span>'+field('Condensació '+icon('ChevronDown'))+'</div>'
 case '56':return title('Germinació')+(g?'':btn('Canvieu la llum','muted')+btn('Canvieu l’aigua','muted'))+lines(['8 h de llum','20 ml d’aigua'],g?[btn('Canvieu la llum','muted'),btn('Canvieu l’aigua','muted')]:['',''])
 case '57':return (g?'':title('Bon dia, classe!')+'Quina alegria tornar-vos a veure!')+title('Subratlleu els verbs')+'La Jana corre pel parc i saluda els amics.'

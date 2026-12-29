@@ -76,7 +76,7 @@ function activitySVG(label,h,body){
  buttons[1].onclick=()=>{n=1-n;paint()}
  selectAnswer(board,'.words button',b=>{
   const [text,i,hint]=sentences[n],ok=+b.dataset.word===i
-  result(ok?'Correcte! El verb "'+text.split(' ')[i]+'" expressa l’acció.':hint+' Busqueu la paraula que expressa l’acció.',ok)
+  result(ok?'El verb "'+text.split(' ')[i]+'" expressa l’acció.':hint+' Busqueu la paraula que expressa l’acció.',ok)
  })
  paint()
 }
@@ -99,7 +99,7 @@ function activitySVG(label,h,body){
  })
  selectAnswer(board,'.plant button',b=>{
   const i=[...board.querySelectorAll('.plant button')].indexOf(b)
-  result(i===2?'Correcte! La tija sosté la planta i comunica les arrels amb les fulles.':'Aquesta etiqueta correspon a '+['la flor','la fulla','','les arrels'][i]+'. Seguiu la línia que arriba a la part verda que sosté la flor.',i===2)
+  result(i===2?'La tija sosté la planta i transporta l’aigua de les arrels a les fulles.':'Aquesta etiqueta correspon a '+['la flor','la fulla','','les arrels'][i]+'. Seguiu la línia que arriba a la part verda que sosté la flor.',i===2)
  })
 }
 {
@@ -129,7 +129,7 @@ function activitySVG(label,h,body){
  let closed=false,delay=false,timer
  function paint(){
   clearTimeout(timer)
-  find('.circuit').innerHTML=activitySVG('Circuit '+(closed?'tancat, bombeta encesa':'obert, bombeta apagada'),212,`
+  find('.circuit').innerHTML=activitySVG('El circuit està '+(closed?'tancat i la bombeta està encesa':'obert i la bombeta està apagada'),212,`
   <g stroke="${closed?'#1762ba':'#526177'}" stroke-linejoin="round" fill="none" stroke-width="5">
   <path d="M76 171H33V60H96M158 60H277V171H92M96 60 158 ${closed?60:26}"/>
   <path d="M76 149V193M92 159V183" stroke="#142549"/>
@@ -152,16 +152,16 @@ function activitySVG(label,h,body){
  paint()
 }
 {
- const narration='En aquest trimestre de tardor, la precipitació augmenta del setembre a l’octubre. Al novembre torna a baixar, però supera la del setembre.'
+ const narration='A l’octubre va ploure més que al setembre. Al novembre va ploure menys que a l’octubre, però més que al setembre.'
  const {board,find,buttons,result}=activity(5,'Quin mes concentra el 50 % de la pluja trimestral? (mm)',
  '<div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amagueu el paràgraf'])
- board.insertAdjacentHTML('afterend','<details><summary>Text de suport per a la narració</summary>'+narration+'</details>')
+ board.insertAdjacentHTML('afterend','<details><summary>Text per llegir en veu alta</summary>'+narration+'</details>')
  toggle(buttons[0],'Amagueu el paràgraf','Mostreu el paràgraf',on=>find('.duplicate').hidden=on)
  selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 ÷ 180 = 0,5.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
 }
 {
  const {board,find,buttons,result}=activity(6,'Com canvia la variable total?',
- '<pre lang="en"><code></code></pre><div class="traceTable"></div><p class="explain" aria-live="polite"></p><div class="answerRow" hidden></div>',['Executeu un pas','Proveu un altre cas'])
+ '<pre lang="en"><code></code></pre><div class="traceTable"></div><p class="explain" aria-live="polite"></p><div class="answerRow" hidden></div>',['Avanceu un pas','Proveu un altre cas'])
  let step=0,practice=false
  function paint(){
   const data=practice?[3,6,2]:[2,5,1]
@@ -170,7 +170,7 @@ function activitySVG(label,h,body){
   const sum=n=>data.slice(0,n).reduce((a,b)=>a+b,0)
   find('.traceTable').innerHTML='<table><thead><tr><th>Volta</th><th>Valor</th><th>Total</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+v+'</td><td>'+(i<step?sum(i)+' + '+v+' = '+sum(i+1):'?')+'</td></tr>').join('')+'</tbody></table>'
   find('.explain').textContent=practice?'Quin serà el total després de la tercera volta?':step?'Sumem '+data[step-1]+' al total anterior, que era '+sum(step-1)+'. Ara val '+sum(step)+'.':'Comencem amb un total de zero. Cada volta hi afegeix un valor de la llista.'
-  buttons[0].textContent=step===3?'Reinicieu el model':'Executeu un pas'
+  buttons[0].textContent=step===3?'Torneu al principi':'Avanceu un pas'
   buttons[0].hidden=practice
   find('.answerRow').hidden=!practice
   find('.answerRow').innerHTML=[9,11,13].map(v=>'<button>'+v+'</button>').join('')
@@ -181,7 +181,7 @@ function activitySVG(label,h,body){
  selectAnswer(board,'.answerRow button',b=>{
   const ok=b.textContent==='11'
   if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='El bucle ha recorregut els tres valors.'}
-  result(ok?'Correcte! El total és 11.':b.textContent==='9'?'El total és 9 després de dues voltes. Encara falta l’última.':'Comproveu que només sumeu cada valor una vegada.',ok)
+  result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'El total és 9 després de dues voltes. Encara falta l’última.':'Comproveu que només sumeu cada valor una vegada.',ok)
  })
  paint()
 }

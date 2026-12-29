@@ -13,18 +13,18 @@ if(delivery){
   byId('receipt').hidden=replay.hidden=true
   explain('Els noms i les extensions dels fitxers són visibles abans de triar.','Podeu identificar l’informe sense haver d’obrir cada fitxer?')
  }
- delivery.onchange=()=>explain('El cercle marcat indica quin fitxer heu triat. El botó permet lliurar-lo.','Us queda clar que triar un fitxer és un pas previ al lliurament?')
+ delivery.onchange=()=>explain('El cercle marcat indica quin fitxer heu triat. El botó permet lliurar-lo.','Un cop triat el fitxer, com sabeu si encara us falta fer algun pas?')
  delivery.onsubmit=e=>{
   e.preventDefault()
   const file=new FormData(delivery).get('file')
   if(file!=='report'){
-   explain('El missatge indica què cal corregir al costat de les opcions.','Podeu rectificar sense tornar a començar ni demanar ajuda?',file?'El fitxer triat és un document de Word. Trieu el PDF i torneu a prémer el botó.':'Trieu un fitxer abans de lliurar-lo.')
+   explain('Al costat de les opcions apareix un missatge que explica què cal corregir.','Podeu rectificar sense tornar a començar ni demanar ajuda?',file?'El fitxer triat és un document de Word. Trieu el PDF i torneu a prémer el botó.':'Trieu un fitxer abans de lliurar-lo.')
    delivery.querySelector('input[value=report]')?.focus()
    return
   }
   fields.hidden=true
   byId('receipt').hidden=replay.hidden=false
-  explain('La confirmació mostra el nom del fitxer i l’estat del lliurament.','Ara sabeu quin document heu lliurat. A classe, pregunteu a l’alumnat com sap que ja ha acabat.')
+  explain('La confirmació mostra el nom del fitxer i l’estat del lliurament.','Què us confirma que el lliurament s’ha fet bé? Pregunteu a l’alumnat en què s’ha fixat.')
   byId('receipt').focus()
  }
  replay.onclick=()=>{start();delivery.querySelector('input').focus()}

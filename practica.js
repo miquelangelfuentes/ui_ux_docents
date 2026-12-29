@@ -5,7 +5,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 43|1r d’ESO|Geometria|Proveu una altura de zero. Llegiu l’avís i corregiu la mesura.
 34|6è de primària|Expressió escrita|Localitzeu la part del conte que falta revisar i llegiu el comentari.
 33|FP|Laboratori|El protocol admet de 7,5 a 8,5 °C, amb els dos límits inclosos. Seleccioneu el primer registre que cal revisar.
-12|4t de primària|Català|Resoleu la fitxa. Quantes paraules heu de llegir abans d’escriure?
+12|4t de primària|Català|Resoleu la fitxa. Quina de les dues consignes us permet començar abans?
 13|3r de primària|Ortografia|Torneu al dictat sense perdre la frase. Compteu les finestres que cal tancar.
 14|2n d’ESO|Història|Busqueu els apunts sobre els gremis medievals.
 15|1r d’ESO|Llengua|Obriu la tasca del resum. Quins accessos us deixen al mateix lloc?
@@ -28,23 +28,23 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obriu la pregunta so
 35|2n de batxillerat|Literatura catalana|Recorreu els títols amb el ratolí o el tabulador. Obriu la novel·la de Pedrolo que explora la reconstrucció de la societat després d’una catàstrofe.
 37|5è de primària|Matemàtiques|Abans de començar, intenteu predir l’operació. Després resoleu-la.
 38|2n d’ESO|Orientació|Consulteu el mapa i després obriu els exercicis per indicar on és el refugi.
-39|4t de primària|Botànica|Consulteu les parts de la planta i passeu als exercicis. Fixeu-vos en les vores de la fitxa.
+39|4t de primària|Botànica|Consulteu les parts de la planta i passeu als exercicis. Observeu si l’índex es mou quan canvieu de pàgina.
 3A|1r d’ESO|Pla lector|Escriviu el títol de l’últim llibre que heu llegit i deseu la fitxa de prova.
 41|3r d’ESO|Anglès|Comenceu la lectura i passeu a l’escriptura. Torneu a buscar el botó per començar.
 42|3r de primària|Càlcul|Activeu la pista, resoleu el càlcul i amagueu la pista. Llegiu els avisos que apareixen.
 44|FP|Anàlisi de materials|La balança ha de marcar 9,6 g amb una tolerància de ±0,2 g. Seleccioneu la mostra admissible. Compareu la posició dels decimals.
 45|2n d’ESO|Ciències naturals|Quina font d’energia aprofiten les plantes per fer la fotosíntesi? Editeu la resposta i deseu-la. Heu canviat de pàgina?
 46|2n de primària|Comprensió lectora|Llegiu el fragment i identifiqueu el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí, va trobar la font i va tornar a casa just abans de ploure.
-47|3r de primària|Medi natural|Llegiu la cadena alimentària del bosc i escriviu el nom de l’animal afectat. Compareu com seguiu les línies de text.
+47|3r de primària|Medi natural|Llegiu la pregunta sobre la cadena alimentària i responeu-la. En quin fons us costa menys seguir el text?
 48|6è de primària|Geografia|Reinicieu les dues versions i intenteu respondre tan aviat com pugueu.
 49|1r d’ESO|Dibuix tècnic|Marqueu primer el regle i després la resta del material. Calia seguir un ordre?
 4A|FP|Disseny gràfic|Arrodoniu el marc amb el control. Observeu el gruix de les quatre cantonades.
-51|1r d’ESO|Astronomia|Indiqueu quin astre queda al mig durant un eclipsi solar. On heu trobat la pista?
-52|1r de batxillerat|Ciències de la Terra|Feu baixar la sonda fins a la zona intermèdia. Compareu com es distingeixen les capes.
+51|1r d’ESO|Astronomia|Quin astre se situa entre els altres dos durant un eclipsi solar? On heu trobat la pista?
+52|1r de batxillerat|Ciències de la Terra|Feu baixar la sonda fins a la zona intermèdia. En quin dibuix es veuen més bé els límits de cada capa?
 53|4t de primària|Medi natural|Filtreu per mar i simuleu que obriu l’enllaç en un altre dispositiu. S’hi conserva la selecció?
 54|FP|Transport i logística|Sortiu a les 8.05 h i feu una parada de 10 minuts a mig camí. Quina ruta us permet arribar exactament a les 9.00 h?
-55|5è de primària|Medi natural|Obriu el selector i trieu el procés correcte. Compareu l’espai que queda per a la pregunta.
-56|FP|Producció agroecològica|Ajusteu el reg a 30 ml i la llum a 12 hores. On busqueu cada control?
+55|5è de primària|Medi natural|Obriu el selector i trieu el procés correcte. En quina versió es pot llegir la pregunta sencera?
+56|FP|Producció agroecològica|Ajusteu el reg a 30 ml i la llum a 12 hores. Quin botó teniu més a prop de la dada que voleu canviar?
 57|4t de primària|Gramàtica|Toqueu els dos verbs de la frase per subratllar-los.
 59|2n d’ESO|Projecte interdisciplinari|Cerqueu la tasca d’enregistrament de sons. Quina icona us orienta?
 5A|FP|Competència digital|Obriu la carpeta compartida del projecte a Drive. Els accessos són simulats.`.split('\n').map(line=>{const [key,...data]=line.split('|');return [key,data]}))
@@ -90,19 +90,19 @@ function practice(m,id,g){
   typeof answers==='function'?answers(i):say(answers[i])
  }))
  const buttons=all('.btn'),first=buttons[0]
- const number=(n,hint)=>v=>+v===n?'Correcte! El resultat és '+n+'.':hint
+ const number=(n,hint)=>v=>+v===n?'El resultat és '+n+'.':hint
  const nextPage=(label)=>add(label,()=>{m.innerHTML=demo(id,g,!m.dataset.next);m.dataset.next=m.dataset.next?'':'1';panel.remove();result.remove();practice(m,id,g);watchExamples()})
  switch(id){
  case '36':
   tap(first,()=>say('Pàgina anterior. La Júlia va sortir del poble a peu.'))
   tap(buttons[1],()=>say('Plegar el mapa vol dir doblegar-lo.'))
-  tap(buttons[2],()=>{say('Què faltava quan la Júlia va arribar al riu?');quiz(['El mapa','El pont'],1,'Exacte, el pont ja no hi era.','La Júlia duia el mapa.')});break
+  tap(buttons[2],()=>{say('Què faltava quan la Júlia va arribar al riu?');quiz(['El mapa','El pont'],1,'Quan la Júlia arriba al riu, el pont ja no hi és.','La Júlia encara té el mapa. Què troba a faltar a l’altra banda del riu?')});break
  case '26':answer('Producte',number(56,'Sumeu 8 a 48.'),first);break
  case '11':rows(['Esbós. Dibuixeu una tassa a llapis.','Collage. Composeu una cara amb retalls.','Modelatge. Feu un bol de fang.'].map(x=>x+' Nivell inicial.'));break
  case '58':{
   const fields=all('.field').map((f,i)=>input(f.textContent,f))
   add('Comproveu',()=>{const errors=fields.filter((f,i)=>+f.value!==(g?[8,3,12,5]:[8,12,3,5])[i])
-   say(errors.length?'Reviseu el camp '+errors[0].placeholder+'.':'Les dues plantes estan ben registrades.')});break}
+   say(errors.length?'Reviseu el camp '+errors[0].placeholder+'.':'Heu anotat bé les mesures de les dues plantes.')});break}
  case '43':{
   const host=one('.row span:last-child'),err=one('.err')
   host.replaceChildren()
@@ -111,11 +111,11 @@ function practice(m,id,g){
    err.hidden=n>0&&Number.isFinite(n)
    if(!err.hidden){one('.art text:last-child').textContent='Altura?';return err.textContent}
    one('.art text:last-child').textContent=n.toLocaleString('ca')+' cm'
-   return 'Àrea del rectangle en cm² = '+(5*n).toLocaleString('ca')
+   return 'El rectangle té una àrea de '+(5*n).toLocaleString('ca')+' cm².'
   },first,host).value='-2';break}
  case '34':rows(['L’inici presenta els personatges.','Nus pendent. Expliqueu per què la protagonista fuig.','El final resol el conflicte.']);break
  case '33':rows(['7,5 °C és el límit inferior admès.','8 °C és dins de l’interval.','El 5 de febrer es van mesurar 9 °C, mig grau per sobre del límit.']);break
- case '12':answer('Adjectius',v=>v.toLowerCase().split(/[ ,]+/).filter(w=>w!=='i').sort().join()==='gris,tou'?'Exacte! Gris descriu el gat i tou descriu el coixí.':'Busqueu com són el gat i el coixí.');break
+ case '12':answer('Adjectius',v=>v.toLowerCase().split(/[ ,]+/).filter(w=>w!=='i').sort().join()==='gris,tou'?'"Gris" descriu el gat i "tou" descriu el coixí.':'Busqueu com són el gat i el coixí.');break
  case '13':{
   const close=()=>{m.textContent='Dictat. La plaça és plena.';say('Heu conservat la frase.')}
   m.onkeydown=e=>{if(e.key==='Escape')close()}
@@ -129,13 +129,13 @@ function practice(m,id,g){
  case '15':buttons.forEach(b=>tap(b,()=>say('Ja veieu totes dues tasques.')));rows(['Resumiu el primer capítol en tres frases.','Dictat. Reviseu els accents.']);break
  case '16':rows(i=>{if(i!==1)return say('Ja està resolta.')
   say('Quin orgànul fa la fotosíntesi?')
-  quiz(['Nucli','Cloroplast'],1,'Correcte, el cloroplast conté clorofil·la.','El nucli conté el material genètic.')
+  quiz(['Nucli','Cloroplast'],1,'La fotosíntesi té lloc als cloroplasts, que contenen clorofil·la.','El nucli conté el material genètic.')
   panel.lastChild.addEventListener('click',()=>one('.row:nth-child(3) span:last-child').textContent='Feta')
  });break
  case '17':tap(first,()=>{say('Què hi ha davant de la cabana?');quiz(['Llac','Mar'],0,'És el llac de Braies.','Observeu les muntanyes que envolten l’aigua.')});break
  case '18':case '35':
-  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'Heu trobat l’obra de Guimerà.':'Busqueu el tercer títol.'):(i===1?'A Mecanoscrit del segon origen, l’Alba i en Dídac sobreviuen a la destrucció.':'Busqueu una novel·la de ciència-ficció catalana.'))))
-  if(!g&&id==='18')all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))say('El títol no obre el llibre. Proveu la fletxa.')});break
+  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'Mar i cel és una obra d’Àngel Guimerà.':'Busqueu el títol que esmenta el mar.'):(i===1?'A Mecanoscrit del segon origen, l’Alba i en Dídac sobreviuen a la destrucció.':'Busqueu una novel·la de ciència-ficció catalana.'))))
+  if(!g&&id==='18')all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))say('Per obrir el llibre, premeu la fletxa de la dreta.')});break
  case '19':{
   let page=3
   const turn=d=>{page=Math.max(1,Math.min(8,page+d));one('.row span:last-child').textContent=page+' / 8'
@@ -151,7 +151,7 @@ function practice(m,id,g){
  });break
  case '21':tap(first,()=>{say('Quant fan 6 × 8?');quiz(['42','48','54'],1,'Correcte, 6 × 8 = 48.','Doblegueu el resultat de 3 × 8.')});break
  case '22':rows(['Partitura per a dues veus.','Assaig del cor els dijous a les 13 h.','Practiqueu els intervals.']);break
- case '23':quiz(['Sí, 18 °C','Falten dades'],1,'Exacte. La mesura és d’ahir.','Fixeu-vos en la data de la mesura.');break
+ case '23':quiz(['Sí, 18 °C','Falten dades'],1,'La mesura és d’ahir. Per saber la temperatura d’ara caldria tornar-la a mesurar.','Fixeu-vos en la data de la mesura.');break
  case '24':tap(first,()=>{say('La Mina va apartar el quadre i va trobar una porta secreta.');quiz(['Una porta','Una finestra'],0,'Sí, era darrere del quadre.','Què amagava el quadre?')});break
  case '25':rows(i=>say(i===8?'Exacte, 7 × 9 = 63.':i<8?'Continueu més avall.':'Pugeu una fila.'));break
  case '27':rows(['Serralada dels Pirineus.','Al gener hi ha 4 °C a la vall i −3 °C al cim.'],'.title');break
@@ -167,7 +167,7 @@ function practice(m,id,g){
  case '31':add('Amplieu',e=>{
   const zoom=m.classList.toggle('zoom')
   e.target.textContent=zoom?'Reduïu':'Amplieu'
-  say(zoom?(g?'Observeu les línies clares al voltant dels cràters.':'Ampliar el dibuix no revela els detalls de la superfície.'):'Vista completa.')
+  say(zoom?(g?'Busqueu les ratlles clares que surten del cràter de la part inferior.':'Ampliar el dibuix no revela els detalls de la superfície.'):'Vista completa.')
  });break
  case '32':one('.title').after('Switch off the motor before cleaning the machine.')
  rows(['Turn off before cleaning.','Apagueu el motor abans de netejar la màquina.']);break
@@ -177,13 +177,13 @@ function practice(m,id,g){
  case '39':rows(m.dataset.next?['Vocabulari i exercicis','Relacioneu cada part amb la seva funció.','Completeu la frase. La planta absorbeix aigua per…','Escriviu tres parts de la planta.']:['Vocabulari i exercicis','L’arrel absorbeix aigua.','La tija sosté la planta.','La fulla capta llum.']);nextPage(m.dataset.next?'Vocabulari':'Exercicis');break
  case '3A':case '45':{
   const v=one('.field').textContent
-  answer(id==='45'?'Resposta':'Títol',txt=>'Desat en aquesta prova. '+txt,first).value=v;break}
+  answer(id==='45'?'Resposta':'Títol',txt=>'En aquesta prova heu desat el text següent. '+txt,first).value=v;break}
  case '41':tap(first,()=>{if(m.dataset.next){panel.replaceChildren();answer('Frase en anglès',v=>'Frase de prova. '+v)}else say('The sun came out after the storm.')});nextPage(m.dataset.next?'Lectura':'Escriptura');break
  case '42':answer('Producte',number(54,'Resteu 6 a 60.'));break
  case '44':rows(['El suro pesa 9,5 g. És dins de l’interval de 9,4 a 9,8 g.','10 g supera el límit superior de 9,8 g.','7 g és inferior al mínim de 9,4 g.']);break
- case '46':answer('Nom',v=>/^(la )?berta[.!]?$/i.test(v)?'La Berta fa el recorregut. El pronom "ella" es refereix a la Berta.':'Qui segueix el camí, troba la font i torna a casa?');break
+ case '46':answer('Nom',v=>/^(la )?berta[.!]?$/i.test(v)?'La Berta és la protagonista. Quan llegim "ella", sabem que el conte parla de la Berta.':'Qui segueix el camí, troba la font i torna a casa?');break
  case '47':answer('Animal',v=>/^(les |una |l’|l')?erug(a|ues)[.!]?$/i.test(v)?'Les erugues tenen menys depredadors i en podrien sobreviure més.':'Quin animal mengen les mallerengues?');break
- case '48':if(!g&&!matchMedia('(prefers-reduced-motion: reduce)').matches)all('.row').forEach((el,i)=>{el.inert=true;setTimeout(()=>el.inert=false,600+i*700)});rows(['Milà és a la Llombardia.','Correcte, Roma és la capital.','Venècia és al Vèneto.']);break
+ case '48':if(!g&&!matchMedia('(prefers-reduced-motion: reduce)').matches)all('.row').forEach((el,i)=>{el.inert=true;setTimeout(()=>el.inert=false,600+i*700)});rows(['Milà és a la Llombardia.','Roma és la capital d’Itàlia.','Venècia és al Vèneto.']);break
  case '49':all('li').forEach(li=>tap(li,()=>{li.classList.toggle('packed');say(all('.packed').length+' de 3 materials preparats.')}));break
  case '51':quiz(['Sol','Lluna','Terra'],1,'La Lluna queda entre el Sol i la Terra i projecta una ombra sobre la Terra.','Quin astre tapa el Sol quan el mirem des de la Terra?');break
  case '4A':case '52':{
@@ -217,14 +217,14 @@ function practice(m,id,g){
    if(i)water=water===40?10:water+10
    else light=light===16?4:light+4
    all('.row')[i].firstChild.textContent=i?water+' ml d’aigua':light+' h de llum'
-   say(light===12&&water===30?'Heu ajustat les dues variables.':'Cada clic avança un nivell. Després del màxim es torna al mínim.')
+   say(light===12&&water===30?'Heu ajustat les dues variables.':'Cada cop que premeu el botó, el valor augmenta. Quan arriba al màxim, torna a començar pel mínim.')
   }));break}
  case '57':{
   const words=m.lastChild.textContent.split(' ');m.lastChild.remove()
   words.forEach(w=>{const b=add(w,()=>{
    b.classList.toggle('marked')
    const selected=all('.marked')
-   say(selected.length===2&&selected.every(el=>['corre','saluda'].includes(el.textContent))?'Exacte! Les dues accions són córrer i saludar.':'Seleccioneu les dues accions. Torneu a prémer una paraula per desmarcar-la.')
+   say(selected.length===2&&selected.every(el=>['corre','saluda'].includes(el.textContent))?'"Corre" i "saluda" són els dos verbs de la frase.':'Seleccioneu les dues accions. Torneu a prémer una paraula per desmarcar-la.')
   },m);b.className='word'});break}
  case '59':rows(['Escriviu un guió.','Classifiqueu els ocells.','Enregistreu els sons del pati.']);break
  case '5A':rows(['Drive. Carpeta compartida amb el guió i les imatges.','YouTube. Vídeo del projecte.','Classroom. Lliurament de la tasca.'],'.logos>span');break
