@@ -110,7 +110,7 @@ copy.onclick=async()=>{
   return rows.length?g.querySelector('.sectionName').firstChild.textContent+'\n'+rows.join('\n'):''
  }).filter(Boolean)
  if(!parts.length)return
- const text='Revisa el material que t’adjunto. Per a cada criteri de la llista, indica on hi ha el problema i proposa com corregir-lo sense canviar què ha d’aprendre l’alumnat.\n\n'+parts.join('\n\n')
+ const text='Revisa el material que t’adjunto. Els criteris següents descriuen com hauria de ser el material. Per a cada criteri pendent, localitza la dificultat i explica com pot afectar l’alumnat. Proposa un canvi concret que mantingui l’objectiu d’aprenentatge.\n\n'+parts.join('\n\n')
  try{await navigator.clipboard.writeText(text)}
  catch{
   const area=find('#manual')
