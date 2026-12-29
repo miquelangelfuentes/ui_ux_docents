@@ -4,6 +4,7 @@ const inputs=[...document.querySelectorAll('.rating')]
 const filter=find('#filter'),copy=find('#pending'),reset=find('#restart')
 const key='aula.valoracions69'
 let legacy=new Set(),timer
+find('#unfilter').onclick=()=>{filter.value='all';update();groups[0].open=true;filter.focus()}
 function restore(){
  try{
   const saved=JSON.parse(localStorage.getItem(key)||'null')

@@ -15,9 +15,9 @@ function extraDemo(id,g){
  const context='<p>Els mapes representen el territori a una mida reduïda. Els primers cartògrafs dibuixaven les costes i els camins a partir de les descripcions dels viatgers. Amb el temps, els instruments de mesura van permetre fer mapes més precisos.</p>'
  const task=title('Dos pobles a 4 cm al mapa')+'A escala 1:50 000, quants quilòmetres els separen?'+choices('0,2 km','2 km','20 km')
  return '<div class="sheet" tabindex="0" aria-label="Full de cartografia">'+(g?task+context:context+task)+'</div>'}
- case 'D7':return title('Fitxer de fonts')+'<select aria-label="Tipus de font"><option>Llibre</option><option>Web</option></select>'+['Editorial','Adreça web'].map(x=>'<label class="entry">'+x+'<input></label>').join('')
- case 'D8':return title('Cens del pati')+'<select aria-label="Grup animal"><option>Tots els grups</option><option>Amfibis</option><option>Ocells</option></select><div class="census"></div>'
- case 'D9':return title('Formeu una pregunta')+'<div lang="en" class="pieces">'+['live','Where','you','do'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" lang="en">____ ?</p>'+choices('Desfeu')
+ case 'D7':return title('Fitxer de fonts')+'<label class="fixedLabel">Tipus de font<select aria-label="Tipus de font"><option>Llibre</option><option>Web</option></select></label>'+['Editorial','Adreça web'].map(x=>'<label class="entry">'+x+'<input></label>').join('')
+ case 'D8':return title('Cens del pati')+'<label class="fixedLabel">Grup animal<select aria-label="Grup animal"><option>Tots els grups</option><option>Amfibis</option><option>Ocells</option></select></label><div class="census"></div>'
+ case 'D9':return title('Formeu una pregunta')+'<div lang="en" class="pieces">'+['live','Where','you','do'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite" lang="en">____ ?</p>'+choices('Desfeu')
  case 'DA':return title('Les orenetes ___ sobre el pati.')+'<div class="responses"><button>vola</button><div class="clue"></div><button>volen</button></div>'
  case 'DB':return title('Peces per torn')+graph('El torn A produeix 100 peces i el torn B en produeix 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 %','50 %','100 %')
  case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Cada punt blau indica una lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
@@ -44,14 +44,14 @@ function extraPractice(id,g,m,say){
  case 'D6':pick(1,'4 × 50 000 = 200 000 cm, que són 2 km.','Un centímetre al mapa representa 500 metres.');break
  case 'D7':{
   const s=one('select')
-  const update=()=>all('label').forEach((l,i)=>l.hidden=g&&i!==s.selectedIndex)
+  const update=()=>all('.entry').forEach((l,i)=>l.hidden=g&&i!==s.selectedIndex)
   update();s.onchange=()=>{update();say(all('input')[s.selectedIndex].value?'S’ha conservat la dada que havíeu escrit.':'Encara no heu introduït cap dada per a aquesta font.')};break}
  case 'D8':{
   const s=one('select'),c=one('.census')
   function show(){
    c.innerHTML=s.selectedIndex===1?(g?'<p>No s’han registrat amfibis al pati.</p><button>Traieu el filtre</button>':''):row('Pardals','5')+row('Merles','2')+(s.selectedIndex?'':row('Formigues','18'))
    if(one('button'))one('button').onclick=()=>{s.selectedIndex=0;show();s.focus()}
-   say(s.selectedIndex?'':'Es mostren les tres espècies.')
+   say('')
   }
   s.onchange=show;show();break}
  case 'D9':{
@@ -63,11 +63,11 @@ function extraPractice(id,g,m,say){
   }
   all('.pieces>*').forEach(el=>el.onclick=()=>{
    if(used.includes(el))return
-   used.push(el);el.classList.add('used');paint()
+   used.push(el);el.classList.add('used');if(g)el.setAttribute('aria-disabled','true');paint()
   })
-  one('.responses button').onclick=()=>{used.pop()?.classList.remove('used');paint()};break}
+  one('.responses button').onclick=()=>{const last=used.pop();last?.classList.remove('used');last?.removeAttribute('aria-disabled');paint()};break}
  case 'DA':all('button').forEach((b,i)=>b.onclick=()=>{
-  one('.clue').textContent=i?'':'El subjecte és plural.'
+  all('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));one('.clue').textContent=i?'':'El subjecte és plural.'
   say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'Proveu l’altra forma del verb.')
  });break
  case 'DB':pick(0,'10 peces més sobre 100 representen un augment del 10 %.','Compareu les xifres de les barres. Dividiu la diferència per 100 peces.');break

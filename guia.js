@@ -19,28 +19,29 @@ let saved=new Set(),only=false,current,items=[]
 try{saved=new Set(JSON.parse(localStorage.aula||'[]'))}catch{}
 document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)))
 topic.innerHTML=topics.map(t=>'<option>'+t+'</option>').join('')
-$('about').onclick=()=>document.querySelector('dialog').showModal()
+$('about').onclick=()=>document.querySelector('dialog[aria-labelledby=info]').showModal()
 function menuState(open){
  if(open&&document.body.classList.contains('catalog'))return
  document.body.classList.toggle('show',open)
  $('open').setAttribute('aria-expanded',open)
  $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanqueu':'Índex')
- if(open){q.focus();listBox.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}
+ if(open)q.focus()
 }
-$('open').onclick=()=>menuState(!document.body.classList.contains('show'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('show')&&!document.querySelector('dialog').open&&!q.value){menuState(false);$('open').focus()}})
+$('open').onclick=()=>{menuState(!document.body.classList.contains('show'));if(!document.body.classList.contains('show'))reader.querySelector('h1')?.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('show')&&!document.querySelector('dialog[open]')&&!q.value){menuState(false);$('open').focus()}})
 function address(push){
  const u=new URL(location.href)
  u.search=''
  if(current)u.searchParams.set('consell',current)
  if(topic.selectedIndex)u.searchParams.set('tema',topic.value)
- if(q.value)u.searchParams.set('q',q.value)
+ const term=q.value.trim()
+ if(term&&['Deslop','gkurttech',...topics,...lessons.map(l=>l[2]),...Object.values(tasks).flatMap(t=>t.slice(0,2))].some(x=>clean(x)===clean(term)))u.searchParams.set('q',term)
  if(only)u.searchParams.set('desats','1')
- try{history[push?'pushState':'replaceState']({},'',u)}catch{}
+ try{history[push?'pushState':'replaceState']({search:q.value},'',u)}catch{}
 }
 function restore(){
  const p=new URLSearchParams(location.search)
- q.value=p.get('q')||''
+ q.value=history.state?.search??p.get('q')??''
  topic.selectedIndex=Math.max(0,topics.indexOf(p.get('tema')))
  only=p.has('desats')
  current=p.get('consell')
@@ -53,6 +54,9 @@ function reload(push=false){
  items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1],...tasks[id],id.startsWith('D')?'Deslop UI':'gkurttech'].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
+ $('index').setAttribute('role',current?'complementary':'main')
+ reader.setAttribute('role',current?'main':'presentation')
+ $('matches').textContent=!current&&!home?items.length+(items.length===1?' consell':' consells'):''
  document.body.classList.toggle('catalog',!current)
  document.body.classList.toggle('categories',home)
  $('catalogTitle').textContent=home?'62 consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
@@ -62,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Trieu què voleu revisar del vostre material. A cada consell podreu fer la mateixa tasca amb dos dissenys diferents.':descriptions[section]
+ $('summary').textContent=home?'Trieu què voleu millorar. Compareu els dos dissenys i adapteu la fitxa per fer-la servir amb el vostre grup.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -80,7 +84,7 @@ function reload(push=false){
  address(push)
 }
 function empty(){
- return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Obriu un consell i premeu "Deseu" per trobar-lo aquí.':'Cerqueu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'No s’ha trobat cap consell')+'</h2><p>'+(only&&!saved.size?'Obriu un consell i premeu "Deseu" per trobar-lo aquí.':'Cerqueu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
 }
 function choose(id){
  current=id
@@ -93,11 +97,12 @@ function updateSave(){
  const on=saved.has(current)
  $('save').setAttribute('aria-pressed',on)
  $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Deseu')
+ $('save').setAttribute('aria-label',on?'Traieu dels desats':'Deseu el consell')
  $('save').title=on?'Traieu dels desats':'Deseu el consell'
 }
 function samples(){
- $('pair').innerHTML=[false,true].map(g=>`<figure class="${g?'good':'bad'}">
- <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
+ $('pair').innerHTML=[false,true].map(g=>`<figure aria-labelledby="sample${+g}" class="${g?'good':'bad'}">
+ <figcaption id="sample${+g}">${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
  <div class="stage"><div class="mock ex${current}">${demo(current,g)}</div></div>
  <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
  document.querySelectorAll('#pair .mock').forEach((m,i)=>practice(m,current,!!i))
@@ -115,7 +120,7 @@ function show(){
  reader.innerHTML=`<article>
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
- <p class="intro">${desc}</p>
+ <div id="adapt"></div><p class="intro">${desc}</p>
  <div class="challenge"><strong>${tasks[id][0]} — ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
  <div class="guides"><button id="again">${icon("RefreshCw")}Reinicieu les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
  <div id="pair"></div>
@@ -123,16 +128,17 @@ function show(){
  ${credit(id)}
  <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
- <a class="reviewLink" href="llista.html">Llista de comprovació</a>
+
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
  samples()
+ if(window.attachSheet)window.attachSheet()
  updateSave()
  $('save').onclick=()=>{
  if(saved.has(id))saved.delete(id);else saved.add(id)
  try{localStorage.aula=JSON.stringify([...saved])}catch{$('status').textContent='El navegador només conservarà els desats durant aquesta sessió.'}
- if(only){current=null;reload()}else updateSave()
+ if(only){current=null;reload();$('saved').focus()}else updateSave()
  }
  $('copy').onclick=async e=>{
  const b=e.currentTarget,txt=$('request')
@@ -141,7 +147,7 @@ function show(){
  b.innerHTML=icon('Check')+'Copiat'
  setTimeout(()=>b.innerHTML=icon('Copy')+'Copieu',2000)
  }
- $('again').onclick=samples
+ $('again').onclick=()=>{samples();$('status').textContent=''}
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -156,7 +162,7 @@ document.addEventListener('click',e=>{
   window.scrollTo(0,0)
  }
  if(b.hasAttribute('data-reset')||b.id==='backTopics'){q.value='';topic.selectedIndex=0;only=false;current=null;menuState(false);reload(true);$('catalogTitle').focus();window.scrollTo(0,0)}
- if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Heu obert "'+books[b.dataset.read]+'".'
+
  if(b.getAttribute('role')==='switch'){
  const on=b.getAttribute('aria-checked')!=='true'
  b.setAttribute('aria-checked',on)
@@ -169,7 +175,7 @@ document.addEventListener('click',e=>{
 })
 function renderMap(m){
  const states=[...m.querySelectorAll('button,input,select')].map(e=>e.tagName==='SELECT'?e.value==='Sí':e.tagName==='INPUT'?e.checked:e.getAttribute('aria-checked')==='true')
- m.querySelector('.art').outerHTML=mapLayers(states)
+ m.querySelector('.art').outerHTML=mapLayers(states);trace()
 }
 reader.onchange=e=>{
  if(current==='2A')return renderMap(e.target.closest('.mock'))
@@ -177,9 +183,10 @@ reader.onchange=e=>{
  const m=e.target.closest('.mock'),v=e.target.value
  m.querySelectorAll('.row').forEach(r=>r.hidden=!!v&&!r.textContent.includes(v))
  if(m.closest('.good'))m.querySelector('.url span').textContent='materials.example/'+(v?'?habitat='+v:'')
+ m.parentElement.querySelector(':scope > [role=status]').textContent=''
 }
 q.oninput=()=>{current=null;menuState(false);reload()}
-topic.onchange=()=>{current=null;menuState(false);reload(true)}
+topic.onchange=()=>{current=null;menuState(false);reload(true);if(topic.hidden)$('catalogTitle').focus()}
 $('saved').onclick=()=>{only=!only;current=null;menuState(false);reload(true)}
 window.onpopstate=restore
 restore()

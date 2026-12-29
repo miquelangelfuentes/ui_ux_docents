@@ -32,3 +32,9 @@ Les mostres són a `exemples.js`. La navegació i els controls es gestionen a `g
 Les cinc categories donen accés a un índex amb una icona i un cas d’aula per a cada consell. La correspondència és a `lessonMeta` dins de `consells.js`. Les guies superposades i els diagrames es generen a `grafics.js`. Les activitats de la introducció i els set principis del taller es gestionen a `taller.js`. Els estils compartits són a `estil.css` i `aula.css`.
 
 La [llista de comprovació](llista.html) agrupa els 62 consells i els 7 principis. Les marques es desen al navegador amb els identificadors de les fitxes.
+
+## Com preparar una fitxa
+
+A la introducció, a cada consell i a cada principi podeu adaptar el títol, les dades i la consigna. La vista prèvia mostra el material per a l’alumnat. Imprimiu-lo o deseu-lo en PDF abans de tornar a carregar la pàgina o de sortir-ne. Els esborranys només es mantenen mentre la pàgina és oberta.
+
+Consulteu la [revisió dels 69 criteris](AUDITORIA.md).

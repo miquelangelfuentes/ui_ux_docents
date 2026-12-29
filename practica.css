@@ -16,9 +16,9 @@ body.categories #list small{grid-column:2}
 .challenge p{margin:4px 0}
 .guides{display:flex;gap:10px;flex-wrap:wrap}
 .guides #again{margin:0}
-#pair .stage{grid-template-columns:minmax(0,1fr);align-content:center}
+#pair .stage{grid-template-columns:minmax(0,1fr);align-content:start}
 .controls,.stage>[role=status]{width:min(360px,100%);display:flex;flex-wrap:wrap;gap:8px;font-size:15px;overflow-wrap:anywhere}
-.controls:not(:empty),.stage>[role=status]:not(:empty){margin-top:12px}
+.controls:not(:empty),.stage>[role=status]{margin-top:12px}
 .controls button,.mock button:not([class],[role]){background:white;border:1px solid #bdcbe4;color:#193e9f;padding:9px 12px}
 .controls button:hover,.mock .picked,.mock [role=button]:hover{background:#dce7ff}
 .stage [role=button]{cursor:pointer}
@@ -42,9 +42,6 @@ body.categories #list small{grid-column:2}
 .mock .logos>span{min-width:0}
 
 body.categories #list button[data-category]:last-child{grid-column:auto}
-.catalogLinks{display:none}
-.catalog .catalogLinks{display:flex;flex-wrap:wrap;justify-content:space-between;margin:24px 0;gap:12px}
-.catalogLinks a,.reviewLink{color:#2349bd;font-weight:700;text-underline-offset:4px}
 .responses,.pieces{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .mock .responses button,.pieces>*{display:inline-flex;align-items:center;font:inherit;min-height:42px;border:1px solid #b2c3dd;background:#f4f7ff;border-radius:7px;padding:8px 11px;color:#163770;cursor:pointer}
 .mock .responses button:is(:hover,[aria-pressed=true]),.pieces>*:hover{background:#dbe7ff;border-color:#234abc}
@@ -65,3 +62,41 @@ body.categories #list button[data-category]:last-child{grid-column:auto}
 .sentence{font-weight:bold;font-size:17px}
 .good .clue{min-height:2em}
 .exDA .clue{color:#912419}
+
+.stage .fixedLabel,.mock.ex49 label{background:transparent;display:grid;grid-template-columns:1fr;gap:4px;padding:0;border:0;height:auto;color:#253654;font-size:14px;width:100%}
+.mock.ex49 label{display:flex;cursor:pointer;gap:10px;font-weight:500;min-height:38px}
+.ex49 li:has(:checked){background:#e2f6ef}
+.ex49 input{margin:0;width:18px;height:18px;accent-color:#08694d}
+.stage input[aria-invalid=true]{border:2px solid #aa2638}
+.stage>[role=status]{min-height:3em;align-items:start}
+.stage .mock.ex43 .err{min-height:3em}
+.stage .mock.ex43 .err[hidden]{display:block!important;visibility:hidden}
+.mock .responses button[aria-pressed=true],.mock .picked{box-shadow:inset 0 0 0 2px #2142ac}
+.mock .responses button:focus-visible,.controls button:focus-visible,.mock [role=button]:focus-visible{outline-offset:2px}
+.mock .fixedLabel select{max-width:100%}
+.good .ex44 .row span:last-child{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#pair .good .mock [role=button]:focus-visible{outline:3px solid #1638a6}
+.mock .entry input{box-sizing:border-box}
+.good .sheet{max-height:none;overflow:visible}
+#pair .good .ex54 td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.good .ex55 .squeeze{max-width:none}
+.good .ex55 select{width:100%}
+#pair .exD9 .pieces .used{text-decoration:line-through}
+#pair .mock .logos span:focus-visible{outline-offset:0}
+#pair .good .ex35 .highlight:focus-visible{background:#e1eaff}
+.stage .ex58 .field input{margin-top:4px}
+#pair .stage .mock .fixedLabel input{font-weight:500}
+@media(max-width:550px){.guides{justify-content:flex-start}.guides #again,.guides #trace{padding-inline:6px}}
+
+.good .ex54 tr:has(td){cursor:pointer}
+.good .ex54 tr:has(td):is(:hover,:focus-within),.good .ex54 tr:has([aria-pressed=true]){background:#e2ecff}
+.good .ex54 table button:not([class],[role]){padding:5px 2px;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.good .ex54 th:last-child{text-align:right}
+.good .ex54 table{font-variant-numeric:tabular-nums}
+#pair .stage .exDA .clue{line-height:1.4}
+#pair .stage .good .clue,.good .exDA .clue{min-height:3em}
+#pair .stage .mock .row[role=button]:focus-visible{outline-offset:-3px}
+#pair .stage .ex58 .field{margin:6px 0}
+#pair .stage .ex58 .title:not(:first-child){margin-top:22px}
+#pair .stage .mock .read:focus-visible{outline-offset:-2px}
+#pair .stage .ex43 .err{margin-block:5px}

@@ -1,10 +1,11 @@
 // Cada activitat conserva la resposta quan es canvia la presentació.
 function activity(i,question,content,actions){
  const board=document.getElementById('board'+i)
+ board.setAttribute('role','group');board.setAttribute('aria-labelledby','question'+i)
  const controls=document.getElementById('controls'+i)
  board.before(controls)
  controls.innerHTML=actions.map((label,j)=>'<button type="button" class="'+(j?'':'primary')+'">'+label+'</button>').join('')
- board.innerHTML='<strong>'+question+'</strong>'+content+'<div class="result" role="status"></div>'
+ board.innerHTML='<strong id="question'+i+'">'+question+'</strong>'+content+'<div class="result" role="status"></div>'
  const find=s=>board.querySelector(s)
  function result(message='',correct=false){
   const area=find('.result')
@@ -62,7 +63,7 @@ function activitySVG(label,h,body){
   const [sentence,verb,hint]=sentences[n]
   const words=sentence.split(' ')
   find('.words').innerHTML=words.map((w,i)=>'<button data-word="'+i+'">'+w+(i===words.length-1?'.':'')+'</button>').join('')
-  find('.hint').textContent=hint+' Compareu les dues paraules emmarcades.'
+  find('.hint').textContent=hint+' Compareu les paraules "'+words[2]+'" i "'+words[3]+'".'
   find('.hint').hidden=true
   board.classList.remove('hinted')
   buttons[0].textContent='Mostreu la pista'
@@ -71,6 +72,7 @@ function activitySVG(label,h,body){
  buttons[0].onclick=()=>{
   const on=board.classList.toggle('hinted')
   find('.hint').hidden=!on
+  find('.hint').setAttribute('role','status')
   buttons[0].textContent=on?'Amagueu la pista':'Mostreu la pista'
  }
  buttons[1].onclick=()=>{n=1-n;paint()}
@@ -106,6 +108,8 @@ function activitySVG(label,h,body){
  const {board,find,buttons,result}=activity(3,'Where do you end up?',
  '<p lang="en" class="directions"></p><div class="town" hidden lang="en">'+['Park','Museum','Library','Café','School','Shop','Bank','Start','Pool'].map((s,i)=>i===7?'<b>↑ Start</b>':'<button>'+s+'</button>').join('')+'</div><button class="turn">Passeu al plànol</button>',['Reuniu els fulls','Canvieu de ruta'])
  find('strong').lang='en'
+ allTownLabels()
+ function allTownLabels(){board.querySelectorAll('.town>*').forEach((cell,i)=>cell.setAttribute('aria-label',cell.textContent+', row '+(Math.floor(i/3)+1)+', column '+(i%3+1)))}
  let second=false,joined=false,map=false
  function paint(){
   find('.directions').textContent=second?'Start at the arrow. Go up one square. Move one square to the left.':'Start at the arrow. Go up two squares. Move one square to the right.'
@@ -114,7 +118,7 @@ function activitySVG(label,h,body){
   find('.turn').hidden=joined
   find('.turn').textContent=map?'Torneu a la consigna':'Passeu al plànol'
  }
- find('.turn').onclick=()=>{map=!map;paint()}
+ find('.turn').onclick=()=>{map=!map;paint();if(map)find('.town button').focus()}
  toggle(buttons[0],'Reuniu els fulls','Separeu els fulls',on=>{joined=on;map=false;paint()})
  buttons[1].onclick=()=>{second=!second;map=false;board.querySelectorAll('.town button').forEach(b=>b.removeAttribute('aria-pressed'));result();paint()}
  selectAnswer(board,'.town button',b=>{
@@ -153,8 +157,8 @@ function activitySVG(label,h,body){
 }
 {
  const narration='A l’octubre va ploure més que al setembre. Al novembre va ploure menys que a l’octubre, però més que al setembre.'
- const {board,find,buttons,result}=activity(5,'Quin mes concentra el 50 % de la pluja trimestral? (mm)',
- '<div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amagueu el paràgraf'])
+ const {board,find,buttons,result}=activity(5,'Quin mes concentra la meitat de la pluja del trimestre?',
+ '<p>Precipitació mensual (mm)</p><div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amagueu el paràgraf'])
  board.insertAdjacentHTML('afterend','<details><summary>Text per llegir en veu alta</summary>'+narration+'</details>')
  toggle(buttons[0],'Amagueu el paràgraf','Mostreu el paràgraf',on=>find('.duplicate').hidden=on)
  selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 ÷ 180 = 0,5.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
@@ -180,7 +184,7 @@ function activitySVG(label,h,body){
  toggle(buttons[1],'Proveu un altre cas','Torneu al model',on=>{practice=on;step=on?1:0;paint()})
  selectAnswer(board,'.answerRow button',b=>{
   const ok=b.textContent==='11'
-  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='El bucle ha recorregut els tres valors.'}
+  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='El bucle ha recorregut els tres valors.';buttons[1].focus()}
   result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'El total és 9 després de dues voltes. Encara falta l’última.':'Comproveu que només sumeu cada valor una vegada.',ok)
  })
  paint()

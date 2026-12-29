@@ -1,0 +1,67 @@
+.introGrid{align-items:start;gap:32px 5%}
+#settings{display:grid;gap:5px}
+#settings label{border:1px solid #c9d5ea;cursor:pointer;font-size:15px;height:auto;padding:10px 12px;color:#213659}
+#settings input{flex-shrink:0;margin:0}
+#settings label:has(:checked){background:#eaf1ff;border-color:#4466c9}
+.workshop{padding:clamp(14px,2vw,26px)}
+.workshop h2{margin-bottom:14px}
+.workshop h3{margin:0;font-size:20px}
+.workshop #question{margin:6px 0;min-height:3.3em;font-weight:650}
+.learningArt{display:block;width:100%;max-width:440px;margin:auto}
+#library small{display:block;color:#495773;margin:5px 0 12px}
+#library label{padding:0;background:none;color:var(--ink);height:auto;min-height:30px}
+#library details{margin-bottom:10px}
+.checkAnswer{display:flex;gap:8px}
+.checkAnswer input{border:1px solid #7d8ba6;border-radius:8px;padding:8px;flex:1;height:44px;width:100%}
+.checkAnswer .primary{width:auto}
+#library #feedback{min-height:3em;font-size:15px;color:#163f92;margin:10px 0 0}
+.workshop .reading p{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:15px;margin:12px 0;line-height:1.55}
+.workshop .reading strong{color:#193fad}
+.adaptButton{color:#1b3fab;background:#edf2ff;border:1px solid #9aafe7;min-height:44px;justify-content:center;flex-shrink:0}
+.adaptButton:hover{background:#dce7ff}
+.workshop .adaptButton{background:white;width:100%}
+#reader #adapt,.principleSheet{display:flex;align-items:center;gap:16px;justify-content:space-between;margin:18px 0}
+#reader #adapt p,.principleSheet p{margin:0;line-height:1.55}
+#editor{width:min(1120px,96%);max-width:96vw;max-height:92dvh;border-radius:18px;padding:0;overflow:auto;overscroll-behavior:contain}
+body:has(#editor[open]){overflow:hidden}
+.editTop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:2}
+.editTop button{border:1px solid #aebed9}
+.editGrid{display:grid;grid-template-columns:2fr 3fr;gap:24px;padding:24px;background:#eef3fb;align-items:start}
+.editing{min-width:0}
+.editing label{display:grid;gap:6px;height:auto;background:none;border:0;padding:0;margin:12px 0;color:var(--ink);font-size:15px}
+.editing input,.editing textarea{width:100%;padding:10px;border:1px solid #8e9db5;font:500 16px/1.45 Manrope,Arial,sans-serif;background:white;border-radius:7px;resize:vertical;color:var(--ink)}
+.editing p{margin:0 0 14px;font-size:15px}
+.editing .primary{width:100%}
+.editing button:disabled{opacity:.55}
+.paper{background:white;border-radius:10px;padding:clamp(16px,3vw,38px);font:500 16px/1.6 Manrope,Arial,sans-serif;overflow-wrap:anywhere;min-width:0;color:#172747}
+.paper h2{font-size:24px}
+.paper p{white-space:pre-wrap;margin:14px 0}
+.paper .direction{font-weight:750}
+.paper img,.paper svg{display:block;max-height:280px;width:100%;max-width:440px;object-fit:contain;margin:12px auto;print-color-adjust:exact}
+.paper .credit{font-size:13px}
+.paper pre{white-space:pre-wrap}
+.paper table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.paper td,.paper th,.paperMap span{padding:8px;border:1px solid #9daac0}
+.paper td:last-child,.paper th:last-child{text-align:right}
+.paperMap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.space{height:125px;background:repeating-linear-gradient(white 0 30px,#9caac2 30px 31px);print-color-adjust:exact}
+#printable{display:none}
+@media(max-width:850px){.editGrid{grid-template-columns:1fr;padding:14px}.editTop{padding:10px 14px}#reader #adapt,.principleSheet{align-items:stretch;flex-direction:column;gap:10px}}
+@media(max-width:410px){.paperMap span{font-size:13px;padding:6px 2px}.editTop h2{font-size:17px}.workshop h3{font-size:18px}.checkAnswer button{min-width:0}}
+@media print{
+ body:has(#printable)>:not(#printable),#editor[open],#editor::backdrop{display:none!important}
+ body:has(#printable){overflow:visible!important}
+ #printable{display:block;padding:0;max-width:100%;color:black}
+ #printable svg,#printable img{max-height:58mm}
+ #printable .space{height:38mm}
+ .adaptButton,#settings,.checkAnswer{display:none}
+}
+
+#request{white-space:pre-line}
+#reader #adapt{display:flex}
+#reader #adapt strong{display:block;color:var(--ink);font-size:18px}
+#reader .intro{font-size:17px}
+#reader .challenge{margin-top:16px}
+#reader .fixedLabel+.fixedLabel{margin-top:12px}
+#reader .controls .art{max-width:320px}
+@media(min-width:851px) and (max-width:1050px){#reader #adapt{flex-direction:column;align-items:start}}

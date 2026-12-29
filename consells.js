@@ -34,7 +34,7 @@ const lessons=`36|4|Una sola acció principal|Quan l’alumnat acabi de llegir e
 41|3|Continuïtat entre activitats|Canvieu de la lectura a l’escriptura. Si les dues activitats formen part del mateix curs, hauria de ser fàcil reconèixer com es comencen.|El botó canvia de forma, color i posició.|El botó per començar continua al mateix lloc i té el mateix aspecte.|Col·loqueu el títol, les instruccions i el botó per començar al mateix lloc en totes les activitats del curs.
 42|4|Avisos necessaris|Activeu la pista del problema. Si ja es veu la pista, un missatge que en confirma l’aparició interromp la lectura.|Un missatge addicional anuncia que acabeu d’obrir o tancar la pista.|La pista apareix al costat del problema.|Quan l’alumnat demani una pista, mostreu-la al costat de la pregunta. Si la pista ja es veu, estalvieu-vos l’avís que anuncia que s’ha activat.
 44|5|Xifres alineades|En una pràctica de laboratori, compareu la massa de les mostres. Les comes alineades ajuden a distingir les dècimes.|Cada mesura comença just després del nom de la mostra.|Les comes queden una sota l’altra.|Alineeu les masses a la dreta i feu servir xifres que ocupin la mateixa amplada. Escriviu totes les mesures en la mateixa unitat i amb el mateix nombre de decimals.
-45|4|Fletxes per navegar|Una fletxa suggereix que anireu a un altre lloc. Si el botó només desa la resposta, el verb és suficient.|La fletxa fa esperar un canvi de pantalla.|"Deseu la resposta" explica què passarà quan premeu el botó.|Traieu les fletxes dels botons que només desen o modifiquen dades. Reserveu-les per indicar que es passa a una altra pantalla o a un altre pas.
+45|4|Fletxes per navegar|Una fletxa suggereix que anireu a un altre lloc. Si el botó comprova la resposta a la mateixa pantalla, n’hi ha prou amb el text.|La fletxa fa esperar un canvi de pantalla.|"Comproveu la resposta" explica què passarà quan premeu el botó.|Traieu les fletxes dels botons que només desen o modifiquen dades. Reserveu-les per indicar que es passa a una altra pantalla o a un altre pas.
 46|1|Paraules de classe|Com demanaríeu a l’alumnat que identifiqui el protagonista d’un conte? Utilitzeu la mateixa expressió a la fitxa.|Per respondre cal entendre què vol dir "agent central de la narració".|La pregunta fa servir la paraula "protagonista", tal com la diríeu a classe.|Formuleu les preguntes tal com les faríeu a classe. Conserveu els termes específics que l’alumnat ha d’aprendre.
 47|2|Un fons que deixi llegir|Una quadrícula ajuda a situar punts en un gràfic. Darrere d’una pregunta, en canvi, les línies travessen les lletres.|Les línies de la quadrícula travessen les paraules.|La pregunta es llegeix sobre un fons llis.|Deixeu el fons dels enunciats llis. Conserveu la quadrícula només allà on calgui dibuixar o representar dades.
 48|4|Preguntes sense esperes|Reinicieu la pregunta. Si les opcions apareixen d’una en una, l’alumne pot respondre abans de conèixer totes les alternatives.|Cal esperar que aparegui l’última opció.|Es poden comparar totes les opcions des de l’inici.|Mostreu la pregunta i totes les respostes possibles alhora. Traieu les animacions d’entrada i respecteu la preferència de reduir el moviment del dispositiu.
@@ -60,7 +60,7 @@ const lessonMeta = {
   ],
   "13": [
     "PanelsRightBottom",
-    "Esborrar la resposta d’un dictat"
+    "Corregir una paraula del dictat"
   ],
   "14": [
     "BookMarked",
@@ -68,7 +68,7 @@ const lessonMeta = {
   ],
   "15": [
     "CopyMinus",
-    "Accessos a les tasques de llengua"
+    "Resumir una notícia de la biblioteca"
   ],
   "16": [
     "Tag",
@@ -92,7 +92,7 @@ const lessonMeta = {
   ],
   "22": [
     "Shapes",
-    "Menú d’un dossier de música"
+    "Comptar pulsacions en un compàs"
   ],
   "23": [
     "RadioTower",
@@ -176,7 +176,7 @@ const lessonMeta = {
   ],
   "45": [
     "MoveRight",
-    "Desar una resposta curta"
+    "Comprovar una resposta de ciències"
   ],
   "46": [
     "MessagesSquare",
@@ -248,6 +248,6 @@ const lessonMeta = {
   ],
   "5A": [
     "AppWindow",
-    "Reconèixer eines de treball"
+    "Triar una font per al projecte"
   ]
 }

@@ -92,3 +92,8 @@ summary .counts b{font-size:13px}
 }
 
 .rating button[aria-pressed=true] svg{fill:none;stroke:currentColor}
+
+#done button{margin-top:12px;color:var(--blue);border:1px solid currentColor}
+#review .tracker button:disabled{opacity:1;color:#505d74;background:#e2e8f4}
+#review select:focus-visible{outline:3px solid #1638a6;outline-offset:3px}
+#review .groups summary:focus-visible{outline-offset:-3px}
