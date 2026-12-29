@@ -2,7 +2,7 @@
 
 La revisió inclou la introducció, els consells, les bones pràctiques i la llista de comprovació. Els contraexemples conserven els defectes que cal identificar. La revisió no modifica les valoracions personals.
 
-S’han provat les 70 fitxes i les dues versions dels 62 consells amb Chromium a 320, 390, 920 i 1280 píxels. També s’han revisat els set principis, el càlcul dels percentatges i la còpia dels criteris incomplerts. La comprovació automàtica amb axe-core complementa la revisió. Queda pendent provar la guia amb alumnat, amb un lector de pantalla i amb un projector real.
+S’han provat les 70 fitxes amb Chromium a 320, 390, 851 i 1280 píxels i les dues versions dels 62 consells a 320, 390, 920 i 1280 píxels. També s’han revisat els set principis, el càlcul dels percentatges i la còpia dels criteris incomplerts. La comprovació automàtica amb axe-core complementa la revisió. Queda pendent provar la guia amb alumnat, amb un lector de pantalla i amb un projector real.
 
 ## Text
 
