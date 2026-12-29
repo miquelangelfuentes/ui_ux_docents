@@ -85,7 +85,7 @@ lessons.push(...[
     "Si un concepte canvia de nom entre la consigna i la resposta, pot semblar que es tracta de dues idees diferents. La coherència del vocabulari evita aquest dubte.",
     "Cal deduir que el consumidor primari també s’anomena herbívor.",
     "La consigna i les opcions fan servir el mateix terme.",
-    "Creeu una activitat de classificació. Definiu les categories i feu servir els mateixos noms a les instruccions, a les caselles de resposta i al solucionari."
+    "Crea una activitat de classificació. Defineix les categories i fes servir els mateixos noms a les instruccions, a les caselles de resposta i al solucionari."
   ],
   [
     "D2",
@@ -94,7 +94,7 @@ lessons.push(...[
     "Quan el nom del camp desapareix en començar a escriure, és fàcil oblidar què s’hi demanava. Les etiquetes i les unitats han de continuar visibles mentre es revisa la resposta.",
     "En omplir els camps desapareixen les unitats.",
     "Podeu revisar cada valor sense esborrar-lo.",
-    "Dissenyeu un registre digital d’observacions. Situeu les etiquetes fora de les caselles i deixeu les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
+    "Dissenya un registre digital d’observacions. Situa les etiquetes fora de les caselles i deixa les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
   ],
   [
     "D3",
@@ -103,7 +103,7 @@ lessons.push(...[
     "La projecció pot atenuar els colors. El contrast del text, les dades i els controls s’ha de valorar a la pantalla de l’aula i des d’on seu l’alumnat.",
     "Costa distingir les dècimes de segon sobre el fons clar.",
     "Els dígits foscos permeten comparar els temps.",
-    "Prepareu una diapositiva amb una pregunta i les dades necessàries per respondre-la. Trieu colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
+    "Prepara una diapositiva amb una pregunta i les dades necessàries per respondre-la. Tria colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
   ],
   [
     "D4",
@@ -112,7 +112,7 @@ lessons.push(...[
     "El focus indica quin control s’activarà amb el teclat. Ha de tenir un aspecte diferent del de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
     "Una línia pàl·lida costa de seguir quan canvieu de nota.",
     "Un contorn gruixut identifica la nota abans de seleccionar-la.",
-    "Programeu una pregunta amb diverses opcions. Indiqueu amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
+    "Programa una pregunta amb diverses opcions. Indica amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
   ],
   [
     "D5",
@@ -121,7 +121,7 @@ lessons.push(...[
     "Una pista opcional permet intentar la tasca sense ajuda. Quan s’obre, la pregunta ha de continuar a la vista perquè es puguin relacionar totes dues.",
     "El procediment apareix abans del primer intent.",
     "Podeu decidir quan obrir la pista i tornar-la a tancar.",
-    "Plantegeu un repte amb dues pistes que es puguin obrir per separat. Feu que la primera orienti l’atenció i la segona suggereixi com començar. Mantingueu la pregunta visible."
+    "Planteja un repte amb dues pistes que es puguin obrir per separat. Fes que la primera orienti l’atenció i la segona suggereixi com començar. Mantén la pregunta visible."
   ],
   [
     "D6",
@@ -130,7 +130,7 @@ lessons.push(...[
     "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Cal desplaçar el full per descobrir la pregunta.",
     "La pregunta apareix al costat de la dada necessària.",
-    "Dissenyeu la primera pantalla d’una activitat perquè s’hi vegin la pregunta, les dades imprescindibles i el lloc on començar a respondre. Deixeu l’ajuda en un apartat desplegable."
+    "Dissenya la primera pantalla d’una activitat perquè s’hi vegin la pregunta, les dades imprescindibles i el lloc on començar a respondre. Deixa l’ajuda en un apartat desplegable."
   ],
   [
     "D7",
@@ -139,7 +139,7 @@ lessons.push(...[
     "Un camp visible pot semblar obligatori. Si només apareixen els camps que corresponen a l’opció triada, queda més clar quina informació cal donar.",
     "Es demanen dades de llibres i webs alhora.",
     "Cada tipus de font mostra els camps que li corresponen.",
-    "Prepareu un formulari amb diverses maneres de presentar el treball. Mostreu només els camps necessaris per a l’opció triada i conserveu les respostes si se’n tria una altra."
+    "Prepara un formulari amb diverses maneres de presentar el treball. Mostra només els camps necessaris per a l’opció triada i conserva les respostes si se’n tria una altra."
   ],
   [
     "D8",
@@ -148,7 +148,7 @@ lessons.push(...[
     "Quan una cerca no dona resultats, saber quins filtres hi ha actius ajuda a entendre el motiu. Una opció per retirar-los permet reprendre la tasca.",
     "La llista buida pot semblar un error de càrrega.",
     "L’avís explica que no s’han trobat amfibis i el botó permet tornar a veure tot el cens.",
-    "Prepareu un catàleg amb filtres. Quan una combinació no doni resultats, indiqueu quins filtres s’han aplicat i permeteu treure’n un sense perdre els altres."
+    "Prepara un catàleg amb filtres. Quan una combinació no doni resultats, indica quins filtres s’han aplicat i permet treure’n un sense perdre els altres."
   ],
   [
     "D9",
@@ -157,7 +157,7 @@ lessons.push(...[
     "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
     "Amb el tabulador i Retorn podeu construir i corregir la frase.",
-    "Creeu una activitat per ordenar quatre elements. Permeteu moure’ls, desfer l’últim canvi i comprovar l’ordre només amb el teclat. Indiqueu la posició de cada element després de moure’l."
+    "Crea una activitat per ordenar quatre elements. Permet moure’ls, desfer l’últim canvi i comprovar l’ordre només amb el teclat. Indica la posició de cada element després de moure’l."
   ],
   [
     "DA",
@@ -166,7 +166,7 @@ lessons.push(...[
     "Si una pista o un missatge d’error desplaça les opcions, l’alumnat pot prémer una resposta per equivocació. Reservar espai per al missatge manté els controls al seu lloc.",
     "La pista empeny la segona opció cap avall.",
     "La segona opció conserva la posició quan es mostra la pista.",
-    "Prepareu una pregunta amb tres opcions i una pista. Reserveu espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
+    "Prepara una pregunta amb tres opcions i una pista. Reserva espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
   ],
   [
     "DB",
@@ -175,7 +175,7 @@ lessons.push(...[
     "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
     "L’eix comença a 90 i la segona barra sembla el doble de llarga.",
     "Des de zero es veu la proporció entre els dos totals.",
-    "Construïu un gràfic de barres amb quatre quantitats properes. Feu començar l’eix a zero, indiqueu les unitats i marqueu intervals iguals. Demaneu la diferència entre el valor més alt i el més baix."
+    "Construeix un gràfic de barres amb quatre quantitats properes. Fes començar l’eix a zero, indica les unitats i marca intervals iguals. Demana la diferència entre el valor més alt i el més baix."
   ],
   [
     "DC",
@@ -184,7 +184,7 @@ lessons.push(...[
     "Un buit al gràfic indica que falta una mesura. Unir els punts a banda i banda podria suggerir que sabem què va passar entremig. Les estimacions s’han de distingir de les dades observades.",
     "La línia suggereix mesures durant dues hores sense registre.",
     "Els buits indiquen quan va fallar el sensor i el punt central continua visible.",
-    "Representeu set moments en un gràfic. Deixeu dues mesures sense registrar i un punt aïllat entre els dos buits. Demaneu què es pot saber del gràfic i què només es pot estimar."
+    "Representa set moments en un gràfic. Deixa dues mesures sense registrar i un punt aïllat entre els dos buits. Demana què es pot saber del gràfic i què només es pot estimar."
   ]
 ])
 Object.assign(lessonMeta,{

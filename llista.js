@@ -110,7 +110,7 @@ copy.onclick=async()=>{
   return rows.length?g.querySelector('.sectionName').firstChild.textContent+'\n'+rows.join('\n'):''
  }).filter(Boolean)
  if(!parts.length)return
- const text='Reviseu el material que us adjunto. Per a cada criteri de la llista, indiqueu on hi ha el problema i proposeu com corregir-lo sense canviar què ha d’aprendre l’alumnat.\n\n'+parts.join('\n\n')
+ const text='Revisa el material que t’adjunto. Per a cada criteri de la llista, indica on hi ha el problema i proposa com corregir-lo sense canviar què ha d’aprendre l’alumnat.\n\n'+parts.join('\n\n')
  try{await navigator.clipboard.writeText(text)}
  catch{
   const area=find('#manual')
