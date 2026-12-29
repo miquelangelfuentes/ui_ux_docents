@@ -23,15 +23,19 @@ const options=['Relleu','Rius','Ciutats']
 const toggle=(t,i)=>'<button role="switch" aria-label="'+t+'" aria-checked="'+(i!==1)+'"><span></span></button>'
 const readings=()=>list(books,(b,i)=>{
 let inner=file+' '+b
-return id==='18'&&!g?row(inner,'<button data-read="'+i+'" aria-label="Obre '+b+'">'+arrow+'</button>'):'<button class="read '+(g?'highlight':'')+'" data-read="'+i+'">'+inner+arrow+'</button>'
+return id==='18'?'<div class="row"><span>'+inner+'</span><button data-read="'+i+'" aria-label="Obre '+b+'">'+arrow+'</button></div>':'<button class="read '+(g?'highlight':'')+'" data-read="'+i+'">'+inner+arrow+'</button>'
 })
 switch(id){
 case '36':return title('El viatge de la Júlia')+'La Júlia va plegar el mapa. A l’altra banda del riu, el pont ja no hi era.<div class="actions">'+action('Torna','bare')+action('Glossari','muted')+btn('Respon')+'</div>'
 case '26':return title('Quant fan 7 × 8?')+field('Resposta')+btn(g?'Comprova la resposta':'D’acord')
 case '11':return title('Taller d’art')+lines(['Esbós','Collage','Modelatge'],['10 min','10 min','10 min'])
-case '58':return g?title(icon('Sprout')+' Mongetera A')+field('Alçària (cm)')+field('Nombre de fulles')+title(icon('Sprout')+' Mongetera B')+field('Alçària (cm)')+field('Nombre de fulles'):field('Alçària A (cm)')+field('Alçària B (cm)')+field('Fulles A')+field('Fulles B')
-case '43':return title('Calcula l’àrea del rectangle')+dimension+row('Altura (cm)','−2 cm')+'<div class="err">'+icon('CircleAlert')+(g?' L’altura ha de ser més gran que zero.':' S’ha produït un error.')+'</div>'+btn(g?'Corregeix l’altura':'Torna-ho a provar')
-case '34':return title('Revisa el conte')+lines(['Inici','Nus','Desenllaç'],['Fet','Revisa','Fet'].map((t,i)=>i!==1&&g?t:tag(t)))
+case '58':{
+ const measures=['Alçària (cm)','Nombre de fulles']
+ const entry=(plant,key)=>field(g?measures[key]:'Mongetera '+plant+', '+measures[key].toLowerCase())
+ return g?['A','B'].map(p=>'<section>'+title('Mongetera '+p)+entry(p,0)+entry(p,1)+'</section>').join(''):entry('A',0)+entry('B',0)+entry('A',1)+entry('B',1)
+}
+case '43':return title('Calcula l’àrea del rectangle')+dimension+row('Altura (cm)','−2 cm')+'<div class="err">'+icon('CircleAlert')+(g?' L’altura ha de ser més gran que zero.':' S’ha produït un error.')+'</div>'+btn('Comprova la mesura')
+case '34':return title('Revisa el conte')+lines(['Inici','Nus','Desenllaç'],['Fet','Revisa','Fet'].map((t,i)=>tag(t)))
 case '33':return title('Temperatura de l’aigua')+lines(g?['03/02','04/02','05/02']:['3 febr.','04-02','5 de febrer'],g?['7,5 °C','8,0 °C','9,0 °C']:['7.5 graus','8 °C','9,0 graus'])
 case '12':return title('Els adjectius')+'El gat gris dorm al coixí tou.<p>'+(g?'Escriu els dos adjectius.':'A l’espai que trobaràs a sota de la frase, escriu els dos adjectius que apareixen a la frase de dalt.')+'</p><hr>'
 case '13':return (g?'':'<div class="stack">Opcions del dictat<div>Revisa la resposta</div></div>')+title('Vols esborrar la frase del dictat?')+'La plasa és plena.<br>Si l’esborres, no la podràs recuperar.<div>'+btn('Cancel·la','muted')+btn('Esborra','danger')+'</div>'
@@ -49,7 +53,7 @@ case '24':return (g?'':'<small>ACTIVITAT DE LECTURA</small>')+title('Lectura del
 case '25':return title('La taula del set')+'<div class="scroll" tabindex="0" aria-label="Taula del set">'+list([1,2,3,4,5,6,7,8,9,10],i=>row('7 × '+i,i*7))+'</div>'
 case '27':return title('El relleu')+'<div>Observa la serralada.</div>'+title('El clima')+'<div>Compara les temperatures.</div>'
 case '28':return title('Guia de treball')+menu(['Instruccions','Materials','Notes'],g?['','','']:['¶','§','†'])
-case '29':return title('Què llegim a classe?')+(g?'Pregunta a la classe qui prefereix la novel·la i qui prefereix la poesia.'+field('Vots per a la novel·la: ____'):votes+'El 98 % prefereix la novel·la.')
+case '29':return title('Què llegim a classe?')+'<p>Vots per a la novel·la</p>'+votes(g?null:98)+'<div class="field">Encara no hi ha vots.</div>'
 case '2A':return title('Capes del mapa')+mapLayers([true,false,true])+list(options,(t,i)=>row(t,g||!i?toggle(t,i):i===1?'<input type="checkbox" aria-label="Rius">':'<select aria-label="Ciutats"><option>Sí</option><option>No</option></select>'))
 case '31':return title('La Lluna plena')+(g?'<img src="lluna.jpg" alt="Lluna plena amb zones fosques irregulars i cràters amb línies clares al voltant" width="640" height="512">':moon)+'On veus línies clares que surten d’un cràter?'
 case '32':return title('Eines de lectura')+menu(['Resumeix','Diccionari'],(g?['List','BookOpen']:['Sparkles','Sparkles']).map(icon))
@@ -61,15 +65,18 @@ case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Escriptura':'Le
 case '42':return title('Quant fan 9 × 6?')+row('Mostra una pista',toggle('Mostra una pista',1))+'<div class="hint" hidden>Calcula 10 × 6 i resta-hi 6.</div><div role="status"></div>'
 case '44':return title('Massa de les mostres')+lines(['Suro','Pedra calcària','Fusta'],['9,5 g','10,0 g','7,0 g'])
 case '45':return title('La fotosíntesi')+'Què proporciona energia a la planta?'+field('')+btn('Comprova la resposta'+(g?'':' '+icon('ArrowRight')))
-case '46':return title('Comprensió lectora')+'<div class="aim">'+(g?'Qui és el protagonista del conte?':'Identifica l’agent central de la narració.')+'</div>'+field('Escriu el nom')
+case '46':return title('Comprensió lectora')+'<div class="aim">'+(g?'Identifica el personatge principal del conte.':'Identifica l’agent central del conte.')+'</div>'+field('Escriu el nom')
 case '47':return title('Ecosistemes')+'Les erugues mengen fulles i les mallerengues mengen erugues. Si disminueix el nombre de mallerengues, quin animal tindrà menys depredadors?'+field('Escriu la resposta')
 case '48':return title('Quina ciutat és la capital d’Itàlia?')+list(['Milà','Roma','Venècia'],x=>row(icon('Circle')+' '+x))
 case '49':return title('Materials')+(g?'<ul>':'<ol>')+'<li>Llapis</li><li>Goma</li><li>Regle</li>'+(g?'</ul>':'</ol>')
 case '4A':return '<div class="nested">'+landscape+'</div>'+title('Paisatges de muntanya')
-case '51':return title('Eclipsi solar')+'<div class="aim">'+(g?eclipse+'<small>Esquema sense escala</small>':'Durant un eclipsi solar, la Lluna se situa entre el Sol i la Terra.')+'</div>'+row('Observació a classe','15 min')
+case '51':return title('Eclipsi solar')+'<div class="aim">'+eclipse+'<small>Esquema sense escala</small></div>'+row('Observació a classe','15 min')
 case '52':return title('Les capes del mar')+depth(g)
 case '53':return '<div class="url">'+icon('Link')+' <span>materials.example/</span></div>'+title('Animals i hàbitats')+'<label class="fixedLabel">Hàbitat<select aria-label="Hàbitat"><option value="">Tots els hàbitats</option><option value="Bosc">Bosc</option><option value="Mar">Mar</option></select></label><div class="results">'+row('Guineu','Bosc')+row('Dofí','Mar')+'</div>'
-case '54':return title('Quina ruta et permet arribar a les 9.00 h?')+(g?'<table><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr>':'')+list(['Olot','Barcelona','Vic'],(x,i)=>{let cells=[x,['Bus','Tren','Cotxe'][i],[45,60,25][i]+' min'];return g?'<tr><td>'+cells.join('</td><td>')+'</td></tr>':row(cells.join(' | '))})+(g?'</table>':'')
+case '54':{
+ const routes=[['Olot','Bus',45],['Barcelona','Tren',60],['Vic','Cotxe',25]]
+ return title('Quina ruta et permet arribar a les 9.00 h?')+'<table><thead><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr></thead><tbody>'+list(routes,([city,mode,time])=>'<tr><td>'+city+'</td><td>'+mode+'</td><td>'+time+' min</td></tr>')+'</tbody></table>'
+}
 case '55':return title('El cicle de l’aigua')+'<div class="squeeze"><span>Quin procés forma els núvols?</span>'+field('Condensació '+icon('ChevronDown'))+'</div>'
 case '56':return title('Germinació')+(g?'':btn('Canvia la llum','muted')+btn('Canvia l’aigua','muted'))+lines(['8 h de llum','20 ml d’aigua'],g?[btn('Canvia la llum','muted'),btn('Canvia l’aigua','muted')]:['',''])
 case '57':return title(g?'2 tasques pendents':'Bon dia, classe!')+lines(['Lectura','Dictat','Verbs'],['Feta','Pendent','Pendent'])

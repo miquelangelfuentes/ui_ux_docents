@@ -151,7 +151,7 @@ function practice(m,id,g){
  case '17':tap(first,()=>{say('Què hi ha davant de la cabana?');quiz(['Llac','Mar'],0,'És el llac de Braies.','Observa les muntanyes que envolten l’aigua.')});break
  case '18':case '35':
   all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'La rateta troba un dineret mentre escombra.':'Busca el conte de la rateta.'):(i===1?'Només la casa de maons resisteix les bufades del llop.':'Busca el conte dels tres germans que es protegeixen del llop.'))))
-  if(!g&&id==='18')all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))say('Per obrir el llibre, prem la fletxa de la dreta.')});break
+  if(id==='18'&&g)all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))r.querySelector('button').click()});break
  case '19':{
   let page=3
   const turn=d=>{page=Math.max(1,Math.min(8,page+d));one('.row span:last-child').textContent=page+' / 8'
@@ -176,14 +176,17 @@ function practice(m,id,g){
   let total=0,n=0
   ;['Novel·la','Poesia'].forEach((x,i)=>add(x,()=>{
    total++;if(!i)n++
-   if(g)one('.field').textContent='Vots per a la novel·la: '+n
-   say(n+' de '+total+' per a la novel·la ('+Math.round(100*n/total)+' %). '+(g?'El percentatge segueix els vots.':'El gràfic continua marcant un 98 %.'))
+   const count=n+' de '+total+' vots per a la novel·la.'
+   one('.field').setAttribute('role','status')
+   one('.field').textContent=count
+   one('.art').outerHTML=votes(g?Math.round(100*n/total):98)
+   trace()
   }));break}
  case '2A':break
  case '31':add('Amplia',e=>{
   const zoom=m.classList.toggle('zoom')
   e.target.textContent=zoom?'Redueix':'Amplia'
-  say(zoom?(g?'Busca les ratlles clares que surten del cràter de la part inferior.':'Ampliar el dibuix no revela els detalls de la superfície.'):'Vista completa.')
+  say(zoom?'Busca les línies clares que surten d’un cràter.':'Vista completa.')
  });break
  case '32':one('.title').after('La guineu ha tornat al cau amb les cries.')
  rows(['La guineu torna a casa.','Un cau és el refugi on viu un animal.']);break
@@ -237,8 +240,7 @@ function practice(m,id,g){
   say(!old?'Tria primer un hàbitat.':g?'Es conserva el filtre de '+old.toLowerCase()+'.':'Torna a veure tots els animals.')
  });break
  case '54':{const replies=['A Olot arribes a les 9.00 h. Són 45 minuts de viatge i 10 de parada.','A Barcelona arribes a les 9.15 h.','A Vic arribes a les 8.40 h.']
-  if(!g)rows(replies)
-  else all('tr:has(td)').forEach((r,i)=>{
+  all('tr:has(td)').forEach((r,i)=>{
    const cell=r.cells[0],name=cell.textContent
    cell.replaceChildren()
    const button=add(name,()=>{all('tr button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));say(replies[i])},cell)

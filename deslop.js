@@ -9,8 +9,8 @@ function extraDemo(id,g){
  case 'D3':return title('Fragments de ràdio')+choices('A 29,8 s','B 30,2 s','C 28,9 s')
  case 'D4':return title('Escala de do major')+choices('Do','Re','Mi','Fa','Sol','La','Si')
  case 'D5':{
- const hint='Resta l’aportació de l’escola i reparteix la resta entre els 20 alumnes.'
- return title('Sortida al museu')+'L’autocar costa 240 €. L’escola hi aporta 60 €. Quant ha de pagar cadascun dels 20 alumnes?'+(g?'<details><summary>Com es reparteix el cost?</summary>'+hint+'</details>':'<p>'+hint+'</p>')+choices('9 €','12 €','15 €')}
+ const hint='Descompta l’aportació de l’escola i divideix l’import pendent entre els 20 alumnes.'
+ return title('Sortida al museu')+'L’autocar costa 240 €. L’escola hi aporta 60 €. Quant ha de pagar cadascun dels 20 alumnes?'+'<details'+(g?'':' open')+'><summary>Pista</summary>'+hint+'</details>'+choices('9 €','12 €','15 €')}
  case 'D6':{
  const context='<p>Els mapes representen el territori a una mida reduïda. Els primers cartògrafs dibuixaven les costes i els camins a partir de les descripcions dels viatgers. Amb el temps, els instruments de mesura van permetre fer mapes més precisos.</p>'
  const task=title('Dos pobles a 4 cm al mapa')+'Cada centímetre representa 500 metres. Quants quilòmetres separen els pobles?'+choices('0,2 km','2 km','20 km')
@@ -20,7 +20,7 @@ function extraDemo(id,g){
  case 'D9':return title('Forma una pregunta')+'<div class="pieces">'+['el','On','llibre','és'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite">____ ?</p>'+choices('Desfés')
  case 'DA':return title('Les orenetes ___ sobre el pati.')+'<div class="responses"><button>vola</button><div class="clue"></div><button>volen</button></div>'
  case 'DB':return title('Peces de construcció per grup')+graph('El grup A té 100 peces i el grup B en té 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 peces','50 peces','100 peces')
- case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Cada punt blau indica una lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
+ case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+choices('14 °C','16 °C','Sense registre')
  }
 }
 
@@ -71,7 +71,7 @@ function extraPractice(id,g,m,say){
   say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'L’altra forma del verb concorda amb el subjecte?')
  });break
  case 'DB':pick(0,'El grup B té 10 peces més perquè 110 − 100 = 10.','Compara les xifres de les barres. Resta les dues quantitats.');break
- case 'DC':pick(1,g?'A les 11 h hi ha un punt a 16 °C entre dos buits.':'El registre és de 16 °C. La línia sola no permet distingir-lo d’una estimació.','A les 10 h i a les 12 h falten lectures. Revisa el valor de les 11 h.');break
+ case 'DC':pick(1,'El sensor va registrar 16 °C a les 11 h. Falten les lectures de les 10 h i les 12 h.','A les 10 h i a les 12 h falten lectures. Revisa el valor de les 11 h.');break
  }
 }
 
@@ -129,7 +129,7 @@ lessons.push(...[
     "Mostrar la tasca a la primera pantalla",
     "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Com que la pregunta queda fora de la primera pantalla, l’alumnat pot llegir tota la història dels mapes sense saber quina informació necessita per calcular la distància.",
-    "Llegir la pregunta al costat de l’escala permet relacionar els centímetres del mapa amb la distància real sense haver de buscar la dada entre els paràgrafs.",
+    "En obrir la pàgina, l’alumnat veu la pregunta i l’escala abans del text històric. Pot començar el càlcul sense desplaçar la pàgina per trobar les dades.",
     "Dissenya una activitat web que es pugui començar sense desplaçar la pantalla. Posa les dades imprescindibles al costat de la pregunta i deixa l’ajuda en un apartat desplegable."
   ],
   [

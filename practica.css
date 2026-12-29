@@ -55,7 +55,7 @@ body.categories #list button[data-category]:last-child{grid-column:auto}
 .exD5 details,.exD5 p,.sheet p,.census,.sentence{margin:12px 0}
 .exD5 summary{cursor:pointer;color:#153ea8;font-weight:bold}
 .sheet{max-height:204px;overflow:auto;padding:6px 6px 6px 2px}
-.bad .sheet p{min-height:204px}
+.sheet p{min-height:204px}
 .census{min-height:124px}
 .census button{color:#1942b0;font-weight:bold}
 .pieces .used{text-decoration:line-through;background:#e6edf2}
@@ -75,10 +75,10 @@ body.categories #list button[data-category]:last-child{grid-column:auto}
 .mock .responses button:focus-visible,.controls button:focus-visible,.mock [role=button]:focus-visible{outline-offset:2px}
 .mock .fixedLabel select{max-width:100%}
 .good .ex44 .row span:last-child{font-family:Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
-#pair .good .mock [role=button]:focus-visible{outline:3px solid #1638a6}
+#pair .mock [role=button]:focus-visible{outline:3px solid #1638a6}
 .mock .entry input{box-sizing:border-box}
-.good .sheet{max-height:none;overflow:visible}
-#pair .good .ex54 td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+#pair .ex54 td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .good .ex55 .squeeze{max-width:none}
 .good .ex55 select{width:100%}
 #pair .exD9 .pieces .used{text-decoration:line-through}
@@ -88,11 +88,11 @@ body.categories #list button[data-category]:last-child{grid-column:auto}
 #pair .stage .mock .fixedLabel input{font-weight:500}
 @media(max-width:550px){.guides{justify-content:flex-start}.guides #again,.guides #trace{padding-inline:6px}}
 
-.good .ex54 tr:has(td){cursor:pointer}
-.good .ex54 tr:has(td):is(:hover,:focus-within),.good .ex54 tr:has([aria-pressed=true]){background:#e2ecff}
-.good .ex54 table button:not([class],[role]){padding:5px 2px;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
-.good .ex54 th:last-child{text-align:right}
-.good .ex54 table{font-variant-numeric:tabular-nums}
+.ex54 tr:has(td){cursor:pointer}
+.ex54 tr:has(td):is(:hover,:focus-within),.ex54 tr:has([aria-pressed=true]){background:#e2ecff}
+.ex54 table button:not([class],[role]){display:inline-block;width:auto;padding:5px 2px;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.ex54 th:last-child{text-align:right}
+.ex54 table{font-variant-numeric:tabular-nums}
 #pair .stage .exDA .clue{line-height:1.4}
 #pair .stage .good .clue,.good .exDA .clue{min-height:3em}
 #pair .stage .mock .row[role=button]:focus-visible{outline-offset:-3px}
@@ -100,3 +100,21 @@ body.categories #list button[data-category]:last-child{grid-column:auto}
 #pair .stage .ex58 .title:not(:first-child){margin-top:22px}
 #pair .stage .mock .read:focus-visible{outline-offset:-2px}
 #pair .stage .ex43 .err{margin-block:5px}
+
+.good .ex34 .row:not(:nth-child(3)) .tag{background:transparent;color:inherit}
+.ex18 .row{position:relative}
+.ex18 .row>button{margin-left:auto}
+.good .ex18 .row{cursor:pointer}
+.good .ex18 .row:focus-within{outline:2px solid #254bcd}
+.ex29 .field{text-align:center}
+.ex29 .art{max-width:290px;margin:auto}
+.ex51 .art{margin:auto}
+.bad .ex51 .art{width:64%}
+.bad .ex51 .row{font-size:1.15em;font-weight:700}
+.bad .ex51 .row span:last-child{font-size:1.4em}
+.ex51 .row{flex-wrap:wrap}
+.bad .ex54 :is(table,thead,tbody,tr){display:block}
+.bad .ex54 tr{padding:5px 0}
+.bad .ex54 :is(td,th){display:inline}
+.bad .ex54 :is(td,th)+*::before{content:" | ";white-space:pre}
+.ex58 section+section{margin-top:20px}

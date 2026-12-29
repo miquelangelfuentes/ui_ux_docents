@@ -92,14 +92,15 @@ dialog p,.empty p{margin:14px 0}
 .bad .ex35 .read:hover{background:white}
 .mock .highlight:is(:hover,:focus-visible,:active){background:#e1eaff}
 .mock [role=status]{min-height:24px;color:#2344aa;font-size:13px;padding-top:6px}
-.bad .ex11 .row{padding-left:10px;border-left:4px solid #e4445a;margin:5px 0}
+.ex11 .row{padding-left:10px;border-left:4px solid transparent;margin:5px 0}
+.bad .ex11 .row{border-left-color:#e4445a}
 .bad .ex11 .row:nth-child(3){border-color:#39b99c}
 .bad .ex11 .row:last-child{border-color:#f0bb2b}
 .ex58 .title{font-size:15px;margin:12px 0 6px}
 .ex58 .field{padding:7px}
 .tag{background:#ffe5da;color:#942f0d;padding:4px 8px;border-radius:6px;font-size:13px}
-.bad :is(.ex34,.ex16) .row:nth-child(3) .tag{background:#e7eaff;color:#3a40b4}
-.bad :is(.ex34,.ex16) .row:last-child .tag{background:#d1f6ef;color:#006248}
+.bad .ex34 .row:nth-child(2) .tag{background:#e7eaff;color:#3a40b4}
+.bad .ex34 .row:last-child .tag{background:#d1f6ef;color:#006248}
 .bad .ex13{position:relative;margin-top:55px;isolation:isolate}
 .stack{position:absolute;inset:-62px 13px auto;background:#c9d1df;padding:6px;border-radius:8px;height:62px}
 .stack div{position:absolute;inset:30px 0 0;padding:5px 12px;background:#e5e9f4;border-radius:8px 8px 0 0}
@@ -129,9 +130,9 @@ dialog p,.empty p{margin:14px 0}
 .ex38 section+section{margin-top:12px}
 .bad .ex38 :is(section,.row){border:1px solid #97a1b3;padding:6px;margin:4px 0}
 .bad .changed{margin:auto;width:72%}
-.bad .ex3A .title,.bad .other{text-align:center}
+.bad .ex3A .title{text-align:center}
 .bad .ex3A .btn{float:right}
-.bad .other .btn{border-radius:25px;background:#08735e}
+.bad .other>div:last-child{text-align:right}
 .bad .ex44 .row{justify-content:flex-start}.good .ex44 .row span:last-child{font-family:Manrope;font-variant-numeric:tabular-nums}
 .bad .ex47{background-color:white;background-image:repeating-linear-gradient(#61698044 0 1px,transparent 1px 13px),repeating-linear-gradient(90deg,#61698044 0 1px,transparent 1px 13px)}
 .bad .ex48 .row{animation:appear .5s .6s backwards}

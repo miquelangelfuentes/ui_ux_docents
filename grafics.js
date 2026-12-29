@@ -6,7 +6,7 @@ const moon=diagram('Esquema simplificat de la Lluna amb tres cràters sense raig
  <circle cx="160" cy="111" r="85" fill="#d9e1ef"/>
  <path fill="#abb8ce" d="M92 94Q93 58 124 59T153 95Q117 91 120 118Q91 123 92 94M170 58Q222 34 234 95L210 121 171 99Z"/>
  <g stroke="#98a8c0" fill="#b9c6d9" stroke-width="4"><circle cx="144" cy="160" r="13"/><circle cx="186" cy="84" r="18"/><circle cx="113" cy="121" r="8"/></g>
- <text x="160" y="221" text-anchor="middle" fill="white">Dibuix esquemàtic</text>`)
+`)
 const eclipse=diagram('La Lluna, entre el Sol i la Terra, projecta una ombra sobre una part de la Terra.',196,`
  <rect width="320" height="196" fill="#152749"/>
  <path fill="#ffdd86" opacity=".22" d="M46 36 266 86V110L46 155Z"/>
@@ -41,9 +41,9 @@ function depth(g){
  <g fill="${g?'#134567':'#907653'}"><path d="M192 42q19-16 38-1l13-8v19l-13-8q-19 14-38-2M248 28q12-10 22 0l10-6v13l-10-6q-12 9-22-1"/></g>`)
 }
 const targets={
- '36':['.actions .btn','.actions .btn:last-child'],'26':'.btn','11':'.row','58':['.field','.title'],'43':'.err','34':['.tag','.tag'],'33':'.row span:last-child','12':'p','13':['.stack','.title'],'14':'.row:nth-child(3)','15':['.btn','.row'],'16':'.tag','17':'.btn','18':['.row button','.read'],'19':'.btn','1A':'.row span:last-child',
- '21':'.btn','22':'.row span:first-child','23':['.mock>span','.row'],'24':['small','.title'],'25':'.scroll','27':'.title','28':'.row span:first-child','29':['.art','.field'],'2A':'.row span:last-child','31':['.art','img'],'32':'.row span:first-child','35':'.read:nth-child(3)','37':'.aim','38':'section','39':'.row:first-child','3A':'.title,.field,.btn',
- '41':'.btn','42':'[role=switch]','44':'.row span:last-child','45':'.btn','46':'.aim','47':'.title','48':'.row','49':'ol,ul','4A':'.nested img','51':['.aim','.art'],'52':'.art','53':'.url','54':['.row','td:last-child'],'55':'.squeeze span','56':'.btn','57':['.title:first-child','.title'],'59':'.row span:first-child','5A':'.logos'
+ '36':['.actions .btn','.actions .btn:last-child'],'26':'.btn','11':'.row','58':['.field','.title'],'43':'.err','34':['.tag','.tag'],'33':'.row span:last-child','12':'p','13':['.stack','.title'],'14':'.row:nth-child(3)','15':['.btn','.row'],'16':'.tag','17':'.btn','18':['.row button','.row'],'19':'.btn','1A':'.row span:last-child',
+ '21':'.btn','22':'.row span:first-child','23':['.mock>span','.row'],'24':['small','.title'],'25':'.scroll','27':'.title','28':'.row span:first-child','29':'.art','2A':'.row span:last-child','31':['.art','img'],'32':'.row span:first-child','35':'.read:nth-child(3)','37':'.aim','38':'section','39':'.row:first-child','3A':'.title,.field,.btn',
+ '41':'.btn','42':'[role=switch]','44':'.row span:last-child','45':'.btn','46':'.aim','47':'.title','48':'.row','49':'ol,ul','4A':'.nested img','51':['.row','.art'],'52':'.art','53':'.url','54':'td:last-child','55':'.squeeze span','56':'.btn','57':['.title:first-child','.title'],'59':'.row span:first-child','5A':'.logos'
 }
 function trace(){
  const pair=document.getElementById('pair')
@@ -72,10 +72,10 @@ const dimension=diagram('Esquema d’un rectangle amb una base de cinc centímet
  <path d="M48 94H202M48 103V115M202 103V115M48 109H202" stroke="#1b3469" stroke-width="2"/>
  <path d="M215 12H227M221 12V94M215 94H227" stroke="#b2312b" stroke-width="2"/>
  <text x="125" y="130" fill="#18356b" text-anchor="middle">Base de 5 cm</text><text x="233" y="58" fill="#ac2626">Altura?</text>`)
-const votes=diagram('Exemple de dada inventada: un 98 % de preferència per la novel·la',150,`
+const votes=value=>diagram(value===null?'Encara no hi ha vots':value+' % per a la novel·la',150,`
  <circle cx="160" cy="73" r="58" fill="none" stroke="#e1e6f4" stroke-width="21"/>
- <circle cx="160" cy="73" r="58" fill="none" stroke="#3454ca" stroke-width="21" pathLength="100" stroke-dasharray="98 2" transform="rotate(-90 160 73)"/>
- <text text-anchor="middle" x="160" y="81" font-size="24">98 %</text>`)
+ <circle cx="160" cy="73" r="58" fill="none" stroke="#3454ca" stroke-width="21" pathLength="100" stroke-dasharray="${value??0} ${100-(value??0)}" transform="rotate(-90 160 73)"/>
+ <text text-anchor="middle" x="160" y="81" font-size="${value===null?14:24}">${value===null?'Sense dades':value+' %'}</text>`)
 const traceObserver=new ResizeObserver(trace)
 function watchExamples(){
  traceObserver.disconnect()

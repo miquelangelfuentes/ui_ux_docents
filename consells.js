@@ -4,7 +4,7 @@ const lessons=`36|4|Destacar l’acció que permet continuar|Quan diversos boton
 11|2|Treure les franges de color decoratives|En una llista d’activitats, una ratlla de color al marge pot semblar un codi de dificultat. Si totes tenen el mateix nivell, l’espai en blanc és suficient per separar-les.|La franja vermella pot semblar un avís de dificultat. Un alumne podria descartar el taller que més li interessa per aquest motiu.|Com que cap color suggereix que un taller sigui més difícil, l’alumnat pot triar segons la tècnica que vol practicar.|Crea un menú web de tallers de primària. Mostra la durada al costat de cada taller i permet obrir-ne la consigna. Separa les files sense afegir franges de color.
 58|3|Agrupar els camps relacionats|Un títol comú i la proximitat dels camps permeten veure quines dades pertanyen a la mateixa observació. Això redueix el risc d’anotar un valor al lloc equivocat.|Alternar entre les dues plantes obliga a recordar de quina s’està anotant la mesura. Una observació correcta pot acabar a la casella equivocada.|Les mesures de cada planta queden sota el seu nom. L’alumnat pot revisar-les totes abans de passar a l’altra i detectar si n’ha oblidat alguna.|Crea un formulari web per registrar dues observacions. Agrupa els camps de cadascuna sota un títol propi i indica la unitat al costat de cada mesura.
 43|1|Ajudar a corregir un error|Un missatge d’error és útil quan assenyala què falla i dona una pista per corregir-ho. Si la resposta es conserva, l’alumnat pot centrar-se en la part que necessita revisar.|"S’ha produït un error" no explica què falla. L’alumnat pot repetir el càlcul de l’àrea quan el que cal revisar és l’altura.|L’avís explica que l’altura ha de ser positiva. Això permet corregir la mesura i reprendre el càlcul sense haver d’endevinar l’error.|Crea un formulari web de mesures. Si un valor és impossible, conserva’l i indica al costat del camp per què no és vàlid i com corregir-lo.
-34|2|Reservar el color per als estats que importen|Si totes les parts d’un treball apareixen acolorides, costa localitzar la que demana una revisió. El text ha de comunicar l’estat encara que no es distingeixi el color.|El color de les parts acabades competeix amb l’avís de revisió. L’alumnat ha de llegir totes les etiquetes per trobar on cal reprendre la feina.|La paraula "Revisa" assenyala el nus fins i tot si no es distingeix el color. L’alumnat pot centrar la revisió en aquesta part del conte.|Crea una pàgina de revisió d’un conte. Mostra les parts acabades amb text neutre. Destaca amb color només la part pendent i afegeix-hi la paraula "Revisa".
+34|2|Reservar el color per als estats que importen|Si totes les parts d’un treball apareixen acolorides, costa localitzar la que demana una revisió. El text ha de comunicar l’estat encara que no es distingeixi el color.|El color de les parts acabades competeix amb l’avís de revisió. L’alumnat ha de llegir totes les etiquetes per trobar on cal reprendre la feina.|Només el nus apareix en color. L’alumnat el pot localitzar de seguida i la paraula "Revisa" en confirma l’estat sense dependre del color.|Crea una pàgina de revisió d’un conte. Mostra les parts acabades amb text neutre. Destaca amb color només la part pendent i afegeix-hi la paraula "Revisa".
 33|5|Unificar el format de les dates i les mesures|Un format coherent de dates i decimals facilita la lectura dels registres. Les unitats permeten saber quins valors es poden comparar directament.|Quan canvia la manera d’escriure les dates i els decimals, l’alumnat ha d’interpretar cada fila abans de saber si la temperatura ha variat.|Amb el mateix format a cada registre, és més fàcil localitzar el dia en què la temperatura surt de l’interval indicat.|Dissenya una taula web de mesures amb una fila per dia. Escriu totes les dates en el mateix ordre i presenta els valors amb coma decimal i una unitat comuna.
 12|1|Escriure instruccions breus|Una consigna breu diu què cal fer i com s’ha de respondre. Repetir el que la fitxa ja mostra pot fer que la instrucció important passi desapercebuda.|La consigna dedica tant d’espai a explicar on s’escriu que es pot passar per alt quants adjectius cal trobar.|La consigna concreta quants adjectius cal buscar. En acabar, l’alumnat pot comprovar si els ha identificat tots dos.|Prepara una activitat web amb un camp de resposta. Escriu una sola consigna breu que indiqui què cal trobar al text. Deixa que l’etiqueta del camp indiqui on escriure.
 13|4|Confirmar accions sense superposar finestres|Les finestres superposades poden amagar la decisió que s’està prenent. Una sola finestra amb opcions per confirmar o cancel·lar permet mantenir el context.|Cancel·lar l’acció deixa finestres obertes damunt del dictat. Mentre les tanca, l’alumnat pot perdre el fil de la frase que volia corregir.|En cancel·lar, la frase torna a quedar a la vista. L’alumnat pot reprendre la correcció al mateix punt sense reescriure-la.|Crea un dictat en línia. Si l’alumne vol descartar la resposta, demana confirmació al mateix requadre. En cancel·lar l’acció, torna al text intacte amb el cursor al lloc on escrivia.
@@ -22,7 +22,7 @@ const lessons=`36|4|Destacar l’acció que permet continuar|Quan diversos boton
 25|4|Deixar espai per a la barra de desplaçament|En una llista amb desplaçament vertical, la barra pot quedar damunt de les últimes xifres. Un marge al costat dels resultats permet llegir-los mentre es mou la llista.|La barra de desplaçament queda tan a prop dels resultats que, en moure la llista amb el dit, es pot tapar la xifra que es busca.|El marge deixa les xifres a la vista mentre es desplaça la taula. Això ajuda a seguir la correspondència entre cada operació i el resultat.|Crea una llista web de productes per practicar les taules. Reserva espai per a la barra de desplaçament i comprova que cap resultat queda tapat en arribar al final.
 27|2|Limitar les mides de lletra|Si dos apartats tenen la mateixa importància, els seus títols han de compartir mida. Un nombre reduït de mides permet distingir l’estructura de la pàgina.|La diferència de mida pot fer pensar que un dels apartats és secundari. L’alumnat podria saltar-se una dada necessària per comparar les temperatures.|Els títols del mateix nivell indiquen que cal consultar tots dos apartats. Això facilita trobar les dades que s’han de comparar.|Maqueta una pàgina web amb dos apartats de consulta. Defineix una mida per al títol principal, una de comuna per als subtítols i una altra per als paràgrafs.
 28|1|Retirar els signes que no aporten informació|Un signe poc habitual al menú pot semblar una referència a una nota. Si el text ja identifica l’enllaç, afegir-hi símbols decoratius en dificulta la lectura.|Els signes al costat dels títols semblen referències a notes. L’alumnat pot interrompre la cerca del material per buscar una explicació que no hi és.|Els noms dels apartats permeten trobar què cal portar a classe sense haver de desxifrar símbols aliens a la tasca.|Prepara una guia web de treball autònom. Escriu els enllaços del menú amb paraules conegudes i retira els signes que no tenen cap funció a la pàgina.
-29|5|Distingir les dades reals de les simulades|La font permet comprovar d’on surten les dades. Quan les xifres s’han inventat per practicar, cal identificar-les com a simulades perquè no es confonguin amb observacions reals.|El 98 % del gràfic no canvia amb els vots. L’alumnat pot prendre per resultat de la classe una xifra que no prové del recompte.|En votar, l’alumnat veu com canvia el percentatge i pot comprovar si correspon a la proporció de vots per a la novel·la.|Crea una enquesta web de classe. Calcula el percentatge a partir dels vots rebuts i mostra el recompte. Abans del primer vot, indica que encara no hi ha dades.
+29|5|Calcular els resultats a partir de les dades|Un gràfic creat amb IA pot conservar xifres de mostra encara que ja hi hagi respostes. En una enquesta, el percentatge ha de sortir del recompte i actualitzar-se amb cada vot.|El 98 % del gràfic no canvia amb els vots. L’alumnat pot prendre per resultat de la classe una xifra que no prové del recompte.|En votar, l’alumnat veu com canvia el percentatge i pot comprovar si correspon a la proporció de vots per a la novel·la.|Crea una enquesta web de classe. Calcula el percentatge a partir dels vots rebuts i mostra el recompte. Abans del primer vot, indica que encara no hi ha dades.
 2A|4|Fer servir el mateix control per a accions equivalents|Una diferència de forma pot suggerir una diferència de funcionament. Les accions equivalents s’entenen millor quan utilitzen el mateix tipus de control.|Si cada capa es controla d’una manera, un error en prémer pot deixar dades al mapa que l’alumnat creia haver amagat.|Un cop après com s’amaga una capa, el mateix gest serveix per a les altres. L’alumnat pot aïllar els rius i resseguir-ne el curs.|Crea un mapa web amb tres capes que es puguin activar per separat. Reutilitza el mateix interruptor i mostra quines capes estan actives en cada moment.
 31|2|Fer servir fotografies per observar detalls reals|Una fotografia és útil si el detall que cal observar es distingeix a la mida en què es mostrarà. El peu de foto permet identificar-ne l’autoria i la procedència.|El dibuix omet els raigs dels cràters. Per molt que l’ampliï, l’alumnat no hi trobarà el detall que demana la consigna.|La fotografia conserva les línies que surten del cràter. En ampliar-la, l’alumnat pot justificar l’observació assenyalant-les.|Crea una activitat web d’observació amb la fotografia que t’adjunto. Conserva els detalls de la imatge original i permet ampliar-la. Inclou el crèdit i una descripció accessible.
 32|2|Substituir les espurnes per icones que indiquin la funció|Les espurnes suggereixen que una eina fa servir IA, però no expliquen què fa. La icona i el text del botó han de permetre anticipar el resultat.|Repetir la icona fa que les dues eines semblin equivalents. Qui busca el significat d’una paraula pot acabar obrint el resum.|El llibre al costat de "Diccionari" ajuda a reconèixer l’eina de consulta i a tornar-la a trobar durant la lectura.|Crea un lector web amb les eines "Resumeix" i "Diccionari". Representa el resum amb una llista i la consulta amb un llibre. Evita posar la mateixa icona d’espurnes a totes dues.
@@ -31,16 +31,16 @@ const lessons=`36|4|Destacar l’acció que permet continuar|Quan diversos boton
 38|3|Separar els grups amb espai en blanc|L’espai en blanc permet distingir grups d’informació. Un contorn només aporta claredat quan encara costa veure quins elements van junts.|Amb un marc al voltant de cada element, costa distingir els recursos de consulta dels exercicis que cal resoldre.|L’espai entre els grups ajuda a trobar el mapa i després a passar als exercicis sense confondre una consulta amb una tasca.|Dissenya una pàgina web amb materials de consulta i una tasca. Agrupa els enllaços sota el títol corresponent. Deixa més espai entre els dos grups i evita emmarcar cada element.
 39|3|Mantenir l’amplada de les pàgines|Si la columna de lectura canvia d’amplada o l’índex es desplaça, cal tornar a buscar on comença el text. Una distribució estable facilita el pas d’una fitxa a la següent.|Si l’índex es mou cada vegada que canvia la fitxa, l’alumnat ha de tornar a buscar-lo per passar de l’explicació a la pràctica.|Una amplada estable manté l’índex al lloc previst. L’alumnat pot tornar a consultar el dibuix de la planta sense perdre temps a orientar-se.|Crea dues pàgines d’una unitat web amb el mateix contenidor adaptable. Mantén l’índex al mateix lloc quan es passa d’una explicació curta a una activitat llarga.
 3A|3|Alinear els camps del formulari a l’esquerra|Un marge esquerre comú permet seguir el formulari de dalt a baix sense haver de buscar on comença cada camp.|Quan els camps comencen en punts diferents, és més fàcil saltar-se la justificació després d’escriure el títol del llibre.|Amb un marge comú, la mirada passa del títol al motiu de la recomanació i permet detectar si falta completar algun camp.|Crea un formulari web de recomanacions de lectura. Alinea l’inici de les etiquetes amb els camps i el botó d’enviament, també al mòbil.
-41|3|Mantenir els controls al mateix lloc entre activitats|L’alumnat pot concentrar-se en la pregunta següent quan els controls principals es mantenen al mateix lloc, encara que canviï el tipus d’activitat.|Després de la lectura, el canvi d’aspecte i de posició del botó pot fer dubtar de com començar a escriure.|L’alumnat reconeix el botó que ja ha fet servir i pot començar la segona tasca sense aprendre una altra manera de navegar.|Crea una unitat web amb una pàgina de lectura i una altra d’escriptura. Reutilitza la mateixa barra de navegació i mantén els controls al mateix lloc quan canviï el contingut.
+41|3|Mantenir els controls al mateix lloc entre activitats|L’alumnat pot concentrar-se en la pregunta següent quan els controls principals es mantenen al mateix lloc, encara que canviï el tipus d’activitat.|Després de la lectura, el canvi de posició del botó pot fer dubtar de com començar a escriure.|L’alumnat reconeix el botó que ja ha fet servir i pot començar la segona tasca sense aprendre una altra manera de navegar.|Crea una unitat web amb una pàgina de lectura i una altra d’escriptura. Reutilitza la mateixa barra de navegació i mantén els controls al mateix lloc quan canviï el contingut.
 42|4|Evitar avisos que repeteixen el que ja es veu|Un avís és útil quan fa visible un canvi que podria passar desapercebut o demana una decisió. Si repeteix el que ja es veu, interromp la tasca.|L’avís repeteix que la pista s’ha obert o tancat. Llegir-lo interromp el càlcul sense donar cap orientació per resoldre’l.|La pista es pot consultar al costat de l’operació. L’alumnat pot aplicar el suggeriment mentre encara té els nombres a la vista.|Programa una pista que es pugui mostrar i amagar a la pàgina de l’exercici. Actualitza l’estat de l’interruptor sense afegir avisos que repeteixin el canvi.
 44|5|Alinear els nombres per la coma decimal|Amb les comes alineades, es poden comparar les xifres d’una mateixa columna sense confondre les unitats amb les dècimes.|La llargada del nom de cada mostra desplaça la xifra. Per comparar les masses, cal buscar on comença cada nombre.|Les comes alineades permeten comparar primer les unitats i després les dècimes per decidir quina mostra entra dins l’interval.|Crea una taula web de mesures. Alinea les comes decimals encara que els noms de les mostres tinguin longituds diferents. Permet seleccionar el valor que queda dins d’un interval.
 45|4|Treure les fletxes dels botons que no canvien de pàgina|Una fletxa sol indicar que es canviarà de pas o de pantalla. Per a les altres accions, un verb concret explica millor què passarà.|La fletxa pot fer pensar que es passarà a la pàgina següent. Qui vol comprovar la resposta pot dubtar a prémer-la per por de perdre-la.|Sense la fletxa, el text del botó deixa clar que es pot comprovar la resposta a la mateixa pantalla.|Dissenya un exercici web que corregeixi la resposta a la mateixa pàgina. Escriu "Comprova la resposta" al botó sense afegir-hi cap fletxa que suggereixi un canvi de pantalla.
-46|1|Fer servir el vocabulari de classe|Les paraules habituals de classe faciliten la comprensió de la pregunta. Els termes nous s’entenen millor si s’expliquen en el moment en què apareixen.|Un infant pot haver entès el conte i no saber què significa "agent central de la narració". La dificultat del vocabulari pot amagar el que ha comprès.|La paraula "protagonista" permet aprofitar el vocabulari treballat a classe i centrar-se en qui fa l’acció del conte.|Crea una lectura interactiva per a primària. Escriu els enunciats amb el vocabulari que fem servir a classe i afegeix una definició al costat dels termes nous.
+46|1|Fer servir el vocabulari de classe|Les paraules habituals de classe faciliten la comprensió de la pregunta. Els termes nous s’entenen millor si s’expliquen en el moment en què apareixen.|Un infant pot haver entès el conte i no saber què significa "agent central del conte". La dificultat del vocabulari pot amagar el que ha comprès.|L’expressió "personatge principal" permet aprofitar el vocabulari treballat a classe i centrar-se en qui fa l’acció del conte.|Crea una lectura interactiva per a primària. Escriu els enunciats amb el vocabulari que fem servir a classe i afegeix una definició al costat dels termes nous.
 47|2|Evitar les quadrícules darrere del text|Els dibuixos i els canvis de color darrere de les lletres poden dificultar el seguiment d’una línia. Un fons llis facilita la lectura continuada.|Les línies sota les lletres dificulten seguir la pregunta. En rellegir-la, és fàcil perdre la relació entre els animals de la cadena alimentària.|El fons llis facilita seguir la frase fins al final i distingir quin animal s’alimenta de l’altre.|Maqueta una pàgina de ciències amb una pregunta de comprensió. Deixa un fons llis sota el text i reserva la quadrícula per als gràfics que la necessitin.
 48|4|Mostrar les opcions sense animacions d’entrada|Quan la pregunta ja es pot llegir, les opcions també haurien d’estar disponibles. Una animació que obliga a esperar interromp el ritme de treball.|Si les opcions apareixen d’una en una, l’alumnat pot triar abans d’haver vist la resposta que considera correcta.|Veure totes les opcions des del principi permet comparar-les abans de decidir, sense haver d’esperar que acabi l’animació.|Crea un qüestionari web. Mostra totes les opcions alhora i permet triar-ne una des del primer moment, sense esperar que s’acabi una animació.
 49|3|Numerar només els passos que cal fer en ordre|Els números indiquen que cal seguir un ordre. Les vinyetes són més adequades quan els elements es poden consultar o triar lliurement.|La numeració pot fer pensar que l’ordre forma part de la tasca. L’alumnat podria buscar primer el llapis encara que ja tingui el regle a la mà.|Les vinyetes permeten repassar el material a mesura que es troba. Així és més fàcil identificar què falta per preparar.|Crea una pàgina de taller amb una llista de materials que es puguin marcar en qualsevol ordre. Utilitza vinyetes per als materials i numera només els passos del procediment.
 4A|2|Ajustar les cantonades de la imatge al marc|El marge entre una imatge i el marc ha de mantenir la mateixa amplada als costats i a les cantonades. Si el marc és arrodonit, la corba interior ha de ser més petita que l’exterior.|Quan el marge s’estreny a les cantonades, pot semblar que la fotografia està mal retallada. El marc crida l’atenció sobre la vora.|Amb un marge regular, les cantonades deixen de cridar l’atenció i és més fàcil fixar-se en els detalls del paisatge.|Dissenya una galeria web de fotografies. Si una targeta té un radi de 20 píxels i un marge interior de 10, aplica un radi de 10 píxels a la fotografia. Mantén aquesta diferència quan canviï la mida de la targeta.
-51|3|Destacar la idea principal|La mida i la posició orienten la primera mirada. Si la informació de suport destaca tant com la pregunta o el dibuix principal, costa saber per on començar.|Si la durada destaca tant com l’explicació, l’alumnat pot fixar-se en el temps disponible abans de localitzar la informació sobre l’eclipsi.|L’esquema permet veure quin astre queda al mig. L’alumnat pot deduir la resposta sense haver de reconstruir mentalment les posicions.|Crea una pàgina web amb un esquema central que permeti resoldre l’exercici. Dona més espai a l’esquema que a les dades secundàries, com ara la durada de l’activitat.
+51|3|Destacar la idea principal|La mida i la posició orienten la primera mirada. Si la informació de suport destaca tant com la pregunta o el dibuix principal, costa saber per on començar.|La xifra dels minuts destaca més que els noms dels astres. L’alumnat pot fixar-se en la durada de l’activitat mentre li costa distingir els detalls de l’eclipsi.|Amb l’esquema ampliat i la durada en segon terme, és més fàcil distingir la Lluna i seguir el recorregut de l’ombra fins a la Terra.|Crea una pàgina web amb un esquema central que permeti resoldre l’exercici. Dona més espai a l’esquema que a les dades secundàries, com ara la durada de l’activitat.
 52|2|Triar els colors segons el contingut del web|Una paleta beix aplicada per defecte a qualsevol recurs pot amagar diferències importants. En una simulació, el color pot representar una propietat del fenomen, com la quantitat de llum.|La plantilla beix dona el mateix to a totes les fondàries. L’alumnat ha de llegir les etiquetes per saber si la sonda ha canviat de zona.|Els canvis de to marquen els límits i les etiquetes donen nom a cada zona. L’alumnat pot situar la sonda a la fondària demanada.|Crea una simulació web amb una sonda que es pugui moure. Representa la disminució de llum amb tons blaus cada vegada més foscos i identifica cada zona amb text.
 53|4|Compartir els filtres sense exposar dades personals|Un enllaç que conserva els filtres permet que tot el grup consulti les mateixes dades. L’adreça compartida ha de deixar fora els noms i les respostes personals.|Si l’enllaç perd el filtre, cada alumne pot acabar consultant un conjunt d’animals diferent. Després costa comparar les respostes del grup.|Quan l’enllaç conserva l’hàbitat, tothom parteix de la mateixa selecció i pot contrastar els resultats sense repetir la cerca.|Crea un cercador web de recursos. Desa els filtres a l’adreça de la pàgina perquè en obrir l’enllaç en un altre navegador es recuperi la mateixa selecció. Exclou-ne les dades personals.
 54|3|Substituir els separadors de text per columnes|Separar valors amb barres verticals no garanteix que quedin alineats. En una taula web, les capçaleres indiquen què representa cada columna i faciliten comparar files.|Les barres verticals separen els valors dins de cada fila, però les durades queden desalineades. En comparar-les, l’alumnat pot saltar de fila i sumar la parada al trajecte equivocat.|Una columna per a les durades permet comparar els trajectes i seguir la fila fins a la destinació que encaixa amb l’hora d’arribada.|Crea una taula web de trajectes amb una columna per dada. Substitueix les barres verticals entre valors per cel·les amb capçaleres i permet seleccionar una ruta.
@@ -63,7 +63,7 @@ const lessonMeta = {
     "Corregir una paraula del dictat"
   ],
   "14": [
-    "BookMarked",
+    "Menu",
     "Trobar els apunts de classe"
   ],
   "15": [
@@ -83,7 +83,7 @@ const lessonMeta = {
     "Obrir un llibre des del títol"
   ],
   "19": [
-    "BookOpenText",
+    "Route",
     "Passar de pàgina en un conte"
   ],
   "21": [
@@ -103,7 +103,7 @@ const lessonMeta = {
     "Presentar un capítol de lectura"
   ],
   "25": [
-    "ArrowDownToLine",
+    "MoveVertical",
     "Llegir la taula del set"
   ],
   "26": [
@@ -127,7 +127,7 @@ const lessonMeta = {
     "Observar els cràters de la Lluna"
   ],
   "32": [
-    "Languages",
+    "Sparkles",
     "Resumir una lectura o consultar una paraula"
   ],
   "33": [
@@ -139,7 +139,7 @@ const lessonMeta = {
     "Criteris d’una rúbrica d’escriptura"
   ],
   "35": [
-    "ListCheck",
+    "Focus",
     "Seleccionar una lectura"
   ],
   "36": [
@@ -159,7 +159,7 @@ const lessonMeta = {
     "Alternar vocabulari i exercicis"
   ],
   "41": [
-    "Repeat2",
+    "LayoutTemplate",
     "Passar de la lectura a l’escriptura"
   ],
   "42": [
@@ -195,11 +195,11 @@ const lessonMeta = {
     "Preparar el material de dibuix"
   ],
   "51": [
-    "Eclipse",
+    "Eye",
     "Entendre un eclipsi solar"
   ],
   "52": [
-    "Waves",
+    "Palette",
     "Distingir les capes del mar"
   ],
   "53": [
@@ -219,15 +219,15 @@ const lessonMeta = {
     "Ajustar la llum i l’aigua d’un experiment"
   ],
   "57": [
-    "Play",
+    "ListChecks",
     "Consultar les tasques pendents"
   ],
   "58": [
-    "Sprout",
+    "Combine",
     "Mesures de dues mongeteres"
   ],
   "59": [
-    "GraduationCap",
+    "FileType",
     "Distingir les matèries d’un projecte"
   ],
   "1A": [
