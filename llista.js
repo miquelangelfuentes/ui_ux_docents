@@ -1,6 +1,6 @@
 const find=s=>document.querySelector(s)
 const groups=[...document.querySelectorAll('.groups details')]
-const inputs=[...document.querySelectorAll('.criterion select')]
+const inputs=[...document.querySelectorAll('.rating')]
 const filter=find('#filter'),copy=find('#pending'),reset=find('#restart')
 const key='aula.valoracions69'
 let legacy=new Set(),timer
@@ -12,18 +12,18 @@ function restore(){
    const previous=['P0','P1','P2','P3','P4','P5','P6','D1','D2','D3','D4','D5','D6','D7','D8','D9','DA','DB','DC']
    legacy=new Set(JSON.parse(localStorage.revisio69||'null')||previous.filter((id,i)=>JSON.parse(localStorage.revisio19||'[]')[i]))
   }
-  inputs.forEach(c=>c.value=saved?.values[c.dataset.key]||'')
+  inputs.forEach(c=>c.dataset.value=saved?.values[c.dataset.key]||'')
  }catch{}
  update()
 }
 function save(){
- const values=Object.fromEntries(inputs.map(c=>[c.dataset.key,c.value]))
+ const values=Object.fromEntries(inputs.map(c=>[c.dataset.key,c.dataset.value]))
  try{localStorage.setItem(key,JSON.stringify({values,legacy:[...legacy]}))}
  catch{find('#notice').textContent='Aquest navegador no permet desar les valoracions.'}
 }
 function update(){
- const reviewed=inputs.filter(c=>c.value).length
- const failed=inputs.filter(c=>c.value==='no').length
+ const reviewed=inputs.filter(c=>c.dataset.value).length
+ const failed=inputs.filter(c=>c.dataset.value==='no').length
  find('progress').value=reviewed
  find('#total').textContent=reviewed+' de '+inputs.length+' criteris valorats'
  find('#count').textContent=failed===1?'1 criteri per corregir':failed+' criteris per corregir'
@@ -35,31 +35,34 @@ function update(){
  clearTimeout(timer)
  copy.lastChild.textContent='Copieu els pendents per a la IA'
  for(const block of groups){
-  const boxes=[...block.querySelectorAll('select')]
-  block.querySelector('summary span').textContent=boxes.filter(c=>c.value).length+' / '+boxes.length
-  block.hidden=filter.value!=='all'&&!boxes.some(c=>c.value===filter.value)
+  const boxes=[...block.querySelectorAll('.rating')]
+  block.querySelector('summary span').textContent=boxes.filter(c=>c.dataset.value).length+' / '+boxes.length
+  block.hidden=filter.value!=='all'&&!boxes.some(c=>c.dataset.value===filter.value)
   boxes.forEach(c=>{
-   c.dataset.state=c.value
-   c.closest('.criterion').hidden=filter.value!=='all'&&filter.value!==c.value
+   for(const button of c.children)button.setAttribute('aria-pressed',String(button.value===c.dataset.value))
+   c.closest('.criterion').hidden=filter.value!=='all'&&filter.value!==c.dataset.value
    c.previousElementSibling.querySelector('small').hidden=!legacy.has(c.dataset.key)
   })
  }
  find('#done').hidden=groups.some(g=>!g.hidden)
 }
-inputs.forEach((c,i)=>c.onchange=()=>{
+inputs.forEach((c,i)=>c.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ c.dataset.value=c.dataset.value===b.value?'':b.value
  legacy.delete(c.dataset.key)
  save()
  update()
  if(c.closest('.criterion').hidden){
   const visible=x=>!x.closest('.criterion').hidden&&x.closest('details').open
   const next=inputs.slice(i+1).find(visible)||inputs.find(visible)||filter
-  next.focus()
+  if(next===filter)filter.focus();else next.querySelector("button").focus()
  }
 })
 filter.onchange=()=>{update();if(filter.value!=='all')groups.forEach(g=>g.open=!g.hidden)}
 reset.onclick=()=>{
  if(!confirm('Voleu esborrar les valoracions i començar una altra revisió?'))return
- inputs.forEach(c=>c.value='')
+ inputs.forEach(c=>c.dataset.value='')
  legacy.clear()
  filter.value='all'
  save()
@@ -69,7 +72,7 @@ reset.onclick=()=>{
 }
 copy.onclick=async()=>{
  const parts=groups.map(g=>{
-  const rows=[...g.querySelectorAll('select')].filter(c=>c.value==='no').map(c=>'- '+c.previousElementSibling.querySelector('p').textContent)
+  const rows=[...g.querySelectorAll('.rating')].filter(c=>c.dataset.value==='no').map(c=>'- '+c.previousElementSibling.querySelector('p').textContent)
   return rows.length?g.querySelector('summary').childNodes[1].textContent+'\n'+rows.join('\n'):''
  }).filter(Boolean)
  if(!parts.length)return
