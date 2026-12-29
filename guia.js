@@ -108,29 +108,6 @@ function samples(){
  document.querySelectorAll('#pair .mock').forEach((m,i)=>practice(m,current,!!i))
  watchExamples()
 }
-const contextIA={course:'',subject:'',goal:''}
-function preparePrompt(id,template){
- const box=$('promptOptions')
- const controls=[...box.querySelectorAll('input,select')]
- function compose(){
-  const {course,subject,goal}=contextIA
-  const lines=[template.replace('{curs}',course||tasks[id][0])]
-  if(subject.trim())lines.push('El tema que treballarem és "'+subject.trim()+'".')
-  if(goal.trim())lines.push('L’objectiu d’aprenentatge és "'+goal.trim()+'".')
-  lines.push(subject.trim()?'Escriviu el material en català.':'Escriviu el material en català. Si falta el tema, demaneu-me’l abans de començar.')
-  $('request').textContent=lines.join(' ')
- }
- for(const field of controls){
-  field.value=contextIA[field.name]
-  field.oninput=()=>{contextIA[field.name]=field.value;compose()}
- }
- $('resetPrompt').onclick=()=>{
-  for(const field of controls)contextIA[field.name]=field.value=''
-  compose()
-  controls[0].focus()
- }
- compose()
-}
 function show(){
  listBox.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===current))
  const active=listBox.querySelector('[aria-current=true]')
@@ -144,13 +121,7 @@ function show(){
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
- <section class="prompt"><div><h2>Indicació per a la IA</h2><details id="promptOptions"><summary>Personalitzeu el curs, el tema i l’objectiu</summary>
- <div class="promptFields">
- <label>Curs<select name="course"><option value="">Curs proposat (${tasks[id][0]})</option>${['1r','2n','3r','4t','5è','6è'].map(year=>'<option>'+year+' de primària</option>').join('')}</select></label>
- <label>Tema<input name="subject" maxlength="160" autocomplete="off"></label>
- <label>Objectiu d’aprenentatge<input name="goal" maxlength="320" autocomplete="off"></label>
- </div><button id="resetPrompt">Restabliu la proposta inicial</button>
- </details><p id="request"></p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
+ <section class="prompt"></section>
  <div id="status" role="status"></div>
 
  <details class="tryDesign"><summary>Proveu el consell en una activitat de primària</summary>
@@ -163,7 +134,7 @@ function show(){
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
- preparePrompt(id,template)
+ indicacionsIA.mount(reader.querySelector('.prompt'),tasks[id][0],template)
  samples()
 
  updateSave()
@@ -171,13 +142,6 @@ function show(){
  if(saved.has(id))saved.delete(id);else saved.add(id)
  try{localStorage.aula=JSON.stringify([...saved])}catch{$('status').textContent='El navegador només conservarà els desats durant aquesta sessió.'}
  if(only){current=null;reload();$('saved').focus()}else updateSave()
- }
- $('copy').onclick=async e=>{
- const b=e.currentTarget,txt=$('request')
- try{await navigator.clipboard.writeText(txt.textContent)}
- catch{getSelection().selectAllChildren(txt);if(!document.execCommand('copy')){$('status').textContent='Copieu el text seleccionat amb el menú del dispositiu.';return}getSelection().removeAllRanges()}
- b.innerHTML=icon('Check')+'Copiat'
- setTimeout(()=>b.innerHTML=icon('Copy')+'Copieu',2000)
  }
  $('again').onclick=()=>{samples();$('status').textContent=''}
 }
