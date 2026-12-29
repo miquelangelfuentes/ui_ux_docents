@@ -32,23 +32,8 @@ if(byId('exercise')){
  form.onsubmit=e=>{e.preventDefault();checked=true;showExercise()}
  showExercise()
 }
-const checks=[...document.querySelectorAll('.checklist input')]
-if(checks.length){
- try{
-  const values=JSON.parse(localStorage.revisio19||'[]')
-  checks.forEach((c,i)=>c.checked=c.checked||values[i]===true)
- }catch{}
- function updateChecks(){
-  try{localStorage.revisio19=JSON.stringify(checks.map(c=>c.checked))}catch{}
-  const count=checks.filter(c=>c.checked).length
-  document.querySelector('progress').value=count
-  byId('total').textContent=count+' de '+checks.length+' aspectes revisats'
-  byId('pending').disabled=count===checks.length
- }
- checks.forEach(c=>{c.onchange=updateChecks;c.disabled=false})
- byId('restart').onclick=()=>{checks.forEach(c=>c.checked=false);updateChecks()}
- updateChecks()
- const links=[...document.querySelectorAll('.lab nav a')]
+if(document.querySelector('.lab nav')){
+ const links=[...document.querySelectorAll('.lab nav a[href^="#"]')]
  function follow(){
   const id=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=110).pop()||links[0]
   links.forEach(a=>a.setAttribute('aria-current',a===id?'location':'false'))
@@ -57,7 +42,7 @@ if(checks.length){
  follow()
 }
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
- const text=b.id==='pending'?'Reviseu aquest material segons els criteris següents i proposeu una millora per a cada punt pendent.\n'+checks.filter(c=>!c.checked).map(c=>'- '+c.parentElement.textContent).join('\n'):b.previousElementSibling.innerText
+ const text=b.previousElementSibling.innerText
  try{await navigator.clipboard.writeText(text)}
  catch{
   const area=document.createElement('textarea')
@@ -71,5 +56,5 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
  const original=b.innerHTML
  b.textContent='Copiat'
  b.disabled=true
- setTimeout(()=>{b.innerHTML=original;b.disabled=!!checks.length&&checks.every(c=>c.checked)},1600)
+ setTimeout(()=>{b.innerHTML=original;b.disabled=false},1600)
 })

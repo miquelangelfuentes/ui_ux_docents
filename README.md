@@ -30,3 +30,5 @@ Les mostres són a `exemples.js`. La navegació i els controls es gestionen a `g
 ## Disseny i activitats
 
 Les cinc categories donen accés a un índex amb una icona i un cas d’aula per a cada consell. La correspondència és a `lessonMeta` dins de `consells.js`. Les guies superposades i els diagrames es generen a `grafics.js`. Les activitats de la introducció i els set principis del taller es gestionen a `taller.js`. Els estils compartits són a `estil.css` i `aula.css`.
+
+La [llista de comprovació](llista.html) agrupa els 62 consells i els 7 principis. Les marques es desen al navegador amb els identificadors de les fitxes.

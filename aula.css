@@ -123,12 +123,8 @@
 .answerRow{justify-content:center}.answerRow button{margin:0;padding:9px 22px}
 #board6 [role=status]{margin-top:12px}
 .experiment details{margin-top:15px}
-#revisio{margin-top:0}
-#revisio label{border-bottom:1px solid var(--line);gap:12px;padding:12px 4px;cursor:pointer}
-#revisio label:has(:checked){color:#086a4d}
 .meter{justify-content:space-between;font-size:15px}
 progress{flex:1;accent-color:var(--blue)}
-#revisio .labControls{justify-content:flex-start}
 .references{font-size:15px}
 .references h2{margin-bottom:16px}
 @media(max-width:980px){
@@ -204,9 +200,3 @@ progress{flex:1;accent-color:var(--blue)}
 }
 
 @media(max-width:600px){#board0 .answerRow{display:grid;grid-template-columns:repeat(2,1fr)}#board0 .answerRow button{justify-content:center;width:100%}}
-#revisio .reviewItem{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px}
-#revisio .reviewItem label{border:none;flex:1}
-#revisio .reviewItem a{font-size:14px;text-underline-offset:3px}
-#revisio input{flex-shrink:0}
-#revisio h3{margin:24px 0 10px}
-#revisio .meter{margin-top:24px}
