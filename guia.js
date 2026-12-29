@@ -12,6 +12,7 @@ const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
 const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
+const descriptions=['','Enunciats, instruccions i missatges que orienten l’alumnat.','Colors, tipografia, icones i fotografies amb una funció clara.','Distribució del contingut i agrupació dels elements de la fitxa.','Botons, pistes i controls per treballar amb materials digitals.','Dates, mesures i taules fàcils de llegir i comparar.']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
 lessons.sort((a,b)=>a[1]-b[1])
 let saved=new Set(),only=false,current,items=[],alt=false
@@ -20,6 +21,7 @@ document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterb
 topic.innerHTML=topics.map(t=>'<option>'+t+'</option>').join('')
 $('about').onclick=()=>document.querySelector('dialog').showModal()
 function menuState(open){
+ if(open&&document.body.classList.contains('catalog'))return
  document.body.classList.toggle('show',open)
  $('open').setAttribute('aria-expanded',open)
  $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanqueu':'Índex')
@@ -42,29 +44,40 @@ function restore(){
  topic.selectedIndex=Math.max(0,topics.indexOf(p.get('tema')))
  only=p.has('desats')
  current=p.get('consell')
+ if(current&&!topic.selectedIndex&&!q.value&&!only)topic.selectedIndex=Number(lessons.find(x=>x[0]===current)?.[1]||0)
+ menuState(false)
  reload()
 }
-function reload(){
+function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
  items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t]].join(' ')).includes(w)))
- if(!items.some(x=>x[0]===current))current=items[0]?.[0]
+ if(!items.some(x=>x[0]===current))current=null
+ const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
+ document.body.classList.toggle('catalog',!current)
+ document.body.classList.toggle('categories',home)
+ $('catalogTitle').textContent=home?'Consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
+ $('backTopics').hidden=home
+ topic.hidden=home
  $('saved').setAttribute('aria-pressed',only)
- listBox.innerHTML=topics.map((topic,i)=>{
+ listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
+  const i=k+1,count=lessons.filter(x=>+x[1]===i).length
+  return '<button data-category="'+i+'">'+icon(category[i])+'<span><strong>'+name+'</strong><span>'+descriptions[i]+'</span></span><small>'+count+' consells</small>'+icon("ChevronRight")+'</button>'
+ }).join(""):topics.map((topic,i)=>{
   const group=items.filter(x=>+x[1]===i)
   if(!group.length)return ''
-  return '<h2>'+icon(category[i])+topic+'</h2>'+group.map(([id,t,name])=>'<button data-id="'+id+'">'+name+'</button>').join('')
+  return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>'<button data-id="'+id+'">'+name+'</button>').join('')
  }).join('')||empty()
- show()
- address()
+ if(current)show()
+ else{reader.innerHTML='';document.title=$('catalogTitle').textContent+' – Disseny d’aula'}
+ address(push)
 }
 function empty(){
- return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Premeu «Deseu» al consell que vulgueu recuperar més endavant.':'Proveu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Mostreu tots els consells</button></div>'
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Premeu "Deseu" al consell que vulgueu recuperar més endavant.':'Proveu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Torneu a les categories</button></div>'
 }
 function choose(id){
  current=id
  menuState(false)
- show()
- address(true)
+ reload(true)
  reader.querySelector('h1')?.focus({preventScroll:true})
  window.scrollTo(0,0)
 }
@@ -106,7 +119,7 @@ function show(){
  $('save').onclick=()=>{
  if(saved.has(id))saved.delete(id);else saved.add(id)
  try{localStorage.aula=JSON.stringify([...saved])}catch{$('status').textContent='El navegador només conservarà els desats durant aquesta sessió.'}
- if(only)reload();else updateSave()
+ if(only){current=null;reload()}else updateSave()
  }
  $('copy').onclick=async e=>{
  const b=e.currentTarget,txt=$('request')
@@ -121,8 +134,15 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  if(b.dataset.id)choose(b.dataset.id)
- if(b.hasAttribute('data-reset')){q.value='';topic.selectedIndex=0;only=false;reload()}
- if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Heu obert «'+books[b.dataset.read]+'».'
+ if(b.dataset.category){
+  topic.selectedIndex=+b.dataset.category
+  current=null
+  reload(true)
+  $('catalogTitle').focus()
+  window.scrollTo(0,0)
+ }
+ if(b.hasAttribute('data-reset')||b.id==='backTopics'){q.value='';topic.selectedIndex=0;only=false;current=null;menuState(false);reload(true);$('catalogTitle').focus();window.scrollTo(0,0)}
+ if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Heu obert "'+books[b.dataset.read]+'".'
  if(b.getAttribute('role')==='switch'){
  const on=b.getAttribute('aria-checked')!=='true'
  b.setAttribute('aria-checked',on)
@@ -144,7 +164,8 @@ reader.onchange=e=>{
  m.querySelectorAll('.row').forEach(r=>r.hidden=!!v&&!r.textContent.includes(v))
  if(m.closest('.good'))m.querySelector('.url span').textContent='materials.example/'+(v?'?habitat='+v:'')
 }
-q.oninput=topic.onchange=()=>{current=null;reload()}
-$('saved').onclick=()=>{only=!only;reload()}
+q.oninput=()=>{current=null;menuState(false);reload()}
+topic.onchange=()=>{current=null;menuState(false);reload(true)}
+$('saved').onclick=()=>{only=!only;current=null;menuState(false);reload(true)}
 window.onpopstate=restore
 restore()

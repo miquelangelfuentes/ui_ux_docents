@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>UI i UX per a docents – Disseny d’aula</title>
 <link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estil.css?v=8">
+<link rel="stylesheet" href="estil.css?v=9">
 </head>
 <body>
 <header>
@@ -22,10 +22,10 @@
 <div class="opening"><div>
 <h2>La interfície d’usuari (UI)</h2>
 <p>UI ve de l’anglès <i lang="en">user interface</i>. És el conjunt d’elements amb què una persona es comunica amb un sistema. En aquesta fitxa digital, l’alumne veu una barra, tria una fracció i prem un botó. La forma i la posició de cada element són decisions de disseny.</p>
-<a href="https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari">Viquipèdia, «Interfície d’usuari»</a>
+<a href="https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari">Viquipèdia, "Interfície d’usuari"</a>
 <h2>L’experiència d’usuari (UX)</h2>
 <p>UX ve de l’anglès <i lang="en">user experience</i>. És el que la persona percep i aprèn quan fa servir un recurs, tant pel camí que segueix com pel resultat que obté. Sap què ha de fer? Si s’equivoca, la resposta que rep l’ajuda a tornar-ho a provar?</p>
-<a href="https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari">TERMCAT, «Experiència d’usuari»</a></div>
+<a href="https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari">TERMCAT, "Experiència d’usuari"</a></div>
 <div class="try"><form id="exercise"><fieldset><legend>Quina fracció està pintada de blau?</legend>
 <svg class="frac" viewBox="0 0 320 66" role="img" aria-label="2 parts pintades de 4 parts iguals"><rect x="1" y="1" width="78" height="64" rx="3" fill="#305adb"/><rect x="81" y="1" width="78" height="64" rx="3" fill="#305adb"/><rect x="161" y="1" width="78" height="64" rx="3" fill="#d1d9e8"/><rect x="241" y="1" width="78" height="64" rx="3" fill="#d1d9e8"/></svg>
 <div class="choices"><label><input type="radio" name="value" value="1/4">1/4</label><label><input type="radio" name="value" value="2/4">2/4</label><label><input type="radio" name="value" value="3/4">3/4</label></div>
@@ -37,11 +37,11 @@
 <p>En paper també podeu aplicar aquest criteri. Imprimiu la fitxa i mireu si la pregunta, el dibuix i l’espai de resposta queden junts. En una presentació, comproveu des del fons de l’aula si es distingeixen les parts de la barra.</p>
 <h2>Com reviseu una proposta de la IA?</h2>
 <p>Demaneu a un alumne que faci la primera activitat sense donar-li pistes. Observeu on s’atura i pregunteu-li què esperava que passés. Canvieu un sol element i torneu-ho a provar. Si ara pot continuar, ja sabeu què l’entrebancava.</p></section>
-<div class="routes"><a class="primary" href="consells.html">Consulteu els 50 consells</a><a href="bones-practiques.html">Bones pràctiques per combinar text i imatges</a></div>
+<div class="routes"><a class="primary" href="consells.html">Exploreu els consells per categories</a><a href="bones-practiques.html">Bones pràctiques per combinar text i imatges</a></div>
 <script>
 
 const ex=document.getElementById('exercise'),out=document.getElementById('feedback')
-ex.onchange=()=>out.textContent='Premeu «Comproveu la resposta».'
+ex.onchange=()=>out.textContent='Premeu "Comproveu la resposta".'
 ex.onsubmit=e=>{
  e.preventDefault()
  const v=new FormData(ex).get('value')

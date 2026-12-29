@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Consells – Disseny d’aula</title>
 <link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estil.css?v=8">
+<link rel="stylesheet" href="estil.css?v=9">
 </head>
 <body>
 <header>
@@ -20,9 +20,11 @@
 </header>
 <div id="layout">
 <aside id="index" aria-label="Índex de consells">
+<h1 id="catalogTitle" tabindex="-1">Consells per categories</h1>
+<button id="backTopics" data-icon="ChevronLeft">Totes les categories</button>
 <div class="filters">
 <label data-icon="Search"><input id="q" type="search" placeholder="Cerca de consells" aria-label="Cerca de consells"></label>
-<div class="bar"><select id="topic" aria-label="Filtreu per tema"></select><button id="saved" data-icon="Bookmark" aria-label="Mostreu només els desats" title="Només els desats">Desats</button></div>
+<div class="bar"><select id="topic" aria-label="Filtreu per categoria"></select><button id="saved" data-icon="Bookmark" aria-label="Mostreu només els desats" title="Només els desats">Desats</button></div>
 </div>
 <nav id="list" aria-label="Consells"></nav>
 </aside>
@@ -32,11 +34,11 @@
 <form method="dialog"><button aria-label="Tanqueu" data-icon="X"></button></form>
 <h2 id="info">Sobre la guia</h2>
 
-<p>Trieu un dels 50 consells, compareu les dues versions i copieu la indicació al xat on prepareu el material. Proveu el resultat amb l’alumnat. Les mostres són il·lustratives. Quan es pugui provar una interacció, el text us indicarà com fer-ho.</p>
-<p>Podeu desar els consells en aquest navegador. L’enllaç de la pàgina conserva la cerca, el tema i el consell obert.</p>
+<p>Trieu una categoria i obriu un dels 50 consells. Després, compareu les dues versions i copieu la indicació al xat on prepareu el material. Proveu el resultat amb l’alumnat. Les mostres són il·lustratives. Quan es pugui provar una interacció, el text us indicarà com fer-ho.</p>
+<p>Podeu desar els consells en aquest navegador. L’enllaç de la pàgina conserva la cerca, la categoria i el consell obert.</p>
 <h3>Fonts</h3>
 <p>Adaptació educativa de <cite>How to unslop your UI</cite>, parts 1–5, de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech) a X</a>. Cada consell indica la part i el número originals. Els exemples d’aula i les indicacions per a la IA són propis.</p>
 <p>Icones de <a href="LICENSE-Lucide.txt">Lucide</a> i tipografia <a href="OFL.txt">Manrope</a>.</p>
 </dialog>
-<script src="icones.js?v=8"></script><script src="consells.js?v=8"></script><script src="exemples.js?v=8"></script><script src="guia.js?v=8"></script>
+<script src="icones.js?v=9"></script><script src="consells.js?v=9"></script><script src="exemples.js?v=9"></script><script src="guia.js?v=9"></script>
 </body></html>
