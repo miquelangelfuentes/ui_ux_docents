@@ -65,3 +65,8 @@ body:has(#editor[open]){overflow:hidden}
 #reader .fixedLabel+.fixedLabel{margin-top:12px}
 #reader .controls .art{max-width:320px}
 @media(min-width:851px) and (max-width:1050px){#reader #adapt{flex-direction:column;align-items:start}}
+
+#restoreSheet{width:100%;margin-bottom:10px;padding:10px;background:white;color:#243b68;border:1px solid #8798b6;border-radius:8px;font:inherit;cursor:pointer}
+#restoreSheet:disabled{cursor:default}
+#restoreSheet:hover:enabled{background:#edf3ff}
+#draftState{min-height:3.2em}

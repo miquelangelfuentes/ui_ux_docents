@@ -430,6 +430,15 @@ function bars(names,values,max,unit,direct=true){
  values.map((v,i)=>{const y=i*44+15,w=v/max*236
  return '<text x="0" y="'+(y+21)+'">'+names[i]+'</text><rect x="88" y="'+y+'" width="'+w+'" height="30" fill="#2851c4"/>'+(direct?'<text x="'+(80+w)+'" y="'+(y+21)+'" fill="white" text-anchor="end" font-weight="800">'+v+'</text>':'')}).join(''))
 }
+const prefix='ui-ux-docents:fitxa:v1:'
+const temporary=new Map()
+function readDraft(id){
+ if(temporary.has(id))return temporary.get(id)
+ try{
+  const data=JSON.parse(localStorage.getItem(prefix+id))
+  if(Array.isArray(data)&&data.length===3&&data.every(v=>typeof v==='string'))return data
+ }catch{}
+}
 const library=lookup('#library')
 const question=()=>lookup('#wording').checked?'Quants llibres més es van prestar dimarts que dilluns?':'Quina diferència hi ha entre els préstecs?'
 const loans=direct=>bars(['Dilluns','Dimarts','Dimecres'],[12,20,16],24,'Llibres prestats',direct)
@@ -451,7 +460,15 @@ if(library){
   lookup('#experience').textContent=ux
   if(change==='wording')feedback.textContent=''
  }
- lookup('#settings').onchange=e=>refresh(e.target.id)
+ const controls=['wording','values','help'].map(id=>lookup('#'+id))
+ try{
+  const settings=JSON.parse(localStorage.getItem(prefix+'settings'))
+  if(Array.isArray(settings)&&settings.length===3&&settings.every(v=>typeof v==='boolean'))controls.forEach((c,i)=>c.checked=settings[i])
+ }catch{}
+ lookup('#settings').onchange=e=>{
+  refresh(e.target.id)
+  try{localStorage.setItem(prefix+'settings',JSON.stringify(controls.map(c=>c.checked)))}catch{}
+ }
  answer.oninput=()=>feedback.textContent=''
  library.onsubmit=e=>{
   e.preventDefault()
@@ -496,16 +513,17 @@ editor.innerHTML=`<div class="editTop"><h2 id="editorTitle">Adapteu la fitxa</h2
 <label>Títol<input id="subject" maxlength="130"></label>
 <label>Informació per a l’alumnat<textarea id="infoText" rows="4"></textarea></label>
 <label>Consigna<textarea id="instruction" rows="4"></textarea></label>
-<p>Els canvis es conserven mentre tingueu oberta aquesta pàgina.</p>
+<p id="draftState" role="status"></p>
+<button type="button" id="restoreSheet">Restaureu la fitxa original</button>
 <button class="primary" id="printSheet">Imprimiu o deseu en PDF</button></div>
 <div class="paper"><h2></h2><p class="sourceText"></p><div class="resource"></div><p class="direction"></p><div class="space" aria-hidden="true"></div></div></div>`
 document.body.append(editor)
-const drafts=new Map()
+
 function teacherRequest(id){
  const request=lookup('#request')
  if(!request||typeof lessons==='undefined')return
  const [name,objective,source,task]=materials[id]
- const [title,info,question]=drafts.get(id)||[name,source,task]
+ const [title,info,question]=readDraft(id)||[name,source,task]
  const guideline=lessons.find(l=>l[0]===id)[6]
  const asset=lookup('.good .plot, .good img, .good .art')||['38','44','54','33'].includes(id)
  request.textContent='Prepareu una activitat per al grup de '+tasks[id][0]+' amb el títol "'+title+'". Vull que l’alumnat aprengui a '+objective+'.\n\n'+info+'\n\nConsigna per a l’alumnat\n'+question+'\n\n'+guideline+(asset?' Feu servir les dades o la imatge de la fitxa. Si us falta algun element, demaneu-me’l.':'')
@@ -520,7 +538,43 @@ function preview(){
  paper.querySelector('.direction').textContent=task
  lookup('#printSheet').disabled=!name.trim()||!task.trim()
 }
-editor.oninput=()=>{drafts.set(editingId,fields.map(el=>el.value));preview()}
+const restore=lookup('#restoreSheet')
+const state=lookup('#draftState')
+let original
+function status(message){
+ if(state.textContent!==message)state.textContent=message
+}
+function fill(values){
+ fields.forEach((f,i)=>f.value=values[i])
+ preview()
+}
+editor.oninput=()=>{
+ const values=fields.map(el=>el.value)
+ preview()
+ restore.disabled=false
+ try{
+  localStorage.setItem(prefix+editingId,JSON.stringify(values))
+  temporary.delete(editingId)
+  status('Esborrany desat en aquest navegador.')
+ }catch{
+  temporary.set(editingId,values)
+  status('No s’ha pogut desar l’esborrany. Si sortiu de la pàgina, perdreu els canvis.')
+ }
+}
+restore.onclick=()=>{
+ if(!confirm('Voleu recuperar el text original? S’esborraran els canvis d’aquesta fitxa.'))return
+ try{
+  localStorage.removeItem(prefix+editingId)
+  temporary.delete(editingId)
+  restore.disabled=true
+  status('Heu recuperat la fitxa original.')
+ }catch{
+  temporary.set(editingId,null)
+  status('S’ha recuperat el text original, però l’esborrany pot tornar a aparèixer quan obriu la pàgina.')
+ }
+ fill(original)
+ fields[0].focus()
+}
 editor.onclose=()=>{if(typeof current!=='undefined'&&editingId===current)teacherRequest(current)}
 lookup('#leave').onclick=()=>editor.close()
 lookup('#printSheet').onclick=()=>{
@@ -531,10 +585,13 @@ lookup('#printSheet').onclick=()=>{
 }
 function openSheet(id){
  const [name,objective,source,task]=materials[id]
- editingId=id==='intro'?id+question():id
+ editingId=id==='intro'?id+(lookup('#wording').checked?'-precise':'-open'):id
  lookup('#goal').textContent='L’objectiu és '+objective+'.'
- const values=drafts.get(editingId)||[name,source,id==='intro'?question():task]
- fields.forEach((f,i)=>f.value=values[i])
+ original=[name,source,id==='intro'?question():task]
+ const saved=readDraft(editingId)
+ fill(saved||original)
+ restore.disabled=!saved
+ status(temporary.has(editingId)?'Els canvis només es conserven en aquesta pàgina.':saved?'Heu recuperat l’esborrany desat en aquest navegador.':'Els canvis es desaran automàticament en aquest navegador.')
  paper.querySelector('.resource').innerHTML=illustration(id)
  paper.querySelector('.sourceText').lang=['32','41','P3'].includes(id)?'en':'ca'
  preview()

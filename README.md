@@ -35,6 +35,6 @@ La [llista de comprovació](llista.html) agrupa els 62 consells i els 7 principi
 
 ## Com preparar una fitxa
 
-A la introducció, a cada consell i a cada principi podeu adaptar el títol, les dades i la consigna. La vista prèvia mostra el material per a l’alumnat. Imprimiu-lo o deseu-lo en PDF abans de tornar a carregar la pàgina o de sortir-ne. Els esborranys només es mantenen mentre la pàgina és oberta.
+A la introducció, a cada consell i a cada principi podeu adaptar el títol, les dades i la consigna. La vista prèvia mostra el material per a l’alumnat. Els canvis es desen automàticament al navegador, per separat per a cada fitxa. A la introducció, cada versió de la pregunta té el seu esborrany. Per recuperar el text inicial, trieu "Restaureu la fitxa original" i confirmeu-ho. Si esborreu les dades del lloc, perdreu els esborranys. Podeu desar una còpia en PDF.
 
 Consulteu la [revisió dels 69 criteris](AUDITORIA.md).
