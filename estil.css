@@ -52,7 +52,7 @@ figure p{color:var(--sub);font-size:15px}
 .prompt{background:#edf2ff;align-items:flex-start;gap:26px;padding:22px 24px;border-radius:14px}
 h2{font-size:19px;letter-spacing:-.5px;font-weight:800;line-height:1.35}
 .prompt p{margin-top:7px;color:#34405b}
-.primary{background:var(--blue);color:white;justify-content:center;min-width:107px;padding:10px 15px}
+.primary{background:var(--blue);color:white;justify-content:center;min-width:111px;padding:10px 15px}
 .primary:hover{background:#173999}
 footer{margin-top:26px;border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--sub);flex-wrap:wrap}
 footer button{color:var(--ink)}
@@ -171,14 +171,17 @@ h1{font-size:30px}#save{font-size:0;gap:0;min-width:40px}.top{align-items:flex-s
 }
 
 .credit{font-size:14px;color:var(--sub);margin:0 0 20px}
-.pages,.routes,.choices{display:flex;align-items:center;gap:24px}
-.pages{margin-left:auto;height:100%}
-.pages a,.routes a{font-size:15px;text-decoration:none;font-weight:700}
-.pages a{display:flex;align-items:center;height:100%;border-bottom:3px solid transparent;padding-top:3px}
-.pages [aria-current],.pages a:hover{color:var(--blue);border-color:var(--blue)}
+.routes,.choices{display:flex;align-items:center;gap:24px}
+.pages{display:flex;gap:12px;align-items:center;margin-left:auto}
+.pages a,.routes a{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;min-height:44px;border:1px solid #cbd4e4;border-radius:10px;font-size:15px;line-height:1.35;text-decoration:none;font-weight:700}
+.pages a:hover,.routes a:not(.primary):hover{background:#edf2ff;border-color:#7893de}
+.pages a[aria-current]{background:var(--blue);color:white;border-color:var(--blue)}
+.pages a[aria-current]:hover{background:#173999}
 #about{margin-left:0}
+.routes .primary{border-color:var(--blue)}
+@media(max-width:1060px){header{gap:12px;padding-inline:16px}.pages{gap:8px}.pages a{padding:9px 11px}#about{font-size:0;gap:0}}
 .guide{overflow:visible}
-.guide article{max-width:1060px;width:90%;margin:48px auto 80px}
+.guide article{max-width:1120px;width:90%;margin:48px auto 80px}
 .guide h1{max-width:950px}
 .guide h2{font-size:24px}
 .guide p{margin:12px 0 20px;line-height:1.67}
@@ -213,17 +216,17 @@ h1{font-size:30px}#save{font-size:0;gap:0;min-width:40px}.top{align-items:flex-s
 #list button{padding:10px 12px 10px 39px}
 @media(max-width:930px){
 header{flex-wrap:wrap;height:auto;gap:0;padding-top:8px}
-.pages{order:4;flex-basis:100%;justify-content:center;height:46px}
+.pages{order:4;flex-basis:100%;justify-content:center;padding-block:10px 12px}
 .pages a{font-size:14px}
 #about{margin-left:auto}
-.show aside{height:calc(100dvh - 94px)}
+.show aside{height:calc(100dvh - 115px)}
 .guide article{margin-top:26px}
 .opening,.principle{gap:24px}
 }
 @media(max-width:740px){
 .opening,.principle{grid-template-columns:1fr}
-.pages{gap:14px;justify-content:space-between}
-.pages a{font-size:clamp(12px,3.55vw,15px)}
+.pages{gap:8px;display:grid;grid-template-columns:1fr .9fr 1.35fr}
+.pages a{font-size:clamp(12px,3.45vw,15px);padding:8px 3px;flex-direction:column;gap:4px;text-align:center;height:100%}.show aside{height:calc(100dvh - 131px)}
 .brand{min-height:40px}
 .guide h2{font-size:21px}
 .try{padding:12px}.try form{padding:16px}
@@ -232,4 +235,8 @@ header{flex-wrap:wrap;height:auto;gap:0;padding-top:8px}
 #about{font-size:0;gap:0}
 }
 
-.guide label{height:auto;border:none;background:transparent}.choices label{padding:7px;gap:4px}.choices label:has(:checked){background:#e2eafe}.guide input{margin:0}.mock hr{border:none;border-bottom:1px solid #53617a;margin:26px 0 4px}.ex12 p{margin-top:12px}.why label{font-weight:500;line-height:1.55}.ex2A .art{background:#eaf1f8}
+.guide label{height:auto;border:none;background:transparent}.choices label{padding:7px;gap:6px;border:1px solid #cbd4e4;justify-content:center;flex:1}.choices{gap:10px}.choices label:hover{background:#eef3ff}.choices label:has(:checked){background:#e2eafe}.guide input{margin:0}.mock hr{border:none;border-bottom:1px solid #53617a;margin:26px 0 4px}.ex12 p{margin-top:12px}.why label{font-weight:500;line-height:1.55}.ex2A .art{background:#eaf1f8}
+
+@media(min-width:1450px){.guide article{max-width:1240px}.guide{font-size:18px}.guide .intro{font-size:21px}}
+@media(max-width:470px){.choices label{padding:5px 2px;font-size:15px}.choices{gap:6px}.try .primary{width:100%}.routes{gap:12px}.routes a{width:100%;text-align:center}.guide input{width:16px;height:16px}.actions .btn{padding-inline:6px}.pages a{letter-spacing:-.25px}}
+@media(max-width:360px){header{padding-inline:8px}.pages{gap:5px}.pages a{font-size:11.5px}}

@@ -22,7 +22,7 @@ $('about').onclick=()=>document.querySelector('dialog').showModal()
 function menuState(open){
  document.body.classList.toggle('show',open)
  $('open').setAttribute('aria-expanded',open)
- $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanca':'Índex')
+ $('open').innerHTML=icon(open?'X':'Menu')+(open?'Tanqueu':'Índex')
  if(open){q.focus();listBox.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}
 }
 $('open').onclick=()=>menuState(!document.body.classList.contains('show'))
@@ -58,7 +58,7 @@ function reload(){
  address()
 }
 function empty(){
- return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no tens consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Prem «Desa» al consell que vulguis recuperar més endavant.':'Prova una altra paraula o treu els filtres.')+'</p><button class="primary" data-reset>Mostra tots els consells</button></div>'
+ return '<div class="empty"><h2>'+(only&&!saved.size?'Encara no teniu consells desats':'Cap consell coincideix amb la cerca')+'</h2><p>'+(only&&!saved.size?'Premeu «Deseu» al consell que vulgueu recuperar més endavant.':'Proveu una altra paraula o traieu els filtres.')+'</p><button class="primary" data-reset>Mostreu tots els consells</button></div>'
 }
 function choose(id){
  current=id
@@ -71,12 +71,12 @@ function choose(id){
 function updateSave(){
  const on=saved.has(current)
  $('save').setAttribute('aria-pressed',on)
- $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Desa')
- $('save').title=on?'Treu dels desats':'Desa el consell'
+ $('save').innerHTML=icon('Bookmark')+(on?'Desat':'Deseu')
+ $('save').title=on?'Traieu dels desats':'Deseu el consell'
 }
 function samples(){
  $('pair').innerHTML=[false,true].map(g=>`<figure class="${g?'good':'bad'}">
- <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Evita-ho'}</figcaption>
+ <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
  <div class="stage"><div class="mock ex${current}">${demo(current,g,alt)}</div></div>
  <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
 }
@@ -96,7 +96,7 @@ function show(){
  <div id="pair"></div>
  ${changes[id]?'<button id="again">'+icon('RefreshCw')+changes[id]+'</button>':''}
  ${credit(id)}
- <section class="prompt"><div><h2>Com demanar-ho a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copia</button></section>
+ <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">Cal revisar el material amb aquests criteris. ${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
  <footer><span>Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
@@ -111,9 +111,9 @@ function show(){
  $('copy').onclick=async e=>{
  const b=e.currentTarget,txt=$('request')
  try{await navigator.clipboard.writeText(txt.textContent)}
- catch{getSelection().selectAllChildren(txt);if(!document.execCommand('copy')){$('status').textContent='Copia el text seleccionat amb el menú del dispositiu.';return}getSelection().removeAllRanges()}
+ catch{getSelection().selectAllChildren(txt);if(!document.execCommand('copy')){$('status').textContent='Copieu el text seleccionat amb el menú del dispositiu.';return}getSelection().removeAllRanges()}
  b.innerHTML=icon('Check')+'Copiat'
- setTimeout(()=>b.innerHTML=icon('Copy')+'Copia',2000)
+ setTimeout(()=>b.innerHTML=icon('Copy')+'Copieu',2000)
  }
  if($('again'))$('again').onclick=()=>{alt=!alt;samples()}
 }
@@ -122,13 +122,13 @@ document.addEventListener('click',e=>{
  if(!b)return
  if(b.dataset.id)choose(b.dataset.id)
  if(b.hasAttribute('data-reset')){q.value='';topic.selectedIndex=0;only=false;reload()}
- if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Has obert «'+books[b.dataset.read]+'».'
+ if(b.dataset.read!==undefined)b.closest('.mock').querySelector('[role=status]').textContent='Heu obert «'+books[b.dataset.read]+'».'
  if(b.getAttribute('role')==='switch'){
  const on=b.getAttribute('aria-checked')!=='true'
  b.setAttribute('aria-checked',on)
  if(current==='42'){
   b.closest('.mock').querySelector('.hint').hidden=!on
-  if(b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Has activat la pista.':'Has desactivat la pista.'
+  if(b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Heu activat la pista.':'Heu desactivat la pista.'
  }
  if(current==='2A')renderMap(b.closest('.mock'))
  }

@@ -6,15 +6,19 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>UI i UX per a docents – Disseny d’aula</title>
 <link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="estil.css?v=8">
 </head>
 <body>
 <header>
 <a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Disseny d’aula</a>
-<nav class="pages" aria-label="Pàgines"><a href="index.html" aria-current="page">Introducció</a><a href="consells.html" >Consells</a><a href="bones-practiques.html" >Bones pràctiques</a></nav></header>
+<nav class="pages" aria-label="Navegació principal">
+<a href="index.html" aria-current="page"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Introducció</span></a>
+<a href="consells.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>Consells</span></a>
+<a href="bones-practiques.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Bones pràctiques</span></a>
+</nav></header>
 <main class="guide"><article>
 <h1>Què són la UI i la UX?</h1>
-<p class="intro">Imagina que prepares una activitat de fraccions amb IA. Un alumne sap quina part està pintada, però no troba com comprovar la resposta. Què canviaries del material?</p>
+<p class="intro">Imagineu que prepareu una activitat de fraccions amb IA. Un alumne sap quina part està pintada, però no troba com comprovar la resposta. Què canviaríeu del material?</p>
 <div class="opening"><div>
 <h2>La interfície d’usuari (UI)</h2>
 <p>UI ve de l’anglès <i lang="en">user interface</i>. És el conjunt d’elements amb què una persona es comunica amb un sistema. En aquesta fitxa digital, l’alumne veu una barra, tria una fracció i prem un botó. La forma i la posició de cada element són decisions de disseny.</p>
@@ -25,22 +29,22 @@
 <div class="try"><form id="exercise"><fieldset><legend>Quina fracció està pintada de blau?</legend>
 <svg class="frac" viewBox="0 0 320 66" role="img" aria-label="2 parts pintades de 4 parts iguals"><rect x="1" y="1" width="78" height="64" rx="3" fill="#305adb"/><rect x="81" y="1" width="78" height="64" rx="3" fill="#305adb"/><rect x="161" y="1" width="78" height="64" rx="3" fill="#d1d9e8"/><rect x="241" y="1" width="78" height="64" rx="3" fill="#d1d9e8"/></svg>
 <div class="choices"><label><input type="radio" name="value" value="1/4">1/4</label><label><input type="radio" name="value" value="2/4">2/4</label><label><input type="radio" name="value" value="3/4">3/4</label></div>
-<button class="primary">Comprova la resposta</button>
-<p role="status" id="feedback">Tria una fracció i comprova-la.</p>
+<button class="primary">Comproveu la resposta</button>
+<p role="status" id="feedback">Trieu una fracció per veure com funciona l’activitat.</p>
 </fieldset></form></div></div>
-<section class="why"><h2>Per què importa quan prepares materials?</h2>
+<section class="why"><h2>Per què importa quan prepareu materials?</h2>
 <p>Si l’alumne dedica l’esforç a desxifrar la fitxa, li queda menys atenció per comparar fraccions. I si el botó és ambigu, pot semblar que no sap resoldre l’exercici quan el que li costa és fer servir el recurs.</p>
-<p>En paper també pots aplicar aquest criteri. Imprimeix la fitxa i mira si la pregunta, el dibuix i l’espai de resposta queden junts. En una presentació, comprova des del fons de l’aula si es distingeixen les parts de la barra.</p>
-<h2>Com revises una proposta de la IA?</h2>
-<p>Demana a un alumne que faci la primera activitat sense donar-li pistes. Observa on s’atura i pregunta-li què esperava que passés. Canvia un sol element i torna-ho a provar. Si ara pot continuar, ja saps què l’entrebancava.</p></section>
-<div class="routes"><a class="primary" href="consells.html">Consulta els 50 consells</a><a href="bones-practiques.html">Bones pràctiques per combinar text i imatges</a></div>
+<p>En paper també podeu aplicar aquest criteri. Imprimiu la fitxa i mireu si la pregunta, el dibuix i l’espai de resposta queden junts. En una presentació, comproveu des del fons de l’aula si es distingeixen les parts de la barra.</p>
+<h2>Com reviseu una proposta de la IA?</h2>
+<p>Demaneu a un alumne que faci la primera activitat sense donar-li pistes. Observeu on s’atura i pregunteu-li què esperava que passés. Canvieu un sol element i torneu-ho a provar. Si ara pot continuar, ja sabeu què l’entrebancava.</p></section>
+<div class="routes"><a class="primary" href="consells.html">Consulteu els 50 consells</a><a href="bones-practiques.html">Bones pràctiques per combinar text i imatges</a></div>
 <script>
-if(new URLSearchParams(location.search).has('consell')||/[?&](tema|q|desats)=/.test(location.search))location.replace('consells.html'+location.search)
+
 const ex=document.getElementById('exercise'),out=document.getElementById('feedback')
-ex.onchange=()=>out.textContent='Prem «Comprova la resposta».'
+ex.onchange=()=>out.textContent='Premeu «Comproveu la resposta».'
 ex.onsubmit=e=>{
  e.preventDefault()
  const v=new FormData(ex).get('value')
- out.textContent=!v?'Tria una de les tres fraccions.':v==='2/4'?'Correcte! Dues de les quatre parts són blaves. Juntes formen la meitat de la barra.':v==='1/4'?'Has comptat una part blava. Mira també el bloc del costat i torna-ho a provar.':'Hi ha dues parts grises. Compta només les blaves i torna-ho a provar.'
+ out.textContent=!v?'Trieu una de les tres fraccions.':v==='2/4'?'Correcte! Dues de les quatre parts són blaves. Juntes formen la meitat de la barra.':v==='1/4'?'Heu comptat una part blava. Mireu també el bloc del costat i torneu-ho a provar.':'Hi ha dues parts grises. Compteu només les blaves i torneu-ho a provar.'
 }
 </script></article></main></body></html>

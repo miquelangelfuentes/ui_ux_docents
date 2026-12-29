@@ -2,7 +2,7 @@
 
 Guia de disseny d’interfícies i experiència d’ús per a docents que preparen materials amb IA. Inclou 50 comparacions, demostracions interactives i indicacions en català per copiar al xat.
 
-Obre [la introducció](index.html), els [consells per categories](consells.html) o les [bones pràctiques](bones-practiques.html) directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
+Obriu [la introducció](index.html), els [consells per categories](consells.html) o les [bones pràctiques](bones-practiques.html) directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
 
 ## Fonts i crèdits
 

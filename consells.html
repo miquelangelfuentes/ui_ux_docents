@@ -6,33 +6,37 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Consells – Disseny d’aula</title>
 <link rel="preload" href="manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="estil.css?v=8">
 </head>
 <body>
 <header>
 <a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Disseny d’aula</a>
-<nav class="pages" aria-label="Pàgines"><a href="index.html" >Introducció</a><a href="consells.html" aria-current="page">Consells</a><a href="bones-practiques.html" >Bones pràctiques</a></nav><button id="about" data-icon="Info">Sobre la guia</button>
+<nav class="pages" aria-label="Navegació principal">
+<a href="index.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Introducció</span></a>
+<a href="consells.html" aria-current="page"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg><span>Consells</span></a>
+<a href="bones-practiques.html"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Bones pràctiques</span></a>
+</nav><button id="about" data-icon="Info">Sobre la guia</button>
 <button id="open" data-icon="Menu" aria-controls="index" aria-expanded="false">Índex</button>
 </header>
 <div id="layout">
 <aside id="index" aria-label="Índex de consells">
 <div class="filters">
-<label data-icon="Search"><input id="q" type="search" placeholder="Cerca consells" aria-label="Cerca consells"></label>
-<div class="bar"><select id="topic" aria-label="Filtra per tema"></select><button id="saved" data-icon="Bookmark" aria-label="Mostra només els desats" title="Només els desats">Desats</button></div>
+<label data-icon="Search"><input id="q" type="search" placeholder="Cerca de consells" aria-label="Cerca de consells"></label>
+<div class="bar"><select id="topic" aria-label="Filtreu per tema"></select><button id="saved" data-icon="Bookmark" aria-label="Mostreu només els desats" title="Només els desats">Desats</button></div>
 </div>
 <nav id="list" aria-label="Consells"></nav>
 </aside>
 <main id="reader"></main>
 </div>
 <dialog aria-labelledby="info">
-<form method="dialog"><button aria-label="Tanca" data-icon="X"></button></form>
+<form method="dialog"><button aria-label="Tanqueu" data-icon="X"></button></form>
 <h2 id="info">Sobre la guia</h2>
 
-<p>Tria un dels 50 consells, compara les dues versions i copia la indicació al xat on prepares el material. Prova el resultat amb l’alumnat. Les mostres són il·lustratives. Quan es pugui provar una interacció, el text t’indicarà com fer-ho.</p>
-<p>Pots desar els consells en aquest navegador. L’enllaç de la pàgina conserva la cerca, el tema i el consell obert.</p>
+<p>Trieu un dels 50 consells, compareu les dues versions i copieu la indicació al xat on prepareu el material. Proveu el resultat amb l’alumnat. Les mostres són il·lustratives. Quan es pugui provar una interacció, el text us indicarà com fer-ho.</p>
+<p>Podeu desar els consells en aquest navegador. L’enllaç de la pàgina conserva la cerca, el tema i el consell obert.</p>
 <h3>Fonts</h3>
 <p>Adaptació educativa de <cite>How to unslop your UI</cite>, parts 1–5, de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech) a X</a>. Cada consell indica la part i el número originals. Els exemples d’aula i les indicacions per a la IA són propis.</p>
 <p>Icones de <a href="LICENSE-Lucide.txt">Lucide</a> i tipografia <a href="OFL.txt">Manrope</a>.</p>
 </dialog>
-<script src="icones.js"></script><script src="consells.js"></script><script src="exemples.js"></script><script src="guia.js"></script>
+<script src="icones.js?v=8"></script><script src="consells.js?v=8"></script><script src="exemples.js?v=8"></script><script src="guia.js?v=8"></script>
 </body></html>
