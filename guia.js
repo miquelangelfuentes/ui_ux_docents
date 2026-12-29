@@ -13,6 +13,7 @@ const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
 const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
+lessons.sort((a,b)=>a[1]-b[1])
 let saved=new Set(),only=false,current,items=[],alt=false
 try{saved=new Set(JSON.parse(localStorage.aula||'[]'))}catch{}
 document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)))
@@ -48,7 +49,11 @@ function reload(){
  items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t]].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=items[0]?.[0]
  $('saved').setAttribute('aria-pressed',only)
- listBox.innerHTML=items.map(([id,t,name])=>'<button title="'+topics[t]+'" data-id="'+id+'">'+icon(category[t])+name+'</button>').join('')||empty()
+ listBox.innerHTML=topics.map((topic,i)=>{
+  const group=items.filter(x=>+x[1]===i)
+  if(!group.length)return ''
+  return '<h2>'+icon(category[i])+topic+'</h2>'+group.map(([id,t,name])=>'<button data-id="'+id+'">'+name+'</button>').join('')
+ }).join('')||empty()
  show()
  address()
 }
@@ -121,14 +126,23 @@ document.addEventListener('click',e=>{
  if(b.getAttribute('role')==='switch'){
  const on=b.getAttribute('aria-checked')!=='true'
  b.setAttribute('aria-checked',on)
- if(current==='42'&&b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Has activat els recordatoris.':'Has desactivat els recordatoris.'
+ if(current==='42'){
+  b.closest('.mock').querySelector('.hint').hidden=!on
+  if(b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Has activat la pista.':'Has desactivat la pista.'
+ }
+ if(current==='2A')renderMap(b.closest('.mock'))
  }
 })
+function renderMap(m){
+ const states=[...m.querySelectorAll('button,input,select')].map(e=>e.tagName==='SELECT'?e.value==='Sí':e.tagName==='INPUT'?e.checked:e.getAttribute('aria-checked')==='true')
+ m.querySelector('.art').outerHTML=mapLayers(states)
+}
 reader.onchange=e=>{
+ if(current==='2A')return renderMap(e.target.closest('.mock'))
  if(current!=='53')return
  const m=e.target.closest('.mock'),v=e.target.value
  m.querySelectorAll('.row').forEach(r=>r.hidden=!!v&&!r.textContent.includes(v))
- if(m.closest('.good'))m.querySelector('.url span').textContent='materials.example/'+(v?'?curs='+v:'')
+ if(m.closest('.good'))m.querySelector('.url span').textContent='materials.example/'+(v?'?habitat='+v:'')
 }
 q.oninput=topic.onchange=()=>{current=null;reload()}
 $('saved').onclick=()=>{only=!only;reload()}

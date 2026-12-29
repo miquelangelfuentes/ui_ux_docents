@@ -2,9 +2,11 @@
 
 Guia de disseny d’interfícies i experiència d’ús per a docents que preparen materials amb IA. Inclou 50 comparacions, demostracions interactives i indicacions en català per copiar al xat.
 
-Obre `index.html` directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
+Obre [la introducció](index.html), els [consells per categories](consells.html) o les [bones pràctiques](bones-practiques.html) directament. Els recursos són locals. L’adreça conserva els filtres i el consell seleccionat. Els desats només es conserven al navegador.
 
 ## Fonts i crèdits
+
+La introducció parteix de la [Viquipèdia](https://ca.wikipedia.org/wiki/Interf%C3%ADcie_d%27usuari) i del [TERMCAT](https://tic.termcat.cat/ca/actualitat/apunts/termedelasetmana-experiencia-dusuari). Les bones pràctiques adapten els capítols 14–18 de la part IV de [The Cambridge Handbook of Multimedia Learning](https://doi.org/10.1017/9781108894333), editat per Richard E. Mayer i Logan Fiorella, Cambridge University Press, 3a edició, 2022.
 
 Adaptació de *How to unslop your UI*, parts 1–5, de [Gokhan (@gkurttech)](https://x.com/gkurttech/). Cada consell indica la part i el número originals. Els casos d’aula són ficticis.
 
