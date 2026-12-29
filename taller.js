@@ -36,7 +36,7 @@ const checks=[...document.querySelectorAll('.checklist input')]
 if(checks.length){
  try{
   const values=JSON.parse(localStorage.revisio19||'[]')
-  checks.forEach((c,i)=>c.checked=values[i]===true)
+  checks.forEach((c,i)=>c.checked=c.checked||values[i]===true)
  }catch{}
  function updateChecks(){
   try{localStorage.revisio19=JSON.stringify(checks.map(c=>c.checked))}catch{}
@@ -45,7 +45,7 @@ if(checks.length){
   byId('total').textContent=count+' de '+checks.length+' aspectes revisats'
   byId('pending').disabled=count===checks.length
  }
- checks.forEach(c=>c.onchange=updateChecks)
+ checks.forEach(c=>{c.onchange=updateChecks;c.disabled=false})
  byId('restart').onclick=()=>{checks.forEach(c=>c.checked=false);updateChecks()}
  updateChecks()
  const links=[...document.querySelectorAll('.lab nav a')]
