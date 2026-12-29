@@ -31,7 +31,7 @@ const lessons=`36|4|Una sola acció principal|Després de llegir el fragment, l�
 38|3|Menys contorns|Observeu quantes línies heu de travessar amb la mirada per arribar al mapa. L’espai també permet distingir grups.|Cada element queda dins d’una caixa.|L’espai separa els grups de recursos.|Treure els contorns de les caixes interiors. Agrupar els recursos pel títol i l’espai i conservar només els separadors imprescindibles.
 39|3|Amplada de les fitxes|Canvieu entre el vocabulari i els exercicis. Si els marges es mantenen, trobareu l’índex al mateix lloc.|El menú es mou en canviar de fitxa.|Les dues fitxes mantenen els marges.|Aplicar la mateixa amplada i els mateixos marges a les pàgines del dossier. Mantenir l’índex alineat quan canviï el contingut.
 3A|3|Alineació dels formularis|Seguiu la vora esquerra del formulari. El títol, l’etiqueta, el camp i el botó poden començar al mateix punt.|La mirada ha de saltar d’un costat a l’altre.|Un sol eix guia la lectura de dalt a baix.|Alinear a l’esquerra el títol, les etiquetes, els camps i el botó. Donar la mateixa amplada als camps equivalents.
-41|3|Continuïtat entre activitats|Canvieu de la lectura al dictat. Si les dues activitats formen part del mateix curs, hauria de ser fàcil reconèixer com es comencen.|El botó canvia de forma, color i posició.|La segona activitat conserva el patró de la primera.|Reutilitzar la mateixa plantilla de títol, instruccions i botó a totes les activitats del curs. Mantenir l’acció principal al mateix lloc.
+41|3|Continuïtat entre activitats|Canvieu de la lectura a l’escriptura. Si les dues activitats formen part del mateix curs, hauria de ser fàcil reconèixer com es comencen.|El botó canvia de forma, color i posició.|La segona activitat conserva el patró de la primera.|Reutilitzar la mateixa plantilla de títol, instruccions i botó a totes les activitats del curs. Mantenir l’acció principal al mateix lloc.
 42|4|Avisos necessaris|Activeu la pista del problema. Si ja es veu la pista, un missatge que en confirma l’aparició interromp la lectura.|El missatge repeteix el canvi visible.|La pista apareix al costat del problema.|Quan l’alumne demani una pista, mostrar-la al costat de la pregunta. Evitar els avisos que es limiten a confirmar que la pista és visible.
 44|5|Xifres alineades|En una pràctica de laboratori, compareu la massa de les mostres. Les comes alineades ajuden a distingir les dècimes.|Cada xifra comença on acaba el nom.|Les comes queden una sota l’altra.|Alinear les masses a la dreta amb dígits d’amplada fixa. Conservar la unitat i el mateix nombre de decimals a totes les files.
 45|4|Fletxes per navegar|Una fletxa suggereix que anireu a un altre lloc. Si el botó només desa la resposta, el verb és suficient.|La fletxa fa esperar un canvi de pantalla.|El verb descriu l’acció completa.|Treure les fletxes dels botons que actuen sobre la pantalla actual. Conservar els indicadors de navegació quan expliquin el destí.
@@ -52,7 +52,7 @@ const lessons=`36|4|Una sola acció principal|Després de llegir el fragment, l�
 const lessonMeta = {
   "11": [
     "PanelLeft",
-    "Exercicis d’un taller de llengua"
+    "Exercicis d’un taller d’art"
   ],
   "12": [
     "Scissors",
@@ -92,7 +92,7 @@ const lessonMeta = {
   ],
   "22": [
     "Shapes",
-    "Menú d’un dossier de català"
+    "Menú d’un dossier de música"
   ],
   "23": [
     "RadioTower",
@@ -160,7 +160,7 @@ const lessonMeta = {
   ],
   "41": [
     "Repeat2",
-    "Passar de la lectura al dictat"
+    "Passar de la lectura a l’escriptura"
   ],
   "42": [
     "BellOff",

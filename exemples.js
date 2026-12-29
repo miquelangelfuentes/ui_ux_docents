@@ -12,8 +12,6 @@ const list=(items,render)=>items.map(render).join('')
 const subjects=['Llengua','Ciències','Música']
 const times=['Avui','Demà','Divendres']
 const books=['El petit príncep','Mecanoscrit','Mar i cel']
-const changes={
-'17':'Torneu a carregar la imatge','48':'Reinicieu la pregunta','39':'Canvieu de pàgina','41':'Canvieu d’activitat'}
 function demo(id,g,alt=false){
 const action=(a,k='')=>btn(a,g?k:'')
 const arrow=icon('ChevronRight')
@@ -27,16 +25,16 @@ let inner=file+' '+b
 return id==='18'&&!g?row(inner,'<button data-read="'+i+'" aria-label="Obriu '+b+'">'+arrow+'</button>'):'<button class="read '+(g?'highlight':'')+'" data-read="'+i+'">'+inner+arrow+'</button>'
 })
 switch(id){
-case '36':return title('El viatge de la Júlia')+'La Júlia va plegar el mapa. A l’altra banda del riu, el pont ja no hi era.<div class="actions">'+action('Torneu','bare')+action('Escolteu','muted')+btn('Responeu')+'</div>'
-case '26':return title('Quant fan 7 × 8?')+field('56')+btn(g?'Comproveu la resposta':'D’acord')
-case '11':return title('Taller de llengua')+lines(['Lectura','Dictat','Redacció'],['10 min','10 min','10 min'])
+case '36':return title('El viatge de la Júlia')+'La Júlia va plegar el mapa. A l’altra banda del riu, el pont ja no hi era.<div class="actions">'+action('Torneu','bare')+action('Glossari','muted')+btn('Responeu')+'</div>'
+case '26':return title('Quant fan 7 × 8?')+field('Resposta')+btn(g?'Comproveu la resposta':'D’acord')
+case '11':return title('Taller d’art')+lines(['Esbós','Collage','Modelatge'],['10 min','10 min','10 min'])
 case '58':return g?title(icon('Sprout')+' Mongetera A')+field('Alçària (cm)')+field('Nombre de fulles')+title(icon('Sprout')+' Mongetera B')+field('Alçària (cm)')+field('Nombre de fulles'):field('Alçària A (cm)')+field('Alçària B (cm)')+field('Fulles A')+field('Fulles B')
 case '43':return title('Dibuixeu un rectangle')+dimension+row('Altura','−2 cm')+'<div class="err">'+icon('CircleAlert')+(g?' L’altura ha de ser més gran que zero.':' S’ha produït un error.')+'</div>'+btn(g?'Corregiu l’altura':'Torneu-ho a provar')
 case '34':return title('Reviseu el conte')+lines(['Inici','Nus','Desenllaç'],['Fet','Reviseu','Fet'].map((t,i)=>i!==1&&g?t:tag(t)))
 case '33':return title('Temperatura de l’aigua')+lines(g?['03/02','04/02','05/02']:['3 febr.','04-02','5 de febrer'],g?['7,5 °C','8,0 °C','9,0 °C']:['7.5 graus','8 °C','9,0 graus'])
 case '12':return title('Els adjectius')+'El gat gris dorm al coixí tou.<p>'+(g?'Escriviu els dos adjectius.':'A la línia que trobareu a continuació, escriviu els dos adjectius de la frase anterior a l’espai de resposta indicat a sota.')+'</p><hr>'
 case '13':return (g?'':'<div class="stack">Opcions del dictat<div>Reviseu la resposta</div></div>')+title('Voleu esborrar la resposta?')+'No la podreu recuperar.<div>'+btn('Cancel·leu','muted')+btn('Esborreu','danger')+'</div>'
-case '14':return title('Quadern de català')+menu(['Lectures',g?'Apunts de classe':'El racó del saber','Exercicis'],['','',''])
+case '14':return title('Quadern d’història')+menu(['Lectures',g?'Apunts de classe':'El racó del saber','Exercicis'],['','',''])
 case '15':return title('Tasques')+(g?'':btn('Veure tasques','muted')+btn('Totes les tasques','muted'))+lines(['Resum del llibre','Dictat'],[arrow,arrow])
 case '16':return title('Repasseu les respostes')+lines(['Pregunta 1','Pregunta 2','Pregunta 3'],['Feta','Pendent','Feta'].map((x,i)=>g&&i!==1?x:tag(x)))
 case '17':return title('El paisatge de muntanya')+'<div class="load">'+landscape+'</div>'+btn('Comenceu')
@@ -44,7 +42,7 @@ case '18':case '35':return title('Lectures')+readings()+'<div role="status"></di
 case '19':return title('El bosc adormit')+'La guineu va treure el cap del cau.'+row(g?'Anterior':'A','3 / 8')+btn(g?'Pàgina següent':'B')
 case '1A':return title('Preguntes de repàs')+list(subjects,()=>row('<i class="bone"></i>',g?'<i class="bone short"></i>':icon('Loader')+' Carregant…'))
 case '21':return title('Càlcul mental')+'Practiqueu les multiplicacions.<div>'+btn('Comenceu el repte')+'</div>'
-case '22':return title('Dossier de català')+menu(['Lectures','Calendari lector','Exercicis'],g?['BookOpen','Calendar','Pencil'].map(icon):['📚','📅','✏️'])
+case '22':return title('Dossier de música')+menu(['Partitures','Calendari d’assajos','Exercicis'],g?['BookOpen','Calendar','Pencil'].map(icon):['📚','📅','✏️'])
 case '23':return title('Temperatura del pati')+row('12 de maig, 10 h','18 °C')+(g?'':'<span style="color:#087044">● En directe</span>')
 case '24':return (g?'':'<small>ACTIVITAT DE LECTURA</small>')+title('Lectura del capítol 3')+'Què descobreix la protagonista?<div>'+btn('Obriu el llibre')+'</div>'
 case '25':return title('La taula del set')+'<div class="scroll" tabindex="0" aria-label="Taula del set">'+list([1,2,3,4,5,6,7,8,9,10],i=>row('7 × '+i,i*7))+'</div>'
@@ -58,7 +56,7 @@ case '37':return title('Fraccions')+'<div class="aim">'+(g?'Apreneu a sumar dues
 case '38':return '<section>'+title('Materials')+menu(['Mapa','Guia'],[icon('Map'),icon('BookOpen')])+'</section><section>'+title('Activitats')+row(icon('Pencil')+' Exercicis',arrow)+'</section>'
 case '39':return '<div class="'+(alt?'changed':'')+'">'+row('Índex','Unitat 2')+title(alt?'Exercicis':'Vocabulari')+lines(alt?['Relacioneu','Completeu','Escriviu']:['Arrel','Tija','Fulla'],[arrow,arrow,arrow])+'</div>'
 case '3A':return title('Fitxa de lectura')+'Títol del llibre'+field('El petit príncep')+btn('Deseu la fitxa')
-case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Dictat':'Lectura')+(alt?'Escriviu el que sentireu.':'Llegiu el conte en veu alta.')+'<div>'+btn('Comenceu')+'</div></div>'
+case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Escriptura':'Lectura')+(alt?'Escriviu una frase en anglès.':'Llegiu el fragment en veu alta.')+'<div>'+btn('Comenceu')+'</div></div>'
 case '42':return title('Quant fan 9 × 6?')+row('Mostreu una pista',toggle('Mostreu una pista',1))+'<div class="hint" hidden>Calculeu 10 × 6 i resteu-hi 6.</div><div role="status"></div>'
 case '44':return title('Massa de les mostres')+lines(['Suro','Pedra calcària','Fusta'],['9,5 g','10,0 g','7,0 g'])
 case '45':return title('Resposta curta')+field('La llum del Sol')+btn('Deseu la resposta'+(g?'':' '+icon('ArrowRight')))

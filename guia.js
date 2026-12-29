@@ -15,7 +15,7 @@ const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn
 const descriptions=['','Enunciats, instruccions i missatges que orienten l’alumnat.','Colors, tipografia, icones i fotografies amb una funció clara.','Distribució del contingut i agrupació dels elements de la fitxa.','Botons, pistes i controls per treballar amb materials digitals.','Dates, mesures i taules fàcils de llegir i comparar.']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
 lessons.sort((a,b)=>a[1]-b[1])
-let saved=new Set(),only=false,current,items=[],alt=false
+let saved=new Set(),only=false,current,items=[]
 try{saved=new Set(JSON.parse(localStorage.aula||'[]'))}catch{}
 document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin',icon(x.dataset.icon)))
 topic.innerHTML=topics.map(t=>'<option>'+t+'</option>').join('')
@@ -50,19 +50,19 @@ function restore(){
 }
 function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
- items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1]].join(' ')).includes(w)))
+ items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1],...tasks[id]].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
  document.body.classList.toggle('catalog',!current)
  document.body.classList.toggle('categories',home)
- $('catalogTitle').textContent=home?'Consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
+ $('catalogTitle').textContent=home?'50 consells per categories':only?'Consells desats':topic.selectedIndex?topic.value:'Resultats de la cerca'
  $('backTopics').hidden=home
  topic.hidden=home
  const section=topic.selectedIndex
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Trieu què voleu millorar del vostre material. Hi trobareu 50 consells amb exemples d’aula.':descriptions[section]
+ $('summary').textContent=home?'Trieu què voleu millorar del vostre material. Proveu dues versions de cada activitat i compareu-ne el disseny.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -72,7 +72,7 @@ function reload(push=false){
   if(!group.length)return ''
   return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>{
     const [glyph,context]=lessonMeta[id]
-    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
+    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'<br>'+tasks[id][0]+' — '+tasks[id][1]+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
   }).join('')
  }).join('')||empty()
  if(current)show()
@@ -98,12 +98,12 @@ function updateSave(){
 function samples(){
  $('pair').innerHTML=[false,true].map(g=>`<figure class="${g?'good':'bad'}">
  <figcaption>${icon(g?'CircleCheck':'CircleX')}${g?'Millor així':'Eviteu-ho'}</figcaption>
- <div class="stage"><div class="mock ex${current}">${demo(current,g,alt)}</div></div>
+ <div class="stage"><div class="mock ex${current}">${demo(current,g)}</div></div>
  <p>${items.find(x=>x[0]===current)[g?5:4]}</p></figure>`).join('')
+ document.querySelectorAll('#pair .mock').forEach((m,i)=>practice(m,current,!!i))
  watchExamples()
 }
 function show(){
- alt=false
  listBox.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===current))
  const active=listBox.querySelector('[aria-current=true]')
  if(active&&active.offsetWidth)active.scrollIntoView({block:'nearest'})
@@ -116,9 +116,10 @@ function show(){
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
- <div class="guides"><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
+ <div class="challenge"><strong>${tasks[id][0]} — ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
+ <div class="guides"><button id="again">${icon("RefreshCw")}Reinicieu les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
  <div id="pair"></div>
- ${changes[id]?'<button id="again">'+icon('RefreshCw')+changes[id]+'</button>':''}
+
  ${credit(id)}
  <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
@@ -139,7 +140,7 @@ function show(){
  b.innerHTML=icon('Check')+'Copiat'
  setTimeout(()=>b.innerHTML=icon('Copy')+'Copieu',2000)
  }
- if($('again'))$('again').onclick=()=>{alt=!alt;samples()}
+ $('again').onclick=samples
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')

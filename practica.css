@@ -1,0 +1,44 @@
+body.categories #layout{max-width:1320px}
+body.categories #list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+body.categories #list button[data-category]{grid-column:auto;padding:20px;row-gap:19px}
+.categories #list strong{font-size:21px}
+.categories #list button>span{font-size:15px}
+@media(max-width:1119px){
+body.categories #list{grid-template-columns:1fr;gap:12px}
+body.categories #list button[data-category]{grid-template-columns:48px 1fr auto;grid-template-rows:auto auto;gap:4px 16px;padding:15px}
+body.categories #list button>span{grid-column:2}
+body.categories #list button svg:first-child{grid-row:1/3;width:42px}
+body.categories #list button svg:last-child{grid-column:3;grid-row:1/3}
+body.categories #list small{grid-column:2}
+}
+.challenge{border-left:4px solid var(--blue);padding:4px 16px;margin:20px 0}
+.challenge strong{color:var(--blue)}
+.challenge p{margin:4px 0}
+.guides{display:flex;gap:10px;flex-wrap:wrap}
+.guides #again{margin:0}
+#pair .stage{grid-template-columns:minmax(0,1fr);align-content:center}
+.controls,.stage>[role=status]{width:min(360px,100%);display:flex;flex-wrap:wrap;gap:8px;font-size:15px;overflow-wrap:anywhere}
+.controls:not(:empty),.stage>[role=status]:not(:empty){margin-top:12px}
+.controls button,.mock button:not([class],[role]){background:white;border:1px solid #bdcbe4;color:#193e9f;padding:9px 12px}
+.controls button:hover,.mock .picked,.mock [role=button]:hover{background:#dce7ff}
+.stage [role=button]{cursor:pointer}
+.stage [role=button]:focus-visible{outline:3px solid #184bc7}
+.stage input:not([type=checkbox]){background:white;border:1px solid #abb8d1;border-radius:6px;min-width:0;width:100%;padding:8px;font:inherit;color:#15214a}
+.mock .field input{display:block}
+.ex43 input{max-width:100px}
+.mock .packed{text-decoration:line-through}
+.mock .word{display:inline;padding:3px;background:none;border-radius:0}
+.mock .marked{text-decoration:underline 3px #254bcd}
+.ex31.zoom :is(img,.art){object-fit:cover;height:340px}
+.ex31.zoom .art{transform:scale(1.15)}
+.mock .squeeze .field{padding:3px}
+.mock .squeeze select{max-width:100%}
+.mock .squeeze span{min-width:52px}
+.bad .squeeze .field{max-width:65%}
+.mock tr.picked{background:#dce7ff}
+.mock .btn[role=button]:hover{background:#173988;color:white}
+.mock .scroll{scrollbar-width:auto}
+.stage .mock .row[hidden]{display:none}
+.mock .logos>span{min-width:0}
+
+body.categories #list button[data-category]:last-child{grid-column:auto}
