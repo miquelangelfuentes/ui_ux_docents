@@ -1,36 +1,34 @@
 const byId=id=>document.getElementById(id)
-function blocks(n,k,y){
- let cells=''
- for(let i=0;i<n;i++){
- const x=18+320*i/n
- cells+='<rect x="'+(x+1)+'" y="'+y+'" width="'+(320/n-2)+'" height="46" rx="3" fill="'+(i<k?'#2856d5':'#e0e6f3')+'"/>'
+const delivery=byId('delivery')
+if(delivery){
+ const fields=delivery.querySelector('fieldset'),replay=byId('replay')
+ function explain(ui,ux,message=''){
+  byId('interface').textContent=ui
+  byId('experience').textContent=ux
+  byId('feedback').textContent=message
  }
- return cells
-}
-function diagram(h,label,svg){
- return '<svg class="fraction" viewBox="0 0 356 '+h+'" role="img" aria-label="'+label+'" font-family="Manrope, sans-serif" font-size="15" font-weight="750" fill="#192a4a" text-anchor="middle">'+svg+'</svg>'
-}
-function strip(n,k,labels=false){
- return diagram(labels?120:60,k+' parts blaves de '+n+' parts iguals',blocks(n,k,labels?38:7)+(labels?
- '<path d="M19 33v-7H177v7M19 89v7h318v-7" stroke="#264bb5" fill="none" stroke-width="2"/><text x="98" y="18">2 parts blaves</text><text x="178" y="115">4 parts iguals en total</text>':''))
-}
-if(byId('exercise')){
- let better=true,checked=false
- const form=byId('exercise'),feedback=byId('feedback')
- function showExercise(){
-  const v=new FormData(form).get('value')
-  const correct=v==='2/4'
-  byId('strip').innerHTML=strip(4,2,better&&checked&&!!v)
-  byId('submitAnswer').textContent=better?'Comproveu la resposta':'D’acord'
-  byId('takeaway').textContent=better?'El botó explica l’acció. La pista relaciona els nombres de la fracció amb el dibuix.':'El botó no diu què passarà. Si falleu, el missatge no indica què cal revisar.'
-  feedback.textContent=!checked?'':!v?'Trieu una de les tres fraccions.':!better?correct?'Correcte.':'Incorrecte.':correct?'Correcte! Dues de les quatre parts són blaves. Juntes formen la meitat.':v==='1/4'?'Heu comptat un sol bloc blau. Mireu el bloc del costat i torneu-ho a provar.':'Hi ha dues parts grises. Compteu només les blaves i torneu-ho a provar.'
-  feedback.className=checked&&v?(correct?'right':'retry'):''
-  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===Number(better)))
+ function start(){
+  delivery.reset()
+  fields.hidden=false
+  byId('receipt').hidden=replay.hidden=true
+  explain('Els noms i les extensions dels fitxers són visibles abans de triar.','Podeu identificar l’informe sense haver d’obrir cada fitxer?')
  }
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{better=b.dataset.mode==='1';showExercise()})
- form.onchange=()=>{checked=false;showExercise()}
- form.onsubmit=e=>{e.preventDefault();checked=true;showExercise()}
- showExercise()
+ delivery.onchange=()=>explain('El cercle marcat indica quin fitxer heu triat. El botó permet lliurar-lo.','Us queda clar que triar un fitxer és un pas previ al lliurament?')
+ delivery.onsubmit=e=>{
+  e.preventDefault()
+  const file=new FormData(delivery).get('file')
+  if(file!=='report'){
+   explain('El missatge indica què cal corregir al costat de les opcions.','Podeu rectificar sense tornar a començar ni demanar ajuda?',file?'El fitxer triat és un document de Word. Trieu el PDF i torneu a prémer el botó.':'Trieu un fitxer abans de lliurar-lo.')
+   delivery.querySelector('input[value=report]')?.focus()
+   return
+  }
+  fields.hidden=true
+  byId('receipt').hidden=replay.hidden=false
+  explain('La confirmació mostra el nom del fitxer i l’estat del lliurament.','Ara sabeu quin document heu lliurat. A classe, pregunteu a l’alumnat com sap que ja ha acabat.')
+  byId('receipt').focus()
+ }
+ replay.onclick=()=>{start();delivery.querySelector('input').focus()}
+ start()
 }
 if(document.querySelector('.lab nav')){
  const links=[...document.querySelectorAll('.lab nav a[href^="#"]')]

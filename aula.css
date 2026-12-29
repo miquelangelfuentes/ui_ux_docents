@@ -200,3 +200,19 @@ progress{flex:1;accent-color:var(--blue)}
 }
 
 @media(max-width:600px){#board0 .answerRow{display:grid;grid-template-columns:repeat(2,1fr)}#board0 .answerRow button{justify-content:center;width:100%}}
+
+.delivery form{padding:18px}
+.delivery legend{margin-bottom:10px;font-size:17px}
+.delivery label{display:flex;align-items:center;gap:10px;color:var(--ink);height:auto;padding:10px;margin-bottom:8px;cursor:pointer}
+.delivery label:has(:checked){background:#edf3ff;border-color:#2851bd}
+.delivery label:focus-within{outline:2px solid #234cc2;outline-offset:1px}
+.delivery label input{margin:0 0 0 auto;accent-color:var(--blue);width:18px;height:18px;flex-shrink:0}
+.delivery .primary{margin-top:14px}
+.delivery #feedback{color:#932f1f;font-size:15px}
+.delivery .reading p{display:grid;grid-template-columns:32px 1fr;gap:8px;font-size:15px;margin-top:14px}
+.delivery .reading strong,#replay{color:#1941ab}
+.delivery #receipt{display:grid;justify-items:center;gap:8px;padding:12px 0}
+.delivery #receipt svg{height:36px;width:36px;color:#08734f}
+.delivery #receipt strong{font-size:21px;color:#075b41}
+#replay{margin:10px auto 0}
+#replay:hover{background:white}
