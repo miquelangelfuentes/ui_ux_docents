@@ -19,6 +19,7 @@ function render(focusKey){
   const title=data[0].trim()||'Fitxa sense títol'
   all.push({id,key,title,source,name,data})
  }
+ document.querySelector("#backupOut").disabled=!all.length
  const matches=all.filter(({source,name,data})=>{
   const text=normalize([source,name,...data].join(' '))
   return words.every(w=>text.includes(w))
@@ -58,6 +59,7 @@ function render(focusKey){
  }
  if(focusKey)(next||search).focus({preventScroll:true})
 }
+setupBackup(keys,()=>{search.value='';render()})
 search.oninput=()=>render()
 editor.addEventListener('close',()=>render(active))
 window.addEventListener('storage',()=>{if(!editor.open)render()})

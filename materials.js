@@ -633,7 +633,7 @@ window.attachSheet=()=>{
  teacherRequest(id)
 }
 if(lookup('#sheets')){
- window.sheetStore={materials,readDraft,openSheet,remove(key){
+ window.sheetStore={prefix,temporary,materials,readDraft,openSheet,remove(key){
   localStorage.removeItem(prefix+key)
   temporary.delete(key)
  }}
