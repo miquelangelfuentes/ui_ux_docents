@@ -51,7 +51,7 @@ function activitySVG(label,h,body){
  buttons[1].onclick=()=>{second=!second;draw()}
  selectAnswer(board,'.answerRow button',b=>{
   const v=parseInt(b.textContent),ok=v===(second?22:20)
-  result(ok?(second?'8 + 3 + 8 + 3 = 22 m. Tots dos horts fan 24 m², però el segon necessita 2 m més de tanca.':'6 + 4 + 6 + 4 = 20 m. Ara compareu-ho amb el segon hort.'):v===24?'24 m² és la superfície. Per a la tanca cal sumar els quatre costats.':v<15?'Només heu comptat dos costats. I els dos oposats?':'Torneu a sumar les mides dels quatre costats d’aquest hort.',ok)
+  result(ok?(second?'8 + 3 + 8 + 3 = 22 m. Tots dos horts fan 24 m², però el segon necessita 2 m més de tanca.':'6 + 4 + 6 + 4 = 20 m. Ara compara-ho amb el segon hort.'):v===24?'24 m² és la superfície. Per a la tanca cal sumar els quatre costats.':v<15?'Només has comptat dos costats. I els dos oposats?':'Torna a sumar les mides dels quatre costats d’aquest hort.',ok)
  })
  draw()
 }
@@ -63,7 +63,7 @@ function activitySVG(label,h,body){
   const [sentence,verb,hint]=sentences[n]
   const words=sentence.split(' ')
   find('.words').innerHTML=words.map((w,i)=>'<button data-word="'+i+'">'+w+(i===words.length-1?'.':'')+'</button>').join('')
-  find('.hint').textContent=hint+' Compareu les paraules "'+words[2]+'" i "'+words[3]+'".'
+  find('.hint').textContent=hint+' Compara les paraules "'+words[2]+'" i "'+words[3]+'".'
   find('.hint').hidden=true
   board.classList.remove('hinted')
   buttons[0].textContent='Mostra la pista'
@@ -78,7 +78,7 @@ function activitySVG(label,h,body){
  buttons[1].onclick=()=>{n=1-n;paint()}
  selectAnswer(board,'.words button',b=>{
   const [text,i,hint]=sentences[n],ok=+b.dataset.word===i
-  result(ok?'El verb "'+text.split(' ')[i]+'" expressa l’acció.':hint+' Busqueu la paraula que expressa l’acció.',ok)
+  result(ok?'El verb "'+text.split(' ')[i]+'" expressa l’acció.':hint+' Busca la paraula que expressa l’acció.',ok)
  })
  paint()
 }
@@ -101,18 +101,18 @@ function activitySVG(label,h,body){
  })
  selectAnswer(board,'.plant button',b=>{
   const i=[...board.querySelectorAll('.plant button')].indexOf(b)
-  result(i===2?'La tija sosté la planta i transporta l’aigua de les arrels a les fulles.':'Aquesta etiqueta correspon a '+['la flor','la fulla','','les arrels'][i]+'. Seguiu la línia que arriba a la part verda que sosté la flor.',i===2)
+  result(i===2?'La tija sosté la planta i transporta l’aigua de les arrels a les fulles.':'Aquesta etiqueta correspon a '+['la flor','la fulla','','les arrels'][i]+'. Segueix la línia que arriba a la part verda que sosté la flor.',i===2)
  })
 }
 {
- const {board,find,buttons,result}=activity(3,'On arribareu?',
- '<p class="directions"></p><div class="town" hidden>'+['Parc','Museu','Biblioteca','Cafè','Escola','Botiga','Banc','Inici','Piscina'].map((s,i)=>i===7?'<b>↑ Inici</b>':'<button>'+s+'</button>').join('')+'</div><button class="turn">Passeu al plànol</button>',['Reuneix els fulls','Canvia de ruta'])
+ const {board,find,buttons,result}=activity(3,'On arribaràs?',
+ '<p class="directions"></p><div class="town" hidden>'+['Parc','Museu','Biblioteca','Cafè','Escola','Botiga','Banc','Inici','Piscina'].map((s,i)=>i===7?'<b>↑ Inici</b>':'<button>'+s+'</button>').join('')+'</div><button class="turn">Passa al plànol</button>',['Reuneix els fulls','Canvia de ruta'])
 
  allTownLabels()
  function allTownLabels(){board.querySelectorAll('.town>*').forEach((cell,i)=>cell.setAttribute('aria-label',cell.textContent+', fila '+(Math.floor(i/3)+1)+', columna '+(i%3+1)))}
  let second=false,joined=false,map=false
  function paint(){
-  find('.directions').textContent=second?'Des de la fletxa, pugeu una casella i aneu una casella a l’esquerra.':'Des de la fletxa, pugeu dues caselles i aneu una casella a la dreta.'
+  find('.directions').textContent=second?'Des de la fletxa, puja una casella i ves una casella a l’esquerra.':'Des de la fletxa, puja dues caselles i ves una casella a la dreta.'
   find('.directions').hidden=!joined&&map
   find('.town').hidden=!joined&&!map
   find('.turn').hidden=joined
@@ -123,7 +123,7 @@ function activitySVG(label,h,body){
  buttons[1].onclick=()=>{second=!second;map=false;board.querySelectorAll('.town button').forEach(b=>b.removeAttribute('aria-pressed'));result();paint()}
  selectAnswer(board,'.town button',b=>{
   const ok=b.textContent===(second?'Cafè':'Biblioteca')
-  result(ok?'Correcte! '+(second?'Inici → Escola → Cafè':'Inici → Escola → Museu → Biblioteca'):'Torneu a la fletxa i compteu les caselles cap amunt abans de girar.',ok)
+  result(ok?'Correcte! '+(second?'Inici → Escola → Cafè':'Inici → Escola → Museu → Biblioteca'):'Torna a la fletxa i compta les caselles cap amunt abans de girar.',ok)
  })
  paint()
 }
@@ -161,7 +161,7 @@ function activitySVG(label,h,body){
  '<p>Precipitació mensual (mm)</p><div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amaga el paràgraf'])
  board.insertAdjacentHTML('afterend','<details><summary>Text per llegir en veu alta</summary>'+narration+'</details>')
  toggle(buttons[0],'Amaga el paràgraf','Mostra el paràgraf',on=>find('.duplicate').hidden=on)
- selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 + 90 = 180.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
+ selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 + 90 = 180.':'Suma els tres registres i divideix el total per dos.',ok)})
 }
 {
  const {board,find,buttons,result}=activity(6,'Quants llibres hi ha al final dels tres dies?',
@@ -171,7 +171,7 @@ function activitySVG(label,h,body){
   const data=practice?[3,6,2]:[2,5,1]
   const sum=n=>data.slice(0,n).reduce((a,b)=>a+b,0)
   find('.traceTable').innerHTML='<table><thead><tr><th>Dia</th><th>Llibres nous</th><th>En total</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td>' +['Dilluns','Dimarts','Dimecres'][i]+'</td><td>'+v+'</td><td>'+(i<step?sum(i)+' + '+v+' = '+sum(i+1):'?')+'</td></tr>').join('')+'</tbody></table>'
-  find('.explain').textContent=practice?'Quants llibres s’han recollit aquesta setmana?':step===0?'Comencem amb la caixa buida. Cada dia hi posem els llibres nous.':step===1?'Dilluns posem dos llibres a la caixa. Ara n’hi ha dos.':step===2?'Dimarts afegim cinc llibres als dos que ja hi havia. Ara n’hi ha set.':'Dimecres hi afegim un llibre més. En total hem recollit vuit llibres.'
+  find('.explain').textContent=practice?'Quants llibres s’han recollit aquesta setmana?':step===0?'Comença amb la caixa buida. Cada dia hi posaràs els llibres nous.':step===1?'Dilluns poses dos llibres a la caixa. Ara n’hi ha dos.':step===2?'Dimarts afegeixes cinc llibres als dos que ja hi havia. Ara n’hi ha set.':'Dimecres hi afegeixes un llibre més. En total has recollit vuit llibres.'
   buttons[0].textContent=step===3?'Torna al principi':'Avança un pas'
   buttons[0].hidden=practice
   find('.answerRow').hidden=!practice
@@ -182,8 +182,8 @@ function activitySVG(label,h,body){
  toggle(buttons[1],'Prova un altre cas','Torna al model',on=>{practice=on;step=0;paint()})
  selectAnswer(board,'.answerRow button',b=>{
   const ok=b.textContent==='11'
-  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='Heu comptat els llibres dels tres dies.';buttons[1].focus()}
-  result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'Fins dimarts en tenim nou. Falta sumar els de dimecres.':'Comproveu que només sumeu cada valor una vegada.',ok)
+  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='Has comptat els llibres dels tres dies.';buttons[1].focus()}
+  result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'Fins dimarts en tens nou. Falta sumar els de dimecres.':'Comprova que només suma cada valor una vegada.',ok)
  })
  paint()
 }

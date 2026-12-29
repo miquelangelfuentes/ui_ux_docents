@@ -164,7 +164,7 @@ document.addEventListener('click',e=>{
  b.setAttribute('aria-checked',on)
  if(current==='42'){
   b.closest('.mock').querySelector('.hint').hidden=!on
-  if(b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Heu activat la pista.':'Heu desactivat la pista.'
+  if(b.closest('.bad'))b.closest('.mock').querySelector('[role=status]').textContent=on?'Has activat la pista.':'Has desactivat la pista.'
  }
  if(current==='2A')renderMap(b.closest('.mock'))
  }

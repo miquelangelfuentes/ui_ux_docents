@@ -4,12 +4,12 @@ function extraDemo(id,g){
  const entry=(name,hint='')=>'<label class="entry">'+(g?name:'')+'<input aria-label="'+name+'" placeholder="'+(g?hint:name)+'"></label>'
  const graph=(description,body)=>'<svg class="plot" role="img" aria-label="'+description+'" viewBox="0 0 300 180" fill="#192d52" font-size="15" text-anchor="middle">'+body+'</svg>'
  switch(id){
- case 'D1':return title('Herba → Conill → Guineu')+'El conill menja herba. Com classificaríeu el conill si els animals que mengen plantes són consumidors primaris?'+choices('Productor',g?'Consumidor primari':'Herbívor','Consumidor secundari')
- case 'D2':return title('Cursa de velocitat')+entry('Distància (m)')+entry('Temps (s)')+choices('Calculeu la velocitat')
+ case 'D1':return title('Herba → Conill → Guineu')+'El conill menja herba. Com classificaries el conill si els animals que mengen plantes són consumidors primaris?'+choices('Productor',g?'Consumidor primari':'Herbívor','Consumidor secundari')
+ case 'D2':return title('Cursa de velocitat')+entry('Distància (m)')+entry('Temps (s)')+choices('Calcula la velocitat')
  case 'D3':return title('Fragments de ràdio')+choices('A 29,8 s','B 30,2 s','C 28,9 s')
  case 'D4':return title('Escala de do major')+choices('Do','Re','Mi','Fa','Sol','La','Si')
  case 'D5':{
- const hint='Resteu l’aportació de l’escola i repartiu la resta entre els 20 alumnes.'
+ const hint='Resta l’aportació de l’escola i reparteix la resta entre els 20 alumnes.'
  return title('Sortida al museu')+'L’autocar costa 240 €. L’escola hi aporta 60 €. Quant ha de pagar cadascun dels 20 alumnes?'+(g?'<details><summary>Com es reparteix el cost?</summary>'+hint+'</details>':'<p>'+hint+'</p>')+choices('9 €','12 €','15 €')}
  case 'D6':{
  const context='<p>Els mapes representen el territori a una mida reduïda. Els primers cartògrafs dibuixaven les costes i els camins a partir de les descripcions dels viatgers. Amb el temps, els instruments de mesura van permetre fer mapes més precisos.</p>'
@@ -17,7 +17,7 @@ function extraDemo(id,g){
  return '<div class="sheet" tabindex="0" aria-label="Full de cartografia">'+(g?task+context:context+task)+'</div>'}
  case 'D7':return title('Fitxer de fonts')+'<label class="fixedLabel">Tipus de font<select aria-label="Tipus de font"><option>Llibre</option><option>Web</option></select></label>'+['Editorial','Adreça web'].map(x=>'<label class="entry">'+x+'<input></label>').join('')
  case 'D8':return title('Cens del pati')+'<label class="fixedLabel">Grup animal<select aria-label="Grup animal"><option>Tots els grups</option><option>Amfibis</option><option>Ocells</option></select></label><div class="census"></div>'
- case 'D9':return title('Formeu una pregunta')+'<div class="pieces">'+['el','On','llibre','és'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite">____ ?</p>'+choices('Desfeu')
+ case 'D9':return title('Forma una pregunta')+'<div class="pieces">'+['el','On','llibre','és'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite">____ ?</p>'+choices('Desfés')
  case 'DA':return title('Les orenetes ___ sobre el pati.')+'<div class="responses"><button>vola</button><div class="clue"></div><button>volen</button></div>'
  case 'DB':return title('Peces de construcció per grup')+graph('El grup A té 100 peces i el grup B en té 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 peces','50 peces','100 peces')
  case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Cada punt blau indica una lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
@@ -33,23 +33,23 @@ function extraPractice(id,g,m,say){
   })
  }
  switch(id){
- case 'D1':pick(1,'El conill és un consumidor primari perquè s’alimenta de plantes.','El productor és l’herba. Busqueu qui se la menja.');break
+ case 'D1':pick(1,'El conill és un consumidor primari perquè s’alimenta de plantes.','El productor és l’herba. Busca qui se la menja.');break
  case 'D2':one('button').onclick=()=>{
   const [d,t]=all('input').map(e=>Number(e.value.replace(',','.')))
-  say(d===60&&t===12?'60 m ÷ 12 s = 5 m/s.':d!==60?'Reviseu la distància en metres.':'Reviseu el temps en segons.')
+  say(d===60&&t===12?'60 m ÷ 12 s = 5 m/s.':d!==60?'Revisa la distància en metres.':'Revisa el temps en segons.')
  };break
- case 'D3':pick(0,'El fragment A deixa 0,2 segons lliures.','B supera el límit. Compareu els dos fragments que hi caben.');break
- case 'D4':pick(2,'Do, re, mi. La tercera nota és mi.','Compteu des del do, que és la primera nota.');break
- case 'D5':pick(0,'Queden 180 € per repartir. Cada alumne paga 9 €.','Descompteu els 60 € que paga l’escola.');break
+ case 'D3':pick(0,'El fragment A deixa 0,2 segons lliures.','B supera el límit. Compara els dos fragments que hi caben.');break
+ case 'D4':pick(2,'Do, re, mi. La tercera nota és mi.','Compta des del do, que és la primera nota.');break
+ case 'D5':pick(0,'Queden 180 € per repartir. Cada alumne paga 9 €.','Descompta els 60 € que paga l’escola.');break
  case 'D6':pick(1,'4 × 500 = 2 000 metres, que són 2 km.','Un centímetre al mapa representa 500 metres.');break
  case 'D7':{
   const s=one('select')
   const update=()=>all('.entry').forEach((l,i)=>l.hidden=g&&i!==s.selectedIndex)
-  update();s.onchange=()=>{update();say(all('input')[s.selectedIndex].value?'S’ha conservat la dada que havíeu escrit.':'Encara no heu introduït cap dada per a aquesta font.')};break}
+  update();s.onchange=()=>{update();say(all('input')[s.selectedIndex].value?'S’ha conservat la dada que havies escrit.':'Encara no has introduït cap dada per a aquesta font.')};break}
  case 'D8':{
   const s=one('select'),c=one('.census')
   function show(){
-   c.innerHTML=s.selectedIndex===1?(g?'<p>No s’han registrat amfibis al pati.</p><button>Traieu el filtre</button>':''):row('Pardals','5')+row('Merles','2')+(s.selectedIndex?'':row('Formigues','18'))
+   c.innerHTML=s.selectedIndex===1?(g?'<p>No s’han registrat amfibis al pati.</p><button>Treu el filtre</button>':''):row('Pardals','5')+row('Merles','2')+(s.selectedIndex?'':row('Formigues','18'))
    if(one('button'))one('button').onclick=()=>{s.selectedIndex=0;show();s.focus()}
    say('')
   }
@@ -59,7 +59,7 @@ function extraPractice(id,g,m,say){
   function paint(){
    const text=used.map(el=>el.textContent).join(' ')
    one('.sentence').textContent=(text||'____')+'?'
-   say(used.length<4?'':text==='On és el llibre'?'La pregunta comença amb "On" perquè demana un lloc.':'Comenceu amb "On" i després poseu el verb.')
+   say(used.length<4?'':text==='On és el llibre'?'La pregunta comença amb "On" perquè demana un lloc.':'Comença amb "On" i després posa el verb.')
   }
   all('.pieces>*').forEach(el=>el.onclick=()=>{
    if(used.includes(el))return
@@ -70,8 +70,8 @@ function extraPractice(id,g,m,say){
   all('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));one('.clue').textContent=i?'':'El subjecte és plural.'
   say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'L’altra forma del verb concorda amb el subjecte?')
  });break
- case 'DB':pick(0,'El grup B té 10 peces més perquè 110 − 100 = 10.','Compareu les xifres de les barres. Resteu les dues quantitats.');break
- case 'DC':pick(1,g?'A les 11 h hi ha un punt a 16 °C entre dos buits.':'El registre és de 16 °C. La línia sola no permet distingir-lo d’una estimació.','A les 10 h i a les 12 h falten lectures. Reviseu el valor de les 11 h.');break
+ case 'DB':pick(0,'El grup B té 10 peces més perquè 110 − 100 = 10.','Compara les xifres de les barres. Resta les dues quantitats.');break
+ case 'DC':pick(1,g?'A les 11 h hi ha un punt a 16 °C entre dos buits.':'El registre és de 16 °C. La línia sola no permet distingir-lo d’una estimació.','A les 10 h i a les 12 h falten lectures. Revisa el valor de les 11 h.');break
  }
 }
 
@@ -93,7 +93,7 @@ lessons.push(...[
     "Etiquetes que es mantenen visibles",
     "Quan el nom del camp desapareix en començar a escriure, és fàcil oblidar què s’hi demanava. Les etiquetes i les unitats han de continuar visibles mentre es revisa la resposta.",
     "En omplir els camps desapareixen les unitats.",
-    "Podeu revisar cada valor sense esborrar-lo.",
+    "Pots revisar cada valor sense esborrar-lo.",
     "Dissenya un registre digital d’observacions. Situa les etiquetes fora de les caselles i deixa les unitats visibles al costat de cada mesura mentre l’alumnat hi escriu."
   ],
   [
@@ -110,7 +110,7 @@ lessons.push(...[
     "2",
     "Un focus fàcil de seguir",
     "El focus indica quin control s’activarà amb el teclat. Ha de tenir un aspecte diferent del de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
-    "Una línia pàl·lida costa de seguir quan canvieu de nota.",
+    "Una línia pàl·lida costa de seguir quan canvies de nota.",
     "Un contorn gruixut identifica la nota abans de seleccionar-la.",
     "Programa una pregunta amb diverses opcions. Indica amb un contorn on és el focus del teclat i amb una marca de verificació quina resposta s’ha seleccionat."
   ],
@@ -120,7 +120,7 @@ lessons.push(...[
     "Pistes a demanda",
     "Una pista opcional permet intentar la tasca sense ajuda. Quan s’obre, la pregunta ha de continuar a la vista perquè es puguin relacionar totes dues.",
     "El procediment apareix abans del primer intent.",
-    "Podeu decidir quan obrir la pista i tornar-la a tancar.",
+    "Pots decidir quan obrir la pista i tornar-la a tancar.",
     "Planteja un repte amb dues pistes que es puguin obrir per separat. Fes que la primera orienti l’atenció i la segona suggereixi com començar. Mantén la pregunta visible."
   ],
   [
@@ -156,7 +156,7 @@ lessons.push(...[
     "Una activitat que es pot fer amb teclat",
     "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
-    "Amb el tabulador i Retorn podeu construir i corregir la frase.",
+    "Amb el tabulador i Retorn pots construir i corregir la frase.",
     "Crea una activitat per ordenar quatre elements. Permet moure’ls, desfer l’últim canvi i comprovar l’ordre només amb el teclat. Indica la posició de cada element després de moure’l."
   ],
   [
@@ -241,52 +241,52 @@ Object.assign(tasks,{
   "D1": [
     "5è de primària",
     "Medi natural",
-    "Llegiu la cadena i assigneu al conill el paper que li correspon. Compareu els noms de les opcions."
+    "Llegeix la cadena i assigna al conill el paper que li correspon. Compara els noms de les opcions."
   ],
   "D2": [
     "6è de primària",
     "Educació física",
-    "Anoteu una cursa de 60 metres en 12 segons i comproveu la velocitat mitjana. Amb els camps plens, on es veuen les unitats?"
+    "Anota una cursa de 60 metres en 12 segons i comprova la velocitat mitjana. Amb els camps plens, on es veuen les unitats?"
   ],
   "D3": [
     "6è de primària",
     "Música",
-    "Trieu el fragment més llarg que càpiga en un espai de 30 segons. Les durades s’expressen en segons."
+    "Tria el fragment més llarg que càpiga en un espai de 30 segons. Les durades s’expressen en segons."
   ],
   "D4": [
     "6è de primària",
     "Música",
-    "Premeu el tabulador fins a arribar a la tercera nota de l’escala de do major. Confirmeu-la amb Retorn. Amb pantalla tàctil, toqueu la nota."
+    "Prem el tabulador fins a arribar a la tercera nota de l’escala de do major. Confirma-la amb Retorn. Amb pantalla tàctil, toca la nota."
   ],
   "D5": [
     "5è de primària",
     "Matemàtiques",
-    "Calculeu quant ha de pagar cadascú per la sortida. La pista es pot consultar en cas de dubte."
+    "Calcula quant ha de pagar cadascú per la sortida. La pista es pot consultar en cas de dubte."
   ],
   "D6": [
     "6è de primària",
     "Geografia",
-    "Desplaceu el full si cal i calculeu la distància real entre els dos pobles. Compareu on trobeu l’escala."
+    "Desplaça el full si cal i calcula la distància real entre els dos pobles. Compara on trobes l’escala."
   ],
   "D7": [
     "6è de primària",
     "Biblioteca escolar",
-    "Trieu una font web i introduïu-ne l’adreça. Passeu a llibre i torneu a web. Comproveu si es conserva el valor."
+    "Tria una font web i introdueix-ne l’adreça. Passa a llibre i torna a web. Comprova si es conserva el valor."
   ],
   "D8": [
     "4t de primària",
     "Medi natural",
-    "Cerqueu amfibis al cens del pati. Torneu a veure totes les observacions sense reiniciar el consell."
+    "Cerca amfibis al cens del pati. Torna a veure totes les observacions sense reiniciar el consell."
   ],
   "D9": [
     "6è de primària",
     "Llengua catalana",
-    "Formeu una pregunta amb les quatre peces. Es pot fer amb el tabulador i la tecla de retorn? I tocant les paraules?"
+    "Forma una pregunta amb les quatre peces. Es pot fer amb el tabulador i la tecla de retorn? I tocant les paraules?"
   ],
   "DA": [
     "3r de primària",
     "Català",
-    "Premeu la primera opció i observeu què passa amb la segona. Després corregiu la frase."
+    "Prem la primera opció i observa què passa amb la segona. Després corregeix la frase."
   ],
   "DB": [
     "6è de primària",
@@ -296,7 +296,7 @@ Object.assign(tasks,{
   "DC": [
     "6è de primària",
     "Medi natural",
-    "El sensor ha fallat dues vegades. Quina temperatura va registrar a les 11 h? Compareu què es pot afirmar a partir de cada gràfic. Dades simulades."
+    "El sensor ha fallat dues vegades. Quina temperatura va registrar a les 11 h? Compara què es pot afirmar a partir de cada gràfic. Dades simulades."
   ]
 })
 Object.assign(targets,{

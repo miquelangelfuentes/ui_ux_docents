@@ -34,7 +34,7 @@ if(library){
   e.preventDefault()
   const n=Number(answer.value.trim().replace(',','.'))
   const precise=lookup('#wording').checked
-  feedback.textContent=!answer.value.trim()||!Number.isFinite(n)?'Escriviu la diferència amb xifres.':n===8?'Entre dilluns i dimarts hi ha 8 llibres de diferència. 20 − 12 = 8.':!precise&&n===4?'Entre dimarts i dimecres hi ha 4 llibres de diferència. La pregunta també admet altres respostes.':precise?'Dimarts se’n van prestar 20 i dilluns, 12. Quants en falten per passar de 12 a 20?':'Quins dies heu triat? Resteu el valor més petit del més gran.'
+  feedback.textContent=!answer.value.trim()||!Number.isFinite(n)?'Escriu la diferència amb xifres.':n===8?'Entre dilluns i dimarts hi ha 8 llibres de diferència. 20 − 12 = 8.':!precise&&n===4?'Entre dimarts i dimecres hi ha 4 llibres de diferència. La pregunta també admet altres respostes.':precise?'Dimarts se’n van prestar 20 i dilluns, 12. Quants en falten per passar de 12 a 20?':'Quins dies has triat? Resta el valor més petit del més gran.'
  }
  refresh('wording')
 }
