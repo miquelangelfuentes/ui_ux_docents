@@ -24,6 +24,10 @@ function save(){
 const states=[
  ['yes','Es compleixen'],['no','No es compleixen'],['na','No s’apliquen'],['','Sense valorar']
 ]
+const formatter=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:1})
+function percentage({yes,no}){
+ return yes+no?formatter.format(100*yes/(yes+no))+' %':'—'
+}
 function tally(container,items){
  if(!container.children.length){
   for(const [state,label] of states){
@@ -37,7 +41,10 @@ function tally(container,items){
  }
  const counts={yes:0,no:0,na:0,'':0}
  for(const item of items)counts[item.dataset.value]++
- for(const node of container.children)node.lastChild.textContent=counts[node.dataset.kind]
+ for(const node of container.children){
+  const value=String(counts[node.dataset.kind])
+  if(node.lastChild.textContent!==value)node.lastChild.textContent=value
+ }
  return counts
 }
 for(const block of groups){
@@ -48,6 +55,7 @@ for(const block of groups){
 function update(){
  const counts=tally(find('#count'),inputs)
  const reviewed=inputs.length-counts['']
+ find('.tracker .percent').textContent=percentage(counts)
  find('progress').value=reviewed
  find('#total').textContent=reviewed+' de '+inputs.length+' criteris valorats'
  find('#legacy').hidden=!legacy.size
@@ -56,11 +64,12 @@ function update(){
  copy.disabled=!counts.no
  reset.disabled=!reviewed&&!legacy.size
  clearTimeout(timer)
- copy.lastChild.textContent='Copieu els pendents per a la IA'
+ copy.lastChild.textContent='Copieu els pendents'
  for(const block of groups){
   const boxes=[...block.querySelectorAll('.rating')]
   const totals=tally(block.querySelector('.counts'),boxes)
-  block.querySelector('summary span').textContent=(boxes.length-totals[''])+' / '+boxes.length
+  block.querySelector('.percent').textContent=percentage(totals)
+  block.querySelector('small').textContent=(boxes.length-totals[''])+' de '+boxes.length+' valorats'
   block.hidden=filter.value!=='all'&&!boxes.some(c=>c.dataset.value===filter.value)
   boxes.forEach(c=>{
    for(const button of c.children)button.setAttribute('aria-pressed',String(button.value===c.dataset.value))
@@ -97,7 +106,7 @@ reset.onclick=()=>{
 copy.onclick=async()=>{
  const parts=groups.map(g=>{
   const rows=[...g.querySelectorAll('.rating')].filter(c=>c.dataset.value==='no').map(c=>'- '+c.previousElementSibling.querySelector('p').textContent)
-  return rows.length?g.querySelector('summary').childNodes[1].textContent+'\n'+rows.join('\n'):''
+  return rows.length?g.querySelector('.sectionName').firstChild.textContent+'\n'+rows.join('\n'):''
  }).filter(Boolean)
  if(!parts.length)return
  const text='Proposeu una millora concreta per a cada criteri que el material no compleix.\n\n'+parts.join('\n\n')
@@ -112,7 +121,7 @@ copy.onclick=async()=>{
   copy.focus()
  }
  copy.lastChild.textContent='Pendents copiats'
- timer=setTimeout(()=>copy.lastChild.textContent='Copieu els pendents per a la IA',1800)
+ timer=setTimeout(()=>copy.lastChild.textContent='Copieu els pendents',1800)
 }
 restore()
 addEventListener('pageshow',e=>{if(e.persisted)restore()})
