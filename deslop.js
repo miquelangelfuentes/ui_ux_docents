@@ -85,7 +85,7 @@ lessons.push(...[
     "Si un concepte canvia de nom entre la consigna i la resposta, pot semblar que es tracta de dues idees diferents. La coherència del vocabulari evita aquest dubte.",
     "Cal deduir que el consumidor primari també s’anomena herbívor.",
     "La consigna i les opcions fan servir el mateix terme.",
-    "Crea una activitat de classificació. Defineix les categories i fes servir els mateixos noms a les instruccions, a les caselles de resposta i al solucionari."
+    "Crea una activitat de classificació. Fes servir els mateixos noms de categoria al llarg de tota l’activitat, també al solucionari."
   ],
   [
     "D2",
@@ -100,7 +100,7 @@ lessons.push(...[
     "D3",
     "2",
     "Contrast per llegir les dades",
-    "La projecció pot atenuar els colors. El contrast del text, les dades i els controls s’ha de valorar a la pantalla de l’aula i des d’on seu l’alumnat.",
+    "La projecció pot atenuar els colors. Des d’on seu l’alumnat, es llegeixen les xifres més petites? Es distingeixen bé els botons del fons?",
     "Costa distingir les dècimes de segon sobre el fons clar.",
     "Els dígits foscos permeten comparar els temps.",
     "Prepara una diapositiva amb una pregunta i les dades necessàries per respondre-la. Tria colors que permetin distingir del fons fins i tot les xifres petites quan es projecti."
@@ -130,7 +130,7 @@ lessons.push(...[
     "La primera pantalla ha de permetre entendre la tasca i localitzar les dades imprescindibles. Quan falta espai, la informació complementària pot anar més avall sense reduir la lletra.",
     "Cal desplaçar el full per descobrir la pregunta.",
     "La pregunta apareix al costat de la dada necessària.",
-    "Dissenya la primera pantalla d’una activitat perquè s’hi vegin la pregunta, les dades imprescindibles i el lloc on començar a respondre. Deixa l’ajuda en un apartat desplegable."
+    "Dissenya una activitat que es pugui començar sense desplaçar la pantalla. Posa les dades imprescindibles al costat de la pregunta i deixa l’ajuda en un apartat desplegable."
   ],
   [
     "D7",
@@ -157,7 +157,7 @@ lessons.push(...[
     "Poder resoldre i corregir l’activitat només amb el teclat exigeix que tots els controls siguin accessibles i que el focus els recorri en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
     "Amb el tabulador i Retorn pots construir i corregir la frase.",
-    "Crea una activitat per ordenar quatre elements. Permet moure’ls, desfer l’últim canvi i comprovar l’ordre només amb el teclat. Indica la posició de cada element després de moure’l."
+    "Crea una activitat per ordenar quatre elements amb el teclat. Indica la posició de cada element després de moure’l. Permet desfer qualsevol canvi abans de comprovar l’ordre."
   ],
   [
     "DA",
@@ -166,7 +166,7 @@ lessons.push(...[
     "Si una pista o un missatge d’error desplaça les opcions, l’alumnat pot prémer una resposta per equivocació. Reservar espai per al missatge manté els controls al seu lloc.",
     "La pista empeny la segona opció cap avall.",
     "La segona opció conserva la posició quan es mostra la pista.",
-    "Prepara una pregunta amb tres opcions i una pista. Reserva espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
+    "Prepara una pregunta de tria múltiple amb una pista. Reserva espai per a les explicacions perquè cap botó canviï de lloc quan aparegui la pista o la correcció."
   ],
   [
     "DB",
@@ -175,7 +175,7 @@ lessons.push(...[
     "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
     "L’eix comença a 90 i la segona barra sembla el doble de llarga.",
     "Des de zero es veu la proporció entre els dos totals.",
-    "Construeix un gràfic de barres amb quatre quantitats properes. Fes començar l’eix a zero, indica les unitats i marca intervals iguals. Demana la diferència entre el valor més alt i el més baix."
+    "Construeix un gràfic de barres amb quatre quantitats properes. Fes servir una escala que comenci a zero i tingui intervals iguals. Indica la unitat a l’eix perquè l’alumnat pugui expressar la diferència entre el valor més alt i el més baix."
   ],
   [
     "DC",

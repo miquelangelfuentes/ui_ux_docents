@@ -31,10 +31,10 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 39|4t de primària|Botànica|Consulta les parts de la planta i passa als exercicis. Observa si l’índex es mou quan canvies de pàgina.
 3A|5è de primària|Pla lector|Tria un llibre i escriu per què el recomanaries. Observa com s’alineen els camps de la fitxa.
 41|6è de primària|Llengua catalana|Comença la lectura i passa a l’escriptura. Torna a buscar el botó per començar.
-42|3r de primària|Càlcul|Activa la pista, resol el càlcul i amaga la pista. Llegeix els avisos que apareixen.
+42|3r de primària|Càlcul|Obre la pista i resol el càlcul. Quan amaguis la pista, fixa’t en l’avís que apareix. Et diu res que no sabies?
 44|6è de primària|Matemàtiques|Quin material pesa entre 9,4 i 9,8 grams? Selecciona’l. Compara la posició dels decimals.
-45|6è de primària|Ciències naturals|Indica si la planta obté energia de la llum, de l’aigua o del diòxid de carboni. En prémer el botó, esperaves canviar de pàgina?
-46|2n de primària|Comprensió lectora|Llegeix el fragment i identifica el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí, va trobar la font i va tornar a casa just abans de ploure.
+45|6è de primària|Ciències naturals|Respon la pregunta sobre la fotosíntesi. En prémer el botó, esperaves canviar de pàgina?
+46|2n de primària|Comprensió lectora|Llegeix el fragment i identifica el personatge principal. En Pol va deixar el mapa a la Berta. Ella va seguir el camí del mapa fins que va trobar la font.
 47|3r de primària|Medi natural|Llegeix la pregunta sobre la cadena alimentària i respon-la. En quin fons et costa menys seguir el text?
 48|6è de primària|Geografia|Reinicia les dues versions i intenta respondre tan aviat com puguis.
 49|5è de primària|Geometria|Marca primer el regle i després la resta del material. Calia seguir un ordre?
@@ -47,7 +47,7 @@ const tasks=Object.fromEntries(`36|5è de primària|Lectura|Obre la pregunta sob
 56|6è de primària|Hort escolar|El primer grup rep 8 hores de llum i 20 ml d’aigua. Prepara un segon grup amb 30 ml per comparar només l’efecte del reg.
 57|4t de primària|Gramàtica|Toca els dos verbs de la frase per subratllar-los.
 59|6è de primària|Projecte interdisciplinari|Cerca la tasca d’enregistrament de sons. Quina icona t’orienta?
-5A|6è de primària|Competència digital|Tria el recurs que permet consultar què s’avaluarà. A Drive hi ha el guió, a YouTube la demostració i a Classroom la rúbrica.`.split('\n').map(line=>{const [key,...data]=line.split('|');return [key,data]}))
+5A|6è de primària|Competència digital|On pots consultar què s’avaluarà? Obre els recursos del projecte i busca la rúbrica.`.split('\n').map(line=>{const [key,...data]=line.split('|');return [key,data]}))
 
 function practice(m,id,g){
  const one=s=>m.querySelector(s),all=s=>[...m.querySelectorAll(s)]
@@ -150,7 +150,7 @@ function practice(m,id,g){
  });break
  case '17':tap(first,()=>{say('Què hi ha davant de la cabana?');quiz(['Llac','Mar'],0,'És el llac de Braies.','Observa les muntanyes que envolten l’aigua.')});break
  case '18':case '35':
-  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'La rateta troba un dineret mentre escombra.':'Busca el conte de la rateta.'):(i===1?'Els tres porquets construeixen cases de palla, de fusta i de maons.':'Busca el conte dels tres germans que es protegeixen del llop.'))))
+  all('[data-read]').forEach((b,i)=>tap(b,()=>say(id==='18'?(i===2?'La rateta troba un dineret mentre escombra.':'Busca el conte de la rateta.'):(i===1?'Només la casa de maons resisteix les bufades del llop.':'Busca el conte dels tres germans que es protegeixen del llop.'))))
   if(!g&&id==='18')all('.row').forEach(r=>r.onclick=e=>{if(!e.target.closest('button'))say('Per obrir el llibre, prem la fletxa de la dreta.')});break
  case '19':{
   let page=3
@@ -202,7 +202,7 @@ function practice(m,id,g){
  case '41':tap(first,()=>{if(m.dataset.next){panel.replaceChildren();answer('Frase en català',v=>'Has escrit aquesta frase. '+v)}else say('Després de la tempesta va sortir el sol.')});nextPage(m.dataset.next?'Lectura':'Escriptura');break
  case '42':answer('Producte',number(54,'Resta 6 a 60.'));break
  case '44':rows(['El suro pesa 9,5 g. És més de 9,4 g i menys de 9,8 g.','10 g és més de 9,8 g.','7 g és menys de 9,4 g.']);break
- case '46':answer('Nom',v=>/^(la )?berta[.!]?$/i.test(v)?'La Berta és la protagonista. Quan llegim "ella", sabem que el conte parla de la Berta.':'Qui segueix el camí, troba la font i torna a casa?');break
+ case '46':answer('Nom',v=>/^(la )?berta[.!]?$/i.test(v)?'La Berta és la protagonista. Quan llegim "ella", sabem que el conte parla de la Berta.':'Qui va trobar la font gràcies al mapa?');break
  case '47':answer('Animal',v=>/^(les |una |l’|l')?erug(a|ues)[.!]?$/i.test(v)?'Les erugues tenen menys depredadors i en podrien sobreviure més.':'Quin animal mengen les mallerengues?');break
  case '48':if(!g&&!matchMedia('(prefers-reduced-motion: reduce)').matches)all('.row').forEach((el,i)=>{el.inert=true;setTimeout(()=>el.inert=false,600+i*700)});rows(['Milà és a la Llombardia.','Roma és la capital d’Itàlia.','Venècia és al Vèneto.']);break
  case '49':all('li').forEach(li=>{

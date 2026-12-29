@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
 
 const category=['','Type','Palette','PanelsTopLeft','MousePointer2','ChartColumn']
-const descriptions=['','Consignes que l’alumnat pot seguir sense ajuda.','El paper de la lletra, els colors i les imatges en la comprensió.','Distribució de les dades i les preguntes que cal consultar alhora.','Controls per avançar, demanar ajuda o corregir una resposta.','Taules i gràfics que faciliten la comparació de mesures.']
+const descriptions=['','Consignes que l’alumnat pot seguir sense ajuda.','Com facilitar la lectura i destacar la idea principal.','Distribució de les dades i les preguntes que cal consultar alhora.','Com respondre i corregir errors en una activitat digital.','Taules i gràfics que faciliten la comparació de mesures.']
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'')
 lessons.sort((a,b)=>a[1]-b[1])
 let saved=new Set(),only=false,current,items=[]
@@ -66,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Cada categoria agrupa els consells sobre un aspecte del material.':descriptions[section]
+ $('summary').textContent=home?'Per on voleu començar a millorar el material?':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length

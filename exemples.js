@@ -66,7 +66,7 @@ case '47':return title('Ecosistemes')+'Les erugues mengen fulles i les mallereng
 case '48':return title('Quina ciutat és la capital d’Itàlia?')+list(['Milà','Roma','Venècia'],x=>row(icon('Circle')+' '+x))
 case '49':return title('Materials')+(g?'<ul>':'<ol>')+'<li>Llapis</li><li>Goma</li><li>Regle</li>'+(g?'</ul>':'</ol>')
 case '4A':return '<div class="nested">'+landscape+'</div>'+title('Paisatges de muntanya')
-case '51':return title('Eclipsi solar')+'<div class="aim">'+(g?eclipse+'<small>Esquema sense escala</small>':'El Sol, la Lluna i la Terra queden alineats. La Lluna se situa entre el Sol i la Terra.')+'</div>'+row('Observació a classe','15 min')
+case '51':return title('Eclipsi solar')+'<div class="aim">'+(g?eclipse+'<small>Esquema sense escala</small>':'Durant un eclipsi solar, la Lluna se situa entre el Sol i la Terra.')+'</div>'+row('Observació a classe','15 min')
 case '52':return title('Les capes del mar')+depth(g)
 case '53':return '<div class="url">'+icon('Link')+' <span>materials.example/</span></div>'+title('Animals i hàbitats')+'<label class="fixedLabel">Hàbitat<select aria-label="Hàbitat"><option value="">Tots els hàbitats</option><option value="Bosc">Bosc</option><option value="Mar">Mar</option></select></label><div class="results">'+row('Guineu','Bosc')+row('Dofí','Mar')+'</div>'
 case '54':return title('Quina ruta et permet arribar a les 9.00 h?')+(g?'<table><tr><th>Destí</th><th>Mitjà</th><th>Temps</th></tr>':'')+list(['Olot','Barcelona','Vic'],(x,i)=>{let cells=[x,['Bus','Tren','Cotxe'][i],[45,60,25][i]+' min'];return g?'<tr><td>'+cells.join('</td><td>')+'</td></tr>':row(cells.join(' | '))})+(g?'</table>':'')
