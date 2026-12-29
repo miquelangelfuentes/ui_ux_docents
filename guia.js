@@ -108,6 +108,29 @@ function samples(){
  document.querySelectorAll('#pair .mock').forEach((m,i)=>practice(m,current,!!i))
  watchExamples()
 }
+const contextIA={course:'',subject:'',goal:''}
+function preparePrompt(id,template){
+ const box=$('promptOptions')
+ const controls=[...box.querySelectorAll('input,select')]
+ function compose(){
+  const {course,subject,goal}=contextIA
+  const lines=[template.replace('{curs}',course||tasks[id][0])]
+  if(subject.trim())lines.push('El tema que treballarem és "'+subject.trim()+'".')
+  if(goal.trim())lines.push('L’objectiu d’aprenentatge és "'+goal.trim()+'".')
+  lines.push(subject.trim()?'Escriviu el material en català.':'Escriviu el material en català. Si falta el tema, demaneu-me’l abans de començar.')
+  $('request').textContent=lines.join(' ')
+ }
+ for(const field of controls){
+  field.value=contextIA[field.name]
+  field.oninput=()=>{contextIA[field.name]=field.value;compose()}
+ }
+ $('resetPrompt').onclick=()=>{
+  for(const field of controls)contextIA[field.name]=field.value=''
+  compose()
+  controls[0].focus()
+ }
+ compose()
+}
 function show(){
  listBox.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-current',b.dataset.id===current))
  const active=listBox.querySelector('[aria-current=true]')
@@ -115,14 +138,19 @@ function show(){
  reader.scrollTop=0
  if(!current){reader.innerHTML=empty();document.title='Disseny d’aula';return}
  const idx=items.findIndex(x=>x[0]===current)
- const [id,t,name,desc,,,criterion]=items[idx]
- const prompt='Reviseu el material de primària que us adjunto. Comproveu si '+criterion[0].toLowerCase()+criterion.slice(1)+' Si cal fer canvis, indiqueu on i proposeu una correcció en català sense canviar què ha d’aprendre l’alumnat.'
+ const [id,t,name,desc,,,template]=items[idx]
  document.title=name+' | Disseny d’aula'
  reader.innerHTML=`<article>
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
  <p class="intro">${desc}</p>
- <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
+ <section class="prompt"><div><h2>Indicació per a la IA</h2><details id="promptOptions"><summary>Personalitzeu el curs, el tema i l’objectiu</summary>
+ <div class="promptFields">
+ <label>Curs<select name="course"><option value="">Curs proposat (${tasks[id][0]})</option>${['1r','2n','3r','4t','5è','6è'].map(year=>'<option>'+year+' de primària</option>').join('')}</select></label>
+ <label>Tema<input name="subject" maxlength="160" autocomplete="off"></label>
+ <label>Objectiu d’aprenentatge<input name="goal" maxlength="320" autocomplete="off"></label>
+ </div><button id="resetPrompt">Restabliu la proposta inicial</button>
+ </details><p id="request"></p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
  <div id="status" role="status"></div>
 
  <details class="tryDesign"><summary>Proveu el consell en una activitat de primària</summary>
@@ -135,6 +163,7 @@ function show(){
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
+ preparePrompt(id,template)
  samples()
 
  updateSave()
@@ -181,6 +210,7 @@ function renderMap(m){
  m.querySelector('.art').outerHTML=mapLayers(states);trace()
 }
 reader.onchange=e=>{
+ if(!e.target.closest('.mock'))return
  if(current==='2A')return renderMap(e.target.closest('.mock'))
  if(current!=='53')return
  const m=e.target.closest('.mock'),v=e.target.value
