@@ -37,7 +37,7 @@ function activitySVG(label,h,body){
  const {board,find,buttons,result}=activity(0,'', '<div class="garden"></div><small>Foto de <a href="https://unsplash.com/@lucabravo">Luca Bravo</a> a <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</small><div class="answerRow"></div>',['Traieu la fotografia','Proveu el segon hort'])
  function draw(){
   const [w,h]=second?[8,3]:[6,4],x=180-16*w,y=100-16*h
-  find('strong').textContent='Hort '+(second?'B':'A')+' — Quina longitud de tanca cal?'
+  find('strong').textContent='Quants metres de tanca calen per envoltar l’hort '+(second?'B':'A')+'?'
   let cells=''
   for(let i=0;i<w;i++)for(let j=0;j<h;j++)cells+='<rect x="'+(x+i*32)+'" y="'+(y+j*32)+'" width="32" height="32" fill="#c6efda" fill-opacity=".85" stroke="#548070"/>'
   find('.garden').innerHTML=activitySVG('Hort rectangular de '+w+' metres per '+h+' metres. Cada quadrat fa un metre de costat.',215,cells+

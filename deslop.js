@@ -19,8 +19,8 @@ function extraDemo(id,g){
  case 'D8':return title('Cens del pati')+'<select aria-label="Grup animal"><option>Tots els grups</option><option>Amfibis</option><option>Ocells</option></select><div class="census"></div>'
  case 'D9':return title('Formeu una pregunta')+'<div lang="en" class="pieces">'+['live','Where','you','do'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" lang="en">____ ?</p>'+choices('Desfeu')
  case 'DA':return title('Les orenetes ___ altes.')+'<div class="responses"><button>vola</button><div class="clue"></div><button>volen</button></div>'
- case 'DB':return title('Peces per torn')+graph('Torn A, 100 peces. Torn B, 110 peces. Escala de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 %','50 %','100 %')
- case 'DC':return title('Temperatura (°C)')+graph(g?'8 h, 10 °C. 9 h, 12 °C. 10 h, sense registre. 11 h, 16 °C. 12 h, sense registre. 13 h, 12 °C. 14 h, 10 °C.':'Línia contínua de 10 a 12, 16, 12 i 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Punt blau = lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
+ case 'DB':return title('Peces per torn')+graph('El torn A produeix 100 peces i el torn B en produeix 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 %','50 %','100 %')
+ case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Cada punt blau indica una lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
  }
 }
 
@@ -45,7 +45,7 @@ function extraPractice(id,g,m,say){
  case 'D7':{
   const s=one('select')
   const update=()=>all('label').forEach((l,i)=>l.hidden=g&&i!==s.selectedIndex)
-  update();s.onchange=()=>{update();say(s.value+' — '+(all('input')[s.selectedIndex].value||'Sense dades.'))};break}
+  update();s.onchange=()=>{update();say(all('input')[s.selectedIndex].value?'S’ha conservat la dada que havíeu escrit.':'Encara no heu introduït cap dada per a aquesta font.')};break}
  case 'D8':{
   const s=one('select'),c=one('.census')
   function show(){
