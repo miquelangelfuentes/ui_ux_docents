@@ -7,7 +7,7 @@
 <title>Llista de comprovació – Disseny d’aula</title>
 <link rel="stylesheet" href="estil.css?v=16">
 <link rel="stylesheet" href="aula.css?v=16">
-<link rel="stylesheet" href="llista.css?v=18"></head>
+<link rel="stylesheet" href="llista.css?v=19"></head>
 <body>
 <header>
 <a class="brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Disseny d’aula</a>
@@ -22,8 +22,8 @@
 <div class="reviewGrid">
 <section class="tracker" aria-label="Progrés de la revisió">
 <strong id="total" role="status">0 de 69 punts revisats</strong>
-<progress max="69" value="0" aria-labelledby="total"></progress>
-<label for="filter">Mostreu</label><select id="filter"><option value="all">Tots els criteris</option><option value="">Sense valorar</option><option value="yes">Es compleix</option><option value="no">No es compleix</option><option value="na">No s’aplica</option></select><p id="count" role="status"></p>
+<progress max="69" value="0" aria-labelledby="total"></progress><div id="count" class="counts" role="status"></div>
+<label for="filter">Mostreu</label><select id="filter"><option value="all">Tots els criteris</option><option value="">Sense valorar</option><option value="yes">Es compleix</option><option value="no">No es compleix</option><option value="na">No s’aplica</option></select>
 <button class="primary" id="pending"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copieu els pendents per a la IA</button>
 <button id="restart"><svg aria-hidden="true" class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Torneu a començar</button>
 <p id="notice">Només es copien els criteris marcats com a "No es compleix". Les valoracions es desen en aquest navegador.</p>
@@ -107,4 +107,4 @@
 <section class="sources"><h2>Fonts</h2>
 <p>Els 62 consells inclouen 50 adaptacions de <a href="https://x.com/gkurttech/">Gokhan (@gkurttech)</a> i 12 propostes inspirades en <a href="https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md">Deslop UI</a> de Grant Evans (<a href="LICENSE-Deslop.txt">MIT</a>), a partir de Deslop UI for ChatGPT de Miquel Angel Fuentes. Les fitxes inclouen les fonts complementàries.</p>
 <p>Els set principis de bones pràctiques adapten els <a href="bones-practiques.html#fonts">capítols 14–18 de The Cambridge Handbook of Multimedia Learning</a>, editat per Richard E. Mayer i Logan Fiorella.</p></section>
-</div></div></main><script src="llista.js?v=18"></script></body></html>
+</div></div></main><script src="llista.js?v=19"></script></body></html>

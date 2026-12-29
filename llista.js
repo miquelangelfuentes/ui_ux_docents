@@ -21,22 +21,46 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify({values,legacy:[...legacy]}))}
  catch{find('#notice').textContent='Aquest navegador no permet desar les valoracions.'}
 }
+const states=[
+ ['yes','Es compleixen'],['no','No es compleixen'],['na','No s’apliquen'],['','Sense valorar']
+]
+function tally(container,items){
+ if(!container.children.length){
+  for(const [state,label] of states){
+   const item=document.createElement('span')
+   item.dataset.kind=state
+   const icon=state?inputs[0].querySelector('button[value="'+state+'"] svg').cloneNode(true):inputs[0].querySelector('svg').cloneNode(true)
+   if(!state)icon.querySelectorAll('path').forEach(path=>path.remove())
+   item.append(icon,label,document.createElement('b'))
+   container.append(item)
+  }
+ }
+ const counts={yes:0,no:0,na:0,'':0}
+ for(const item of items)counts[item.dataset.value]++
+ for(const node of container.children)node.lastChild.textContent=counts[node.dataset.kind]
+ return counts
+}
+for(const block of groups){
+ const strip=document.createElement('span')
+ strip.className='counts'
+ block.querySelector('summary').append(strip)
+}
 function update(){
- const reviewed=inputs.filter(c=>c.dataset.value).length
- const failed=inputs.filter(c=>c.dataset.value==='no').length
+ const counts=tally(find('#count'),inputs)
+ const reviewed=inputs.length-counts['']
  find('progress').value=reviewed
  find('#total').textContent=reviewed+' de '+inputs.length+' criteris valorats'
- find('#count').textContent=failed===1?'1 criteri per corregir':failed+' criteris per corregir'
  find('#legacy').hidden=!legacy.size
  find('#manual').hidden=true
  find('#manual').value=''
- copy.disabled=!failed
+ copy.disabled=!counts.no
  reset.disabled=!reviewed&&!legacy.size
  clearTimeout(timer)
  copy.lastChild.textContent='Copieu els pendents per a la IA'
  for(const block of groups){
   const boxes=[...block.querySelectorAll('.rating')]
-  block.querySelector('summary span').textContent=boxes.filter(c=>c.dataset.value).length+' / '+boxes.length
+  const totals=tally(block.querySelector('.counts'),boxes)
+  block.querySelector('summary span').textContent=(boxes.length-totals[''])+' / '+boxes.length
   block.hidden=filter.value!=='all'&&!boxes.some(c=>c.dataset.value===filter.value)
   boxes.forEach(c=>{
    for(const button of c.children)button.setAttribute('aria-pressed',String(button.value===c.dataset.value))
