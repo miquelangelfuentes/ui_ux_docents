@@ -6,20 +6,20 @@ function extraDemo(id,g){
  switch(id){
  case 'D1':return title('Herba → Conill → Guineu')+'El conill menja herba. Com classificaríeu el conill si els animals que mengen plantes són consumidors primaris?'+choices('Productor',g?'Consumidor primari':'Herbívor','Consumidor secundari')
  case 'D2':return title('Cursa de velocitat')+entry('Distància (m)')+entry('Temps (s)')+choices('Calculeu la velocitat')
- case 'D3':return title('Fragments de ràdio')+choices('A — 29,8 s','B — 30,2 s','C — 28,9 s')
+ case 'D3':return title('Fragments de ràdio')+choices('A 29,8 s','B 30,2 s','C 28,9 s')
  case 'D4':return title('Escala de do major')+choices('Do','Re','Mi','Fa','Sol','La','Si')
  case 'D5':{
  const hint='Resteu l’aportació de l’escola i repartiu la resta entre els 20 alumnes.'
  return title('Sortida al museu')+'L’autocar costa 240 €. L’escola hi aporta 60 €. Quant ha de pagar cadascun dels 20 alumnes?'+(g?'<details><summary>Com es reparteix el cost?</summary>'+hint+'</details>':'<p>'+hint+'</p>')+choices('9 €','12 €','15 €')}
  case 'D6':{
  const context='<p>Els mapes representen el territori a una mida reduïda. Els primers cartògrafs dibuixaven les costes i els camins a partir de les descripcions dels viatgers. Amb el temps, els instruments de mesura van permetre fer mapes més precisos.</p>'
- const task=title('Dos pobles a 4 cm al mapa')+'A escala 1:50 000, quants quilòmetres els separen?'+choices('0,2 km','2 km','20 km')
+ const task=title('Dos pobles a 4 cm al mapa')+'Cada centímetre representa 500 metres. Quants quilòmetres separen els pobles?'+choices('0,2 km','2 km','20 km')
  return '<div class="sheet" tabindex="0" aria-label="Full de cartografia">'+(g?task+context:context+task)+'</div>'}
  case 'D7':return title('Fitxer de fonts')+'<label class="fixedLabel">Tipus de font<select aria-label="Tipus de font"><option>Llibre</option><option>Web</option></select></label>'+['Editorial','Adreça web'].map(x=>'<label class="entry">'+x+'<input></label>').join('')
  case 'D8':return title('Cens del pati')+'<label class="fixedLabel">Grup animal<select aria-label="Grup animal"><option>Tots els grups</option><option>Amfibis</option><option>Ocells</option></select></label><div class="census"></div>'
- case 'D9':return title('Formeu una pregunta')+'<div lang="en" class="pieces">'+['live','Where','you','do'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite" lang="en">____ ?</p>'+choices('Desfeu')
+ case 'D9':return title('Formeu una pregunta')+'<div class="pieces">'+['el','On','llibre','és'].map(x=>g?'<button>'+x+'</button>':'<span>'+x+'</span>').join('')+'</div><p class="sentence" aria-live="polite">____ ?</p>'+choices('Desfeu')
  case 'DA':return title('Les orenetes ___ sobre el pati.')+'<div class="responses"><button>vola</button><div class="clue"></div><button>volen</button></div>'
- case 'DB':return title('Peces per torn')+graph('El torn A produeix 100 peces i el torn B en produeix 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 %','50 %','100 %')
+ case 'DB':return title('Peces de construcció per grup')+graph('El grup A té 100 peces i el grup B en té 110. L’escala va de '+(g?0:90)+' a 120.',[0,1,2,3].map(i=>'<path stroke="#b8c5d8" d="M40 '+(140-i*40)+'h240"/><text x="19" y="'+(145-i*40)+'">'+(g?i*40:90+i*10)+'</text>').join('')+[100,110].map((n,i)=>{const h=g?n:4*(n-90),x=100+i*110;return '<rect x="'+(x-30)+'" y="'+(140-h)+'" width="60" height="'+h+'" fill="#2650bc"/><text x="'+x+'" y="'+(134-h)+'">'+n+'</text><text x="'+x+'" y="165">'+(i?'B':'A')+'</text>'}).join(''))+choices('10 peces','50 peces','100 peces')
  case 'DC':return title('Temperatura (°C)')+graph(g?'El sensor registra 10 °C a les 8 h i 12 °C a les 9 h. A les 11 h marca 16 °C. A les 13 h baixa a 12 °C i a les 14 h arriba a 10 °C. Falten les lectures de les 10 h i les 12 h.':'La línia puja de 10 a 16 graus i torna a baixar fins als 10 graus. No es distingeixen les lectures reals.',[10,12,14,16].map((v,i)=>'<path d="M32 '+(130-i*35)+'h250" stroke="#c7d2e2"/><text x="15" y="'+(135-i*35)+'">'+v+'</text>').join('')+'<path d="M36 130L76 95'+(g?'M236 95':'L156 25L236 95')+'L276 130" stroke="#244ac4" stroke-width="4" fill="none"/>'+[130,95,null,25,null,95,130].map((y,i)=>'<text x="'+(36+40*i)+'" y="161">'+(8+i)+' h</text>'+(g&&y?'<circle cx="'+(36+40*i)+'" cy="'+y+'" r="6" fill="#143795"/>':'')).join(''))+(g?'Cada punt blau indica una lectura del sensor.':'')+choices('14 °C','16 °C','Sense registre')
  }
 }
@@ -41,7 +41,7 @@ function extraPractice(id,g,m,say){
  case 'D3':pick(0,'El fragment A deixa 0,2 segons lliures.','B supera el límit. Compareu els dos fragments que hi caben.');break
  case 'D4':pick(2,'Do, re, mi. La tercera nota és mi.','Compteu des del do, que és la primera nota.');break
  case 'D5':pick(0,'Queden 180 € per repartir. Cada alumne paga 9 €.','Descompteu els 60 € que paga l’escola.');break
- case 'D6':pick(1,'4 × 50 000 = 200 000 cm, que són 2 km.','Un centímetre al mapa representa 500 metres.');break
+ case 'D6':pick(1,'4 × 500 = 2 000 metres, que són 2 km.','Un centímetre al mapa representa 500 metres.');break
  case 'D7':{
   const s=one('select')
   const update=()=>all('.entry').forEach((l,i)=>l.hidden=g&&i!==s.selectedIndex)
@@ -59,7 +59,7 @@ function extraPractice(id,g,m,say){
   function paint(){
    const text=used.map(el=>el.textContent).join(' ')
    one('.sentence').textContent=(text||'____')+'?'
-   say(used.length<4?'':text==='Where do you live'?'En aquesta pregunta, l’auxiliar "do" va davant del subjecte "you".':'Comenceu amb Where i després poseu l’auxiliar.')
+   say(used.length<4?'':text==='On és el llibre'?'La pregunta comença amb "On" perquè demana un lloc.':'Comenceu amb "On" i després poseu el verb.')
   }
   all('.pieces>*').forEach(el=>el.onclick=()=>{
    if(used.includes(el))return
@@ -70,7 +70,7 @@ function extraPractice(id,g,m,say){
   all('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));one('.clue').textContent=i?'':'El subjecte és plural.'
   say(i?'Les orenetes volen sobre el pati. El verb concorda amb el subjecte.':'Proveu l’altra forma del verb.')
  });break
- case 'DB':pick(0,'10 peces més sobre 100 representen un augment del 10 %.','Compareu les xifres de les barres. Dividiu la diferència per 100 peces.');break
+ case 'DB':pick(0,'El grup B té 10 peces més perquè 110 − 100 = 10.','Compareu les xifres de les barres. Resteu les dues quantitats.');break
  case 'DC':pick(1,g?'A les 11 h hi ha un punt a 16 °C entre dos buits.':'El registre és de 16 °C. La línia sola no permet distingir-lo d’una estimació.','A les 10 h i a les 12 h falten lectures. Reviseu el valor de les 11 h.');break
  }
 }
@@ -82,109 +82,109 @@ lessons.push(...[
     "D1",
     "1",
     "Un nom per a cada concepte",
-    "Si a la pregunta parleu de consumidors primaris, feu servir el mateix terme a les opcions i a l’explicació de la resposta.",
+    "Mantingueu el mateix terme a la consigna, a les opcions i a la correcció. Si canvieu de paraula, l’alumnat pot pensar que parleu d’un altre concepte.",
     "Cal deduir que el consumidor primari també s’anomena herbívor.",
     "La consigna i les opcions fan servir el mateix terme.",
-    "Feu servir els termes del glossari a les preguntes i a les respostes. Afegiu-hi sinònims només si l’activitat consisteix a treballar-los."
+    "Cada concepte manté el mateix nom a les instruccions, els controls i les respostes."
   ],
   [
     "D2",
     "1",
     "Etiquetes que es mantenen visibles",
-    "Escriviu què mesura cada camp i en quines unitats. Si només ho indiqueu dins del camp, la pista desapareixerà en escriure-hi.",
+    "Escriviu el nom del camp i les unitats fora de la casella. Quan l’alumnat hi escrigui, encara podrà comprovar què representa el valor.",
     "En omplir els camps desapareixen les unitats.",
     "Podeu revisar cada valor sense esborrar-lo.",
-    "Escriviu el nom de cada mesura i les unitats a sobre del camp corresponent. Comproveu que es continuïn veient després d’escriure-hi."
+    "Després d’escriure un valor, encara es veuen el nom del camp i les unitats."
   ],
   [
     "D3",
     "2",
     "Contrast per llegir les dades",
-    "Comproveu si les xifres es distingeixen del fons en projectar la fitxa. Manteniu la mateixa mida de lletra quan compareu els dos dissenys.",
+    "Feu que el text, les dades i els controls contrastin prou amb el fons. Comproveu-ho a la pantalla de l’aula, on la projecció pot atenuar els colors.",
     "Costa distingir les dècimes de segon sobre el fons clar.",
     "Els dígits foscos permeten comparar els temps.",
-    "Feu servir text fosc sobre un fons clar. Comproveu que les xifres, les unitats i les notes es distingeixin del fons."
+    "Els textos, les xifres i els controls es distingeixen del fons a la pantalla de l’aula."
   ],
   [
     "D4",
     "2",
     "Un focus fàcil de seguir",
-    "Premeu el tabulador. El contorn que es mou d’un botó a l’altre indica quin botó té el focus, és a dir, quin activareu si premeu Retorn.",
+    "Marqueu amb un contorn l’element on ha arribat el teclat. Distingiu aquest senyal de la resposta seleccionada perquè moure’s entre opcions no sembli un canvi de resposta.",
     "Una línia pàl·lida costa de seguir quan canvieu de nota.",
     "Un contorn gruixut identifica la nota abans de seleccionar-la.",
-    "Quan es navegui amb el tabulador, marqueu amb un contorn ben visible el botó que té el focus. Feu servir una marca diferent per indicar quina resposta s’ha triat."
+    "Quan premeu el tabulador, podeu distingir quin botó té el focus i quina resposta heu triat."
   ],
   [
     "D5",
     "3",
     "Pistes a demanda",
-    "Deixeu que l’alumnat provi de resoldre el problema abans de mostrar-li com es fa. Si s’encalla, pot obrir la pista.",
+    "Deixeu que l’alumnat obri una pista quan la necessiti. Mantingueu l’enunciat visible perquè pugui relacionar l’ajuda amb la pregunta.",
     "El procediment apareix abans del primer intent.",
     "Podeu decidir quan obrir la pista i tornar-la a tancar.",
-    "Poseu la pista en un apartat que es pugui obrir i tancar. Indiqueu al títol quina ajuda ofereix i manteniu l’enunciat a la vista."
+    "Les pistes opcionals es poden consultar sense amagar l’enunciat."
   ],
   [
     "D6",
     "3",
     "La tasca a primera vista",
-    "En una pantalla petita, mostreu primer la pregunta i les dades per respondre. Deixeu l’explicació sobre la història dels mapes per al final.",
+    "Situeu la tasca i les dades imprescindibles a la primera pantalla. Si falta espai, moveu la informació complementària abans de reduir la lletra.",
     "Cal desplaçar el full per descobrir la pregunta.",
     "La pregunta apareix al costat de la dada necessària.",
-    "Situeu la consigna i les dades imprescindibles al principi. Comproveu si es veuen al mòbil sense haver de desplaçar la pàgina ni empetitir la lletra."
+    "La primera pantalla mostra la tasca i les dades essencials amb lletra llegible."
   ],
   [
     "D7",
     "3",
     "Només els camps pertinents",
-    "Adapteu el formulari al tipus de font triada. Conserveu les dades si es canvia d’opció per error.",
+    "Mostreu només els camps que corresponen a l’opció triada. Si es veuen camps irrellevants, l’alumnat pot pensar que també els ha d’omplir.",
     "Es demanen dades de llibres i webs alhora.",
     "Cada tipus de font mostra els camps que li corresponen.",
-    "Si es tria un llibre, demaneu l’editorial. Si es tria un web, demaneu l’adreça. Conserveu les dades escrites quan es canviï d’opció."
+    "Els camps que no corresponen a l’opció triada queden amagats."
   ],
   [
     "D8",
     "4",
     "Una sortida quan no hi ha resultats",
-    "Si un filtre deixa la llista buida, expliqueu què ha passat i com recuperar els resultats.",
+    "Quan una cerca no doni resultats, expliqueu què s’ha buscat i com es poden canviar o treure els filtres. Així es pot reprendre la tasca.",
     "La llista buida pot semblar un error de càrrega.",
     "L’avís explica que no s’han trobat amfibis i el botó permet tornar a veure tot el cens.",
-    "Si la cerca no dona cap resultat, indiqueu quin filtre s’ha aplicat i afegiu un botó per treure’l. Mentre es carreguen les dades, mostreu un avís d’espera."
+    "Quan no hi ha resultats, s’explica el motiu i com continuar."
   ],
   [
     "D9",
     "4",
     "Una activitat que es pot fer amb teclat",
-    "Proveu de completar la tasca sense ratolí. Si cal arrossegar o tocar una peça, faciliteu també una alternativa amb teclat.",
+    "Proveu de resoldre i corregir l’activitat només amb el teclat. Comproveu que es pugui arribar a tots els controls i sortir-ne en un ordre lògic.",
     "Les peces només responen al ratolí o al tacte.",
     "Amb el tabulador i Retorn podeu construir i corregir la frase.",
-    "Permeteu triar les paraules amb el ratolí o amb el tabulador i la tecla de retorn. Afegiu un botó per desfer l’última tria i indiqueu si la frase està ben ordenada."
+    "Es pot completar i corregir la tasca només amb el teclat."
   ],
   [
     "DA",
     "4",
     "Controls que no es desplacen",
-    "Si després del primer intent apareix una pista entre dues opcions, la segona pot canviar de lloc just quan algú la vol prémer.",
+    "Reserveu espai per a les pistes i els missatges d’error. Si les opcions es mouen quan apareix una ajuda, es pot prémer una resposta per equivocació.",
     "La pista empeny la segona opció cap avall.",
     "La segona opció conserva la posició quan es mostra la pista.",
-    "Deixeu espai per a la pista des del principi. Comproveu que els botons no canviïn de lloc quan aparegui el missatge."
+    "Les opcions mantenen la posició quan apareix una pista o un error."
   ],
   [
     "DB",
     "5",
     "Barres amb una escala fidel",
-    "En un gràfic de barres, la longitud representa la quantitat. Si l’eix comença prop del valor mínim, una variació petita pot semblar enorme.",
+    "Feu començar les barres a zero i indiqueu l’escala i les unitats. Si talleu l’eix, una diferència petita pot semblar molt gran.",
     "L’eix comença a 90 i la segona barra sembla el doble de llarga.",
     "Des de zero es veu la proporció entre els dos totals.",
-    "Feu que l’eix del gràfic de barres comenci a zero. Indiqueu les unitats a l’eix i el nombre de peces damunt de cada barra."
+    "Les barres parteixen de zero i els eixos indiquen l’escala i les unitats."
   ],
   [
     "DC",
     "5",
     "Buits i punts aïllats als gràfics",
-    "Quan falta una mesura, interrompeu la línia i feu visibles les observacions aïllades. Distingiu les estimacions de les lectures reals.",
+    "Deixeu un buit quan falti una mesura i marqueu els punts aïllats. Si hi afegiu estimacions, distingiu-les dels valors observats.",
     "La línia suggereix mesures durant dues hores sense registre.",
     "Els buits indiquen quan va fallar el sensor i el punt central continua visible.",
-    "Marqueu amb un punt cada mesura del sensor. Si en falta una, deixeu un buit a la línia. Si feu una estimació, indiqueu-ho perquè no es confongui amb una lectura real."
+    "Els gràfics distingeixen els valors observats, els buits i les estimacions."
   ]
 ])
 Object.assign(lessonMeta,{
@@ -230,7 +230,7 @@ Object.assign(lessonMeta,{
   ],
   "DB": [
     "ChartBar",
-    "Comparar la producció de dos torns"
+    "Comparar les peces de dos grups"
   ],
   "DC": [
     "ChartNoAxesCombined",
@@ -239,8 +239,8 @@ Object.assign(lessonMeta,{
 })
 Object.assign(tasks,{
   "D1": [
-    "1r d’ESO",
-    "Biologia",
+    "5è de primària",
+    "Medi natural",
     "Llegiu la cadena i assigneu al conill el paper que li correspon. Compareu els noms de les opcions."
   ],
   "D2": [
@@ -249,28 +249,28 @@ Object.assign(tasks,{
     "Anoteu una cursa de 60 metres en 12 segons i comproveu la velocitat mitjana. Amb els camps plens, on es veuen les unitats?"
   ],
   "D3": [
-    "FP",
-    "So",
+    "6è de primària",
+    "Música",
     "Trieu el fragment més llarg que càpiga en un espai de 30 segons. Les durades s’expressen en segons."
   ],
   "D4": [
-    "2n d’ESO",
+    "6è de primària",
     "Música",
     "Premeu el tabulador fins a arribar a la tercera nota de l’escala de do major. Confirmeu-la amb Retorn. Amb pantalla tàctil, toqueu la nota."
   ],
   "D5": [
     "5è de primària",
     "Matemàtiques",
-    "Calculeu la quota de la sortida. Proveu de resoldre el problema abans de consultar el procediment."
+    "Calculeu quant ha de pagar cadascú per la sortida. Proveu de resoldre el problema abans de consultar el procediment."
   ],
   "D6": [
-    "3r d’ESO",
+    "6è de primària",
     "Geografia",
     "Desplaceu el full si cal i calculeu la distància real entre els dos pobles. Compareu on trobeu l’escala."
   ],
   "D7": [
-    "1r de batxillerat",
-    "Treball de recerca",
+    "6è de primària",
+    "Biblioteca escolar",
     "Trieu una font web i introduïu-ne l’adreça. Passeu a llibre i torneu a web. Comproveu si es conserva el valor."
   ],
   "D8": [
@@ -280,7 +280,7 @@ Object.assign(tasks,{
   ],
   "D9": [
     "6è de primària",
-    "Anglès",
+    "Llengua catalana",
     "Formeu una pregunta amb les quatre peces. Proveu primer el tabulador i Retorn. Després proveu de tocar les paraules."
   ],
   "DA": [
@@ -289,13 +289,13 @@ Object.assign(tasks,{
     "Premeu la primera opció i observeu què passa amb la segona. Després corregiu la frase."
   ],
   "DB": [
-    "FP",
-    "Producció industrial",
-    "Compareu els torns A i B. Quin percentatge ha augmentat la producció respecte del torn A? Dades simulades."
+    "6è de primària",
+    "Matemàtiques",
+    "Quantes peces més té el grup B que el grup A? Dades simulades."
   ],
   "DC": [
-    "2n de batxillerat",
-    "Física",
+    "6è de primària",
+    "Medi natural",
     "El sensor ha fallat dues vegades. Quina temperatura va registrar a les 11 h? Compareu què es pot afirmar a partir de cada gràfic. Dades simulades."
   ]
 })
@@ -316,5 +316,5 @@ Object.assign(targets,{
 function extraSource(id){
  const wcag={D2:'labels-or-instructions',D3:'contrast-minimum',D4:'focus-visible',D9:'keyboard'}
  const more=wcag[id]?'<a href="https://www.w3.org/WAI/WCAG22/Understanding/'+wcag[id]+'.html">W3C, WCAG 2.2</a>':id==='DB'?'<a href="https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines">Office for National Statistics, Axes and gridlines</a>':''
- return 'Adaptació educativa de <a href="https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md">Deslop UI</a> de Grant Evans, a partir de Deslop UI for ChatGPT 1.0.0.'+(more?' Criteri complementari de '+more+'.':'')
+ return 'Font: <a href="https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md">Grant Evans</a>.'+(more?' Criteri complementari de '+more+'.':'')
 }

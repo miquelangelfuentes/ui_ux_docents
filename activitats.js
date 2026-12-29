@@ -105,14 +105,14 @@ function activitySVG(label,h,body){
  })
 }
 {
- const {board,find,buttons,result}=activity(3,'Where do you end up?',
- '<p lang="en" class="directions"></p><div class="town" hidden lang="en">'+['Park','Museum','Library','Café','School','Shop','Bank','Start','Pool'].map((s,i)=>i===7?'<b>↑ Start</b>':'<button>'+s+'</button>').join('')+'</div><button class="turn">Passeu al plànol</button>',['Reuniu els fulls','Canvieu de ruta'])
- find('strong').lang='en'
+ const {board,find,buttons,result}=activity(3,'On arribareu?',
+ '<p class="directions"></p><div class="town" hidden>'+['Parc','Museu','Biblioteca','Cafè','Escola','Botiga','Banc','Inici','Piscina'].map((s,i)=>i===7?'<b>↑ Inici</b>':'<button>'+s+'</button>').join('')+'</div><button class="turn">Passeu al plànol</button>',['Reuniu els fulls','Canvieu de ruta'])
+
  allTownLabels()
- function allTownLabels(){board.querySelectorAll('.town>*').forEach((cell,i)=>cell.setAttribute('aria-label',cell.textContent+', row '+(Math.floor(i/3)+1)+', column '+(i%3+1)))}
+ function allTownLabels(){board.querySelectorAll('.town>*').forEach((cell,i)=>cell.setAttribute('aria-label',cell.textContent+', fila '+(Math.floor(i/3)+1)+', columna '+(i%3+1)))}
  let second=false,joined=false,map=false
  function paint(){
-  find('.directions').textContent=second?'Start at the arrow. Go up one square. Move one square to the left.':'Start at the arrow. Go up two squares. Move one square to the right.'
+  find('.directions').textContent=second?'Des de la fletxa, pugeu una casella i aneu una casella a l’esquerra.':'Des de la fletxa, pugeu dues caselles i aneu una casella a la dreta.'
   find('.directions').hidden=!joined&&map
   find('.town').hidden=!joined&&!map
   find('.turn').hidden=joined
@@ -122,8 +122,8 @@ function activitySVG(label,h,body){
  toggle(buttons[0],'Reuniu els fulls','Separeu els fulls',on=>{joined=on;map=false;paint()})
  buttons[1].onclick=()=>{second=!second;map=false;board.querySelectorAll('.town button').forEach(b=>b.removeAttribute('aria-pressed'));result();paint()}
  selectAnswer(board,'.town button',b=>{
-  const ok=b.textContent===(second?'Café':'Library')
-  result(ok?'Correcte! '+(second?'Start → School → Café':'Start → School → Museum → Library'):'Torneu a la fletxa i compteu les caselles cap amunt abans de girar.',ok)
+  const ok=b.textContent===(second?'Cafè':'Biblioteca')
+  result(ok?'Correcte! '+(second?'Inici → Escola → Cafè':'Inici → Escola → Museu → Biblioteca'):'Torneu a la fletxa i compteu les caselles cap amunt abans de girar.',ok)
  })
  paint()
 }
@@ -161,19 +161,17 @@ function activitySVG(label,h,body){
  '<p>Precipitació mensual (mm)</p><div class="rain">'+[35,90,55].map((v,i)=>'<button style="--level:'+v+'%" aria-label="'+['Setembre','Octubre','Novembre'][i]+', '+v+' mil·límetres"><span>'+v+'</span><b>'+['Set.','Oct.','Nov.'][i]+'</b></button>').join('')+'</div><small>Dades fictícies per a l’activitat</small><p class="duplicate">'+narration+'</p>',['Amagueu el paràgraf'])
  board.insertAdjacentHTML('afterend','<details><summary>Text per llegir en veu alta</summary>'+narration+'</details>')
  toggle(buttons[0],'Amagueu el paràgraf','Mostreu el paràgraf',on=>find('.duplicate').hidden=on)
- selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 ÷ 180 = 0,5.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
+ selectAnswer(board,'.rain button',b=>{const ok=b.textContent.startsWith('90');result(ok?'A l’octubre van caure 90 dels 180 mm del trimestre. 90 + 90 = 180.':'Sumeu els tres registres i dividiu el total per dos.',ok)})
 }
 {
- const {board,find,buttons,result}=activity(6,'Com canvia la variable total?',
- '<pre lang="en"><code></code></pre><div class="traceTable"></div><p class="explain" aria-live="polite"></p><div class="answerRow" hidden></div>',['Avanceu un pas','Proveu un altre cas'])
+ const {board,find,buttons,result}=activity(6,'Quants llibres hi ha al final dels tres dies?',
+ '<div class="traceTable"></div><p class="explain" aria-live="polite"></p><div class="answerRow" hidden></div>',['Avanceu un pas','Proveu un altre cas'])
  let step=0,practice=false
  function paint(){
   const data=practice?[3,6,2]:[2,5,1]
-  const lines=['total = 0','for valor in ['+data.join(', ')+']:','    total += valor']
-  find('code').innerHTML=lines.map((l,i)=>'<span class="'+(!practice&&i===(step?2:0)?'activeLine':'')+'">'+l+'</span>').join('')
   const sum=n=>data.slice(0,n).reduce((a,b)=>a+b,0)
-  find('.traceTable').innerHTML='<table><thead><tr><th>Volta</th><th>Valor</th><th>Total</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+v+'</td><td>'+(i<step?sum(i)+' + '+v+' = '+sum(i+1):'?')+'</td></tr>').join('')+'</tbody></table>'
-  find('.explain').textContent=practice?'Quin serà el total després de la tercera volta?':step?'Sumem '+data[step-1]+' al total anterior, que era '+sum(step-1)+'. Ara val '+sum(step)+'.':'Comencem amb un total de zero. Cada volta hi afegeix un valor de la llista.'
+  find('.traceTable').innerHTML='<table><thead><tr><th>Dia</th><th>Llibres nous</th><th>En total</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td>' +['Dilluns','Dimarts','Dimecres'][i]+'</td><td>'+v+'</td><td>'+(i<step?sum(i)+' + '+v+' = '+sum(i+1):'?')+'</td></tr>').join('')+'</tbody></table>'
+  find('.explain').textContent=practice?'Quants llibres s’han recollit aquesta setmana?':step===0?'Comencem amb la caixa buida. Cada dia hi posem els llibres nous.':step===1?'Dilluns posem dos llibres a la caixa. Ara n’hi ha dos.':step===2?'Dimarts afegim cinc llibres als dos que ja hi havia. Ara n’hi ha set.':'Dimecres hi afegim un llibre més. En total hem recollit vuit llibres.'
   buttons[0].textContent=step===3?'Torneu al principi':'Avanceu un pas'
   buttons[0].hidden=practice
   find('.answerRow').hidden=!practice
@@ -181,11 +179,11 @@ function activitySVG(label,h,body){
   result()
  }
  buttons[0].onclick=()=>{step=(step+1)%4;paint()}
- toggle(buttons[1],'Proveu un altre cas','Torneu al model',on=>{practice=on;step=on?1:0;paint()})
+ toggle(buttons[1],'Proveu un altre cas','Torneu al model',on=>{practice=on;step=0;paint()})
  selectAnswer(board,'.answerRow button',b=>{
   const ok=b.textContent==='11'
-  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='El bucle ha recorregut els tres valors.';buttons[1].focus()}
-  result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'El total és 9 després de dues voltes. Encara falta l’última.':'Comproveu que només sumeu cada valor una vegada.',ok)
+  if(ok){step=3;paint();find('.answerRow').hidden=true;find('.explain').textContent='Heu comptat els llibres dels tres dies.';buttons[1].focus()}
+  result(ok?'El total és 11 perquè 3 + 6 + 2 = 11.':b.textContent==='9'?'Fins dimarts en tenim nou. Falta sumar els de dimecres.':'Comproveu que només sumeu cada valor una vegada.',ok)
  })
  paint()
 }

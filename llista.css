@@ -97,3 +97,5 @@ summary .counts b{font-size:13px}
 #review .tracker button:disabled{opacity:1;color:#505d74;background:#e2e8f4}
 #review select:focus-visible{outline:3px solid #1638a6;outline-offset:3px}
 #review .groups summary:focus-visible{outline-offset:-3px}
+
+.percent{white-space:normal;text-align:right}.groups .percent{line-height:1.25}

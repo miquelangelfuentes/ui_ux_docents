@@ -35,7 +35,7 @@ function address(push){
  if(current)u.searchParams.set('consell',current)
  if(topic.selectedIndex)u.searchParams.set('tema',topic.value)
  const term=q.value.trim()
- if(term&&['Deslop','gkurttech',...topics,...lessons.map(l=>l[2]),...Object.values(tasks).flatMap(t=>t.slice(0,2))].some(x=>clean(x)===clean(term)))u.searchParams.set('q',term)
+ if(term&&[...topics,...lessons.map(l=>l[2])].some(x=>clean(x)===clean(term)))u.searchParams.set('q',term)
  if(only)u.searchParams.set('desats','1')
  try{history[push?'pushState':'replaceState']({search:q.value},'',u)}catch{}
 }
@@ -51,7 +51,7 @@ function restore(){
 }
 function reload(push=false){
  const words=clean(q.value).trim().split(/\s+/)
- items=lessons.filter(([id,t,...texts])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([...texts,topics[t],lessonMeta[id][1],...tasks[id],id.startsWith('D')?'Deslop UI':'gkurttech'].join(' ')).includes(w)))
+ items=lessons.filter(([id,t,name,desc])=>(!only||saved.has(id))&&(!topic.selectedIndex||topic.selectedIndex==t)&&words.every(w=>clean([name,desc,topics[t]].join(' ')).includes(w)))
  if(!items.some(x=>x[0]===current))current=null
  const home=!current&&!topic.selectedIndex&&!only&&!q.value.trim()
  $('index').setAttribute('role',current?'complementary':'main')
@@ -66,7 +66,7 @@ function reload(push=false){
  document.body.dataset.section=section
  $('catalogTitle').innerHTML=(section&&!only?icon(category[section]):'')+$('catalogTitle').textContent
  $('summary').hidden=only||!!q.value.trim()
- $('summary').textContent=home?'Trieu què voleu millorar. Compareu els dos dissenys i adapteu la fitxa per fer-la servir amb el vostre grup.':descriptions[section]
+ $('summary').textContent=home?'Trieu quin aspecte del material voleu revisar.':descriptions[section]
  $('saved').setAttribute('aria-pressed',only)
  listBox.innerHTML=home?topics.slice(1).map((name,k)=>{
   const i=k+1,count=lessons.filter(x=>+x[1]===i).length
@@ -75,12 +75,12 @@ function reload(push=false){
   const group=items.filter(x=>+x[1]===i)
   if(!group.length)return ''
   return (current||!$('topic').selectedIndex||only?'<h2>'+icon(category[i])+topic+'</h2>':'')+group.map(([id,t,name])=>{
-    const [glyph,context]=lessonMeta[id]
-    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+(current?'':'<small>'+context+'<br>'+tasks[id][0]+' — '+tasks[id][1]+(id.startsWith('D')?'<br>Deslop UI':'')+'</small>')+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
+    const [glyph]=lessonMeta[id]
+    return '<button data-id="'+id+'" data-section="'+t+'">'+icon(glyph)+'<span>'+name+'</span>'+(current?'':icon('ChevronRight'))+'</button>'
   }).join('')
  }).join('')||empty()
  if(current)show()
- else{reader.innerHTML='';document.title=$('catalogTitle').textContent+' – Disseny d’aula'}
+ else{reader.innerHTML='';document.title=$('catalogTitle').textContent+' | Disseny d’aula'}
  address(push)
 }
 function empty(){
@@ -115,25 +115,28 @@ function show(){
  reader.scrollTop=0
  if(!current){reader.innerHTML=empty();document.title='Disseny d’aula';return}
  const idx=items.findIndex(x=>x[0]===current)
- const [id,t,name,desc,,,prompt]=items[idx]
- document.title=name+' – Disseny d’aula'
+ const [id,t,name,desc,,,criterion]=items[idx]
+ const prompt='Reviseu el material de primària que us adjunto. Comproveu si '+criterion[0].toLowerCase()+criterion.slice(1)+' Si cal fer canvis, indiqueu on i proposeu una correcció en català sense canviar què ha d’aprendre l’alumnat.'
+ document.title=name+' | Disseny d’aula'
  reader.innerHTML=`<article>
  <div class="top"><button class="return" data-section="${t}" data-category="${t}">${icon('ArrowLeft')}${icon(category[t])}Torneu a ${topics[t]}</button><button id="save"></button></div>
  <h1 tabindex="-1">${name}</h1>
- <div id="adapt"></div><p class="intro">${desc}</p>
- <div class="challenge"><strong>${tasks[id][0]} — ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
+ <p class="intro">${desc}</p>
+ <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
+ <div id="status" role="status"></div>
+
+ <details class="tryDesign"><summary>Proveu el consell en una activitat de primària</summary>
+ <div class="challenge"><strong>${tasks[id][0]}, ${tasks[id][1]}</strong><p>${tasks[id][2]}</p></div>
  <div class="guides"><button id="again">${icon("RefreshCw")}Reinicieu les dues versions</button><button id="trace" aria-pressed="false">${icon("Focus")}Mostreu les guies</button></div>
  <div id="pair"></div>
 
  ${credit(id)}
- <section class="prompt"><div><h2>Indicació per a la IA</h2><p id="request">${prompt}</p></div><button id="copy" class="primary">${icon('Copy')}Copieu</button></section>
- <div id="status" role="status"></div>
-
+ </details>
  <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <div>${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'Anterior</button>':''}
  ${idx<items.length-1?'<button data-id="'+items[idx+1][0]+'">Següent'+icon('ChevronRight')+'</button>':''}</div></footer></article>`
  samples()
- if(window.attachSheet)window.attachSheet()
+
  updateSave()
  $('save').onclick=()=>{
  if(saved.has(id))saved.delete(id);else saved.add(id)

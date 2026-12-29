@@ -11,7 +11,7 @@ const landscape='<img class="art" src="braies.jpg" alt="Una cabana al llac de Br
 const list=(items,render)=>items.map(render).join('')
 const subjects=['Llengua','Ciències','Música']
 const times=['Avui','Demà','Divendres']
-const books=['El petit príncep','Mecanoscrit','Mar i cel']
+const books=['El petit príncep','Els tres porquets','La rateta que escombrava l’escaleta']
 function demo(id,g,alt=false){
 if(id.startsWith('D'))return extraDemo(id,g)
 const action=(a,k='')=>btn(a,g?k:'')
@@ -52,12 +52,12 @@ case '28':return title('Guia de treball')+menu(['Instruccions','Materials','Note
 case '29':return title('Què llegim a classe?')+(g?'Pregunteu a la classe qui prefereix la novel·la i qui prefereix la poesia.'+field('Vots per a la novel·la: ____'):votes+'El 98 % prefereix la novel·la.')
 case '2A':return title('Capes del mapa')+mapLayers([true,false,true])+list(options,(t,i)=>row(t,g||!i?toggle(t,i):i===1?'<input type="checkbox" aria-label="Rius">':'<select aria-label="Ciutats"><option>Sí</option><option>No</option></select>'))
 case '31':return title('La Lluna plena')+(g?'<img src="lluna.jpg" alt="Lluna plena amb zones fosques irregulars i cràters amb línies clares al voltant" width="640" height="512">':moon)+'On veieu línies clares que surten d’un cràter?'
-case '32':return title('Eines de lectura')+menu(['Resumiu','Traduïu'],(g?['List','Languages']:['Sparkles','Sparkles']).map(icon))
+case '32':return title('Eines de lectura')+menu(['Resumiu','Diccionari'],(g?['List','BookOpen']:['Sparkles','Sparkles']).map(icon))
 case '37':return title('Fraccions')+'<div class="aim">'+(g?'Apreneu a sumar dues fraccions amb el mateix denominador.':'Descobriu el vostre potencial i porteu les matemàtiques al següent nivell.')+'</div>'+'<div>'+btn('Comenceu')+'</div>'
 case '38':return '<section>'+title('Materials')+menu(['Mapa','Guia'],[icon('Map'),icon('BookOpen')])+'</section><section>'+title('Activitats')+row(icon('Pencil')+' Exercicis',arrow)+'</section>'
 case '39':return '<div class="'+(alt?'changed':'')+'">'+row('Índex','Unitat 2')+title(alt?'Exercicis':'Vocabulari')+lines(alt?['Relacioneu','Completeu','Escriviu']:['Arrel','Tija','Fulla'],[arrow,arrow,arrow])+'</div>'
 case '3A':return title('Recomanem un llibre')+field('El petit príncep')+btn('Prepareu la recomanació')
-case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Escriptura':'Lectura')+(alt?'Escriviu una frase en anglès.':'Llegiu el fragment en veu alta.')+'<div>'+btn('Comenceu')+'</div></div>'
+case '41':return '<div class="'+(alt?'other':'')+'">'+title(alt?'Escriptura':'Lectura')+(alt?'Escriviu una frase en català.':'Llegiu el fragment en veu alta.')+'<div>'+btn('Comenceu')+'</div></div>'
 case '42':return title('Quant fan 9 × 6?')+row('Mostreu una pista',toggle('Mostreu una pista',1))+'<div class="hint" hidden>Calculeu 10 × 6 i resteu-hi 6.</div><div role="status"></div>'
 case '44':return title('Massa de les mostres')+lines(['Suro','Pedra calcària','Fusta'],['9,5 g','10,0 g','7,0 g'])
 case '45':return title('La fotosíntesi')+'Què proporciona energia a la planta?'+field('')+btn('Comproveu la resposta'+(g?'':' '+icon('ArrowRight')))

@@ -27,7 +27,7 @@ const states=[
 ]
 const formatter=new Intl.NumberFormat('ca-ES',{maximumFractionDigits:1})
 function percentage({yes,no}){
- return yes+no?formatter.format(100*yes/(yes+no))+' %':'—'
+ return yes+no?formatter.format(100*yes/(yes+no))+' %':'Sense dades'
 }
 function tally(container,items){
  if(!container.children.length){

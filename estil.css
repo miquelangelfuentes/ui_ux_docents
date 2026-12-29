@@ -297,3 +297,20 @@ header{gap:10px;padding-inline:14px}
 #layout .filters label:focus-within{outline:3px solid #1638a6}
 @media(min-width:931px){#layout #index .filters{padding:14px 12px}.bar select{font-size:14px;padding-inline:5px}}
 @media(max-width:930px){body.show #index{height:auto;max-height:none}body.show #list{overflow:visible}}
+@media(min-width:931px) and (max-width:1450px){
+ header{padding-inline:12px;gap:10px}
+ .pages{gap:7px}.pages a{font-size:14px;padding:8px;gap:6px}
+ #about{font-size:0;gap:0;padding:7px}
+}
+@media(min-width:931px) and (max-width:1120px){
+ header .brand{font-size:17px}
+ .pages a{font-size:13px;padding:6px;gap:4px}
+ .pages .l{width:17px}
+}
+@media(max-width:930px){
+ .pages a{white-space:normal;text-align:center;line-height:1.2}
+}
+@media(max-width:780px){
+
+ .show #index{max-height:calc(100dvh - 175px)}
+}

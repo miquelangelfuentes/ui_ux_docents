@@ -2,21 +2,21 @@
 
 La revisió inclou la introducció, els consells, les bones pràctiques i la llista de comprovació. Els contraexemples conserven els defectes que cal identificar. La revisió no modifica les valoracions personals.
 
-S’han provat les 70 fitxes amb Chromium a 320, 390, 851 i 1280 píxels i les dues versions dels 62 consells a 320, 390, 920 i 1280 píxels. També s’han revisat els set principis, el càlcul dels percentatges i la còpia dels criteris incomplerts. La comprovació automàtica amb axe-core complementa la revisió. Queda pendent provar la guia amb alumnat, amb un lector de pantalla i amb un projector real.
+S’han provat amb Chromium les dues versions dels 62 consells a 320, 390, 920 i 1280 píxels. També s’han revisat els set principis, el càlcul dels percentatges i la còpia dels criteris incomplerts. La comprovació automàtica amb axe-core complementa la revisió. Queda pendent provar la guia amb alumnat, amb un lector de pantalla i amb un projector real.
 
 ## Text
 
 | Criteri | Què s’ha revisat o corregit |
 |---|---|
-| Botons que diuen què fan | Els botons indiquen si obren la fitxa, copien la petició o imprimeixen. |
+| Botons que diuen què fan | Els botons indiquen si permeten desar un consell o copiar una indicació. |
 | Errors amb solució | En corregir les dades de la planta es conserva la resta de respostes. |
-| Instruccions breus | La consigna es pot escurçar i llegir a la vista prèvia. |
+| Instruccions breus | Cada consell comença amb la recomanació i el motiu per aplicar-la. |
 | Títols entenedors | El títol de cada fitxa identifica el contingut de l’activitat. |
-| Un títol sense repeticions | La fitxa impresa prescindeix de la capçalera de la guia. |
+| Un títol sense repeticions | Els índexs mostren només el títol i la icona del consell. |
 | Símbols fàcils de llegir | Els signes de les operacions es poden llegir al costat de les quantitats. |
 | Objectius concrets | Cada proposta explica què ha d’aprendre l’alumnat. |
 | Paraules de classe | Les consignes fan servir el vocabulari de l’àrea. |
-| Comenceu per la tasca | La pregunta de la fitxa es pot llegir sense passar per les notes docents. |
+| Comenceu per la tasca | La recomanació apareix abans de l’activitat. |
 | Un nom per a cada concepte | Els noms de les categories coincideixen a l’índex i a la llista. |
 | Etiquetes que es mantenen visibles | Els camps conserven l’etiqueta quan s’hi escriu. |
 
@@ -48,9 +48,9 @@ S’han provat les 70 fitxes amb Chromium a 320, 390, 851 i 1280 píxels i les d
 | Opcions duplicades | S’han retirat enllaços repetits a la llista de comprovació. |
 | Patrons coneguts | L’índex permet entrar en un consell i tornar a la categoria. |
 | Menys contorns | Els espais separen les parts de la fitxa. |
-| Amplada de les fitxes | La vista prèvia limita l’amplada del text. |
+| Amplada de les fitxes | La columna de lectura manté l’amplada quan es canvia de consell. |
 | Alineació dels formularis | Els camps i les accions s’alineen també en pantalles estretes. |
-| Continuïtat entre activitats | Totes les activitats comparteixen el mateix editor. |
+| Continuïtat entre activitats | Les comparacions mantenen la mateixa disposició dels controls. |
 | Números només per als passos | La llista de material manté la semàntica de llista amb caselles natives. |
 | Un únic centre d’atenció | L’esquema de l’eclipsi queda al costat de la tasca. |
 | Dades en columnes | La taula de dades té capçaleres i cel·les. |
@@ -63,8 +63,8 @@ S’han provat les 70 fitxes amb Chromium a 320, 390, 851 i 1280 píxels i les d
 
 | Criteri | Què s’ha revisat o corregit |
 |---|---|
-| Una sola acció principal | L’editor destaca l’acció d’imprimir la fitxa. |
-| Una finestra cada vegada | La informació de la guia i l’editor s’obren per separat. |
+| Una sola acció principal | El botó de còpia destaca dins de la indicació per a la IA. |
+| Una finestra cada vegada | Les activitats es despleguen dins la pàgina. |
 | Espai per a les imatges | S’ha reservat espai per a les imatges de l’exemple. |
 | Tota la fila és clicable | Es pot marcar una fila des del text o amb el teclat. |
 | Un sol estat de càrrega | L’exemple mostra un sol avís mentre es carreguen les dades. |
@@ -98,7 +98,7 @@ S’han provat les 70 fitxes amb Chromium a 320, 390, 851 i 1280 píxels i les d
 | Coherència | A l’hort es pot retirar la fotografia que distreu de la tasca. |
 | Senyalització | Es pot destacar el verb que indica l’acció. |
 | Proximitat espacial | Les etiquetes es poden situar al costat de les parts de la planta. |
-| Atenció dividida | Es poden consultar les indicacions en anglès al mateix mapa. |
+| Atenció dividida | Es poden consultar les indicacions en català al mateix mapa. |
 | Coincidència temporal | El circuit permet relacionar el canvi de llum amb l’explicació. |
 | Redundància | El text que repeteix les dades del gràfic de pluja es pot amagar. |
-| Exemples resolts | Després de consultar el bucle resolt es pot provar un altre cas. |
+| Exemples resolts | Després de consultar el recompte de llibres pas a pas es pot provar un altre cas. |
