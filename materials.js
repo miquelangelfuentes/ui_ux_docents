@@ -19,9 +19,9 @@ if(library){
   lookup('#clue').hidden=!help
   if(!help)lookup('#clue').open=false
   const notes={
-   wording:precise?['La pregunta especifica dilluns i dimarts.','L’alumnat sap quines dues barres ha de comparar abans de començar el càlcul.']:['La pregunta no diu quins dies cal comparar.','La diferència pot ser de 4 o de 8 llibres segons els dies triats. Totes dues respostes són vàlides.'],
-   values:direct?['Cada barra porta el nombre de llibres.','Si l’objectiu és practicar la resta, tenir els valors a la vista permet centrar-se en el càlcul.']:['Els valors es llegeixen a l’eix del gràfic.','Abans de restar, l’alumnat ha de saber llegir l’escala del gràfic.'],
-   help:help?['La pista es pot desplegar sota el gràfic.','L’alumnat pot intentar el càlcul i consultar l’ajuda si s’encalla.']:['La fitxa no inclou cap pista.','Observeu quina ajuda demana l’alumnat quan s’encalla.']
+   wording:precise?['La pregunta especifica dilluns i dimarts.','Com que tothom compara els mateixos dies, es pot comprovar si l’alumnat sap calcular la diferència.']:['La pregunta no diu quins dies cal comparar.','Segons els dies triats, la diferència pot ser de 4 o de 8 llibres. Si només s’accepta el 8, es pot donar per errònia una resta ben feta.'],
+   values:direct?['Cada barra porta el nombre de llibres.','Si l’objectiu és practicar la resta, tenir els valors a la vista permet centrar-se en el càlcul.']:['Els valors es llegeixen a l’eix del gràfic.','Si l’alumnat llegeix malament l’escala, pot obtenir un resultat incorrecte encara que sàpiga restar.'],
+   help:help?['La pista es pot desplegar sota el gràfic.','Qui s’encalla pot consultar com començar el càlcul. Els altres alumnes poden decidir quina operació cal fer sense veure la pista.']:['La fitxa no inclou cap pista.','Qui entén el gràfic però no sap com començar el càlcul pot necessitar que algú li indiqui el primer pas.']
   }
   const [ui,ux]=notes[change]
   lookup('#interface').textContent=ui
