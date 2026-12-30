@@ -6,7 +6,7 @@ credits['4A']=credits['17']
 function credit(id){
  if(!credits[id])return ''
  const [author,profile,url]=credits[id]
- return '<p class="credit">Fotografia de <a href="https://unsplash.com/@'+profile+'">'+author+'</a> a <a href="'+url+'">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</p>'
+ return '<p class="credit">Fotografia de <a href="https://unsplash.com/@'+profile+'" target="_blank" rel="noopener noreferrer">'+author+'</a> a <a href="'+url+'" target="_blank" rel="noopener noreferrer">Unsplash</a> (<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">llicència Unsplash</a>).</p>'
 }
 const $=id=>document.getElementById(id)
 const reader=$('reader'),listBox=$('list'),q=$('q'),topic=$('topic')
@@ -131,7 +131,7 @@ function show(){
 
  ${credit(id)}
  </section>
- <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
+ <footer><span>${id.startsWith("D")?extraSource(id):`Font: <a href="https://x.com/gkurttech/" target="_blank" rel="noopener noreferrer">@gkurttech</a>, part ${id[0]}, consell ${parseInt(id[1],16)}`}</span>
  <nav class="stepNav" aria-label="Altres consells">
  ${idx?'<button data-id="'+items[idx-1][0]+'">'+icon('ChevronLeft')+'<span><small>Anterior</small>'+items[idx-1][2]+'</span></button>':''}
  ${idx<items.length-1?'<button class="nextTip" data-id="'+items[idx+1][0]+'"><span><small>Següent</small>'+items[idx+1][2]+'</span>'+icon('ChevronRight')+'</button>':''}

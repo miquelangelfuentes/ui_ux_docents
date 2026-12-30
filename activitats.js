@@ -47,7 +47,7 @@ function activitySVG(label,h,body){
  find('.garden').innerHTML=activitySVG('Hort rectangular de '+w+' metres per '+h+' metres. Cada quadrat fa un metre de costat.',215,cells+
    '<rect x="'+x+'" y="'+y+'" width="'+w*32+'" height="'+h*32+'" stroke="#064f40" stroke-width="4" fill="none"/><g text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke"><text x="180" y="'+(y-10)+'">'+w+' m</text><text x="'+(x-24)+'" y="106">'+h+' m</text><text x="180" y="202">Cada quadrat fa 1 m de costat</text></g>')
  find('.answerRow').innerHTML=[10,20,22,24].map(v=>'<button>'+v+' m</button>').join('')
- board.insertAdjacentHTML('afterend','<small>Fotografia de fons de <a href="https://unsplash.com/@lucabravo">Luca Bravo</a> a <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg">Unsplash</a> (<a href="https://unsplash.com/license">llicència Unsplash</a>).</small>')
+ board.insertAdjacentHTML('afterend','<small>Fotografia de fons de <a href="https://unsplash.com/@lucabravo" target="_blank" rel="noopener noreferrer">Luca Bravo</a> a <a href="https://unsplash.com/photos/brown-house-near-body-of-water-zAjdgNXsMeg" target="_blank" rel="noopener noreferrer">Unsplash</a> (<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">llicència Unsplash</a>).</small>')
  compare(on=>find('.garden').classList.toggle('plainScene',on))
  selectAnswer(board,'.answerRow button',b=>{
   const v=parseInt(b.textContent)

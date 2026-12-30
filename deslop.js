@@ -315,6 +315,6 @@ Object.assign(targets,{
 })
 function extraSource(id){
  const wcag={D2:'labels-or-instructions',D3:'contrast-minimum',D4:'focus-visible',D9:'keyboard'}
- const more=wcag[id]?'<a href="https://www.w3.org/WAI/WCAG22/Understanding/'+wcag[id]+'.html">W3C, WCAG 2.2</a>':id==='DB'?'<a href="https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines">Office for National Statistics, Axes and gridlines</a>':''
- return 'Font: <a href="https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md">Grant Evans</a>.'+(more?' Criteri complementari de '+more+'.':'')
+ const more=wcag[id]?'<a href="https://www.w3.org/WAI/WCAG22/Understanding/'+wcag[id]+'.html" target="_blank" rel="noopener noreferrer">W3C, WCAG 2.2</a>':id==='DB'?'<a href="https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines" target="_blank" rel="noopener noreferrer">Office for National Statistics, Axes and gridlines</a>':''
+ return 'Font: <a href="https://github.com/gwevans/skills/blob/0215c2b578d84263fdcf993e3200d635beeb04e6/skills/deslop-ui/SKILL.md" target="_blank" rel="noopener noreferrer">Grant Evans</a>.'+(more?' Criteri complementari de '+more+'.':'')
 }
