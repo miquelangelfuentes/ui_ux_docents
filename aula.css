@@ -1,8 +1,8 @@
-[data-section="1"],[data-category="1"]{--tone:#2450c2;--wash:#eaf1ff}
-[data-section="2"],[data-category="2"]{--tone:#7840a9;--wash:#f3ecfd}
-[data-section="3"],[data-category="3"]{--tone:#006e62;--wash:#e1f6ef}
-[data-section="4"],[data-category="4"]{--tone:#a14313;--wash:#fff0df}
-[data-section="5"],[data-category="5"]{--tone:#9f2d55;--wash:#fcebf2}
+[data-section="1"],[data-category="1"]{--tone:#203767;--wash:#edf1f8}
+[data-section="2"],[data-category="2"]{--tone:#2347b0;--wash:#edf2ff}
+[data-section="3"],[data-category="3"]{--tone:#15558d;--wash:#eaf3fa}
+[data-section="4"],[data-category="4"]{--tone:#056679;--wash:#e6f4f6}
+[data-section="5"],[data-category="5"]{--tone:#075d58;--wash:#e8f4f1}
 #summary{display:none}
 .catalog #summary{display:block;color:var(--sub);font-size:18px;margin:0 0 15px}
 .catalog #catalogTitle .l{color:var(--tone);width:1em;height:1em}
@@ -216,3 +216,20 @@ progress{flex:1;accent-color:var(--blue)}
  .traceTable{font-size:14px}
  .traceTable td,.traceTable th{padding:6px 2px}
 }
+
+.guide h1,.guide h2,.guide h3{color:#203767}
+.guide .workshop{background:#f4f8fa;border-top:4px solid #075d58;border-radius:12px}
+.guide .workshop h2,.guide .workshop h2 svg{color:#075d58}
+.guide .task{background:#f4f8fa;border-top:4px solid #056679;border-radius:12px}
+.guide .formats svg{color:#15558d}
+/* De l'índex al detall, cada àmbit manté el mateix color. */
+.categories #list button[data-category]{
+ background:var(--tone);color:#fff;border-radius:12px;
+}
+.categories #list button[data-category]>span,
+.categories #list button[data-category] strong,
+.categories #list button[data-category] small{color:#fff}
+.categories #list button[data-category]:is(:focus-visible,:hover){
+ background:var(--tone);border-color:#fff;outline:2px solid var(--tone);outline-offset:1px;
+}
+.categories #list button[data-category] svg:first-child{color:#e0f6ff}
