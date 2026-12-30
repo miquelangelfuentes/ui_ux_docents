@@ -36,3 +36,9 @@ La [llista de comprovació](llista.html) agrupa els 62 consells i els 7 principi
 ## Revisió
 
 Consulteu la [revisió dels 69 criteris](AUDITORIA.md).
+
+## Llicències
+
+[Codi: GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) | [Contingut adaptat: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ca) | [Codi obert](https://github.com/miquelangelfuentes/ui_ux_docents)
+
+Consulteu l’[abast de les llicències i els crèdits de tercers](LICENSE-SCOPE.md).
