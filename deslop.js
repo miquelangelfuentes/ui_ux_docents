@@ -172,7 +172,7 @@ lessons.push(...[
     "DB",
     "5",
     "Fer començar a zero l’eix del gràfic de barres",
-    "En un gràfic de barres, la llargada representa una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. L’escala i les unitats permeten interpretar-la.",
+    "En un gràfic de barres, la llargada de cada barra indica una quantitat. Si l’eix no comença a zero, una diferència petita pot semblar molt gran. Per interpretar-la, cal conèixer l’escala i les unitats.",
     "L’eix comença a 90. Per això la barra de 110 peces sembla el doble de llarga que la de 100 i pot fer pensar que un grup té el doble de peces.",
     "Amb l’eix a zero, la llargada de les barres respecta la proporció entre els grups. L’alumnat pot contrastar la petita diferència que veu amb les 10 peces que obté restant.",
     "Construeix al web un gràfic de barres amb quatre quantitats properes. Fes servir una escala que comenci a zero i tingui intervals iguals. Indica la unitat a l’eix perquè l’alumnat pugui expressar la diferència entre el valor més alt i el més baix."
